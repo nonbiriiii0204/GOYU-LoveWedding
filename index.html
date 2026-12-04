@@ -706,6 +706,8 @@
         </section>
       </div>
       <div class="dlg-foot">
+        <div id="sSaveRow" class="row" hidden><button id="sNew" class="btn btn-secondary" type="button">重新開始</button><button id="sCont" class="btn btn-primary" type="button">繼續上次</button></div>
+        <p id="sSaveInfo" class="fine" style="margin:6px 0 0;text-align:center" hidden></p>
         <button id="sGo" class="btn btn-primary btn-block" type="button">進入庭院</button>
         <div class="credit">音樂：Kevin MacLeod（incompetech.com）〈Senbazuru〉〈Ripples〉〈Canon in D for Two Harps〉〈Mana Two - Part 2〉〈Mana Two - Part 1〉〈Blippy Trance〉〈Teddy Bear Waltz〉〈Flying Kerfuffle〉〈Arroz Con Pollo〉〈Holiday Weasel〉，CC BY 4.0</div>
       </div>
@@ -3103,6 +3105,7 @@ function burst(x,y,nh,np){      // x,y＝格子座標；從身體高度冒出來
 }
 function shkFx(dt){      // 上岸甩水：抖動期間身上的水珠往外噴
   const em=(o,x,y)=>{ if(Math.random()<dt*28){ const d=Math.random()<.5?-1:1; QP.bub.push({x:x*32+16+d*(9+Math.random()*5),y:y*32+10+Math.random()*8,t0:time,vx:d*(10+Math.random()*14),vy:-(4+Math.random()*8),sp:1,d:.42,k:5+Math.random()*4,sc:.6,nr:1}); } };
+  try{ if(typeof ST!=="undefined"&&ST.cust) ST.cust.forEach(c=>{ const o=c.o; if(o.px!=null&&time>=(o.shs||0)&&time<(o.shv||0)&&Math.random()<dt*28){ const [wx,wy]=stPix(o), d=Math.random()<.5?-1:1; QP.bub.push({x:wx+d*(9+Math.random()*5),y:wy-14+Math.random()*8,t0:time,vx:d*(10+Math.random()*14),vy:-(4+Math.random()*8),sp:1,d:.42,k:5+Math.random()*4,sc:.6,nr:1}); } }); }catch(_){ }
   try{ if(time>=(DV.shs||0)&&time<(DV.shv||0)) em(DV,player.x,player.y); if(QP.sp) QP.sp.forEach(q=>{ const o=q.o; if(time>=(o.shs||0)&&time<(o.shv||0)) em(o,o.x+(o.ox||0),o.y+(o.oy||0)); }); }catch(_){ }
 }
 function fxStep(dt){ shkFx(dt); for(let i=FXP.length-1;i>=0;i--){ const q=FXP[i]; q.t+=dt;
@@ -3477,8 +3480,11 @@ function stUpdate(dt){
 }
 function stCust(c,dt){
   const o=c.o; c.t+=dt;
-  if(c.ph==="idle"){ c.cd-=dt; return; }
-  if(c.ph==="go"){ if(stPath(c,dt)){ c.ph="arrive"; c.t=0; o.moving=false; o.face=-1; o.jp=time; } }
+  if(c.ph==="idle"){ c.cd-=dt; c.shd=0; c.shk=0; return; }
+  if(c.ph==="go"){ if(c.shk>0){ c.shk-=dt; o.moving=false; return; }      // 剛從溫泉上岸：先站著抖水，抖完再往攤位走
+    const pl=c.path?c.path.length:0;
+    if(stPath(c,dt)){ c.ph="arrive"; c.t=0; o.moving=false; o.face=-1; o.jp=time; }
+    else if(o.px!=null&&!c.shd&&c.path.length<pl){ c.shd=1; c.shk=.9; o.shs=time; o.shv=time+.9; o.moving=false; } }
   else if(c.ph==="shift"){ if(stPath(c,dt)){ c.ph="ask"; c.t=0; o.moving=false; o.face=-1; } }
   else if(c.ph==="arrive"){ if(c.t>.4&&!c.h2){ c.h2=1; o.jp=time; } if(c.t>.85){ c.h2=0; c.ph="ask"; c.t=0; c.t0=time; } }
   else if(c.ph==="take"){ if(c.t>=.4){ c.ph="eat"; c.t=0; const [x,y]=[o.x+(o.gx||0),o.y+(o.gy||0)];
@@ -4463,7 +4469,7 @@ function qpRestBoth(q,P){ if(!P||P.spl||P.xs!=null||P.dv>=0||(P.mode!=="swim"&&P
 function qpGiveSp(i){ const q=QP.sp[i]; if(!q||q.mode!=="shore"||QP.gogN<=0) return; QP.gogN--; QP.st=5; q.giving=true; if(i===0&&QP.gogN>0) QP.slide=time; qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time,dur:.9,sx:player.x*32+16,sy:player.y*32-14}); }
 function qpStartPlay(){ QP.st=5; QP.t0=time; const sx=8*32+16, sy=24.2*32+10; QP.sp.forEach((q,i)=>{ qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time+i*.25,dur:.9,sx,sy}); }); }
 function qpUpdate(dt){
-  if(!qpInit()) return; const S=QP.sp;
+  if(!qpInit()) return; if(QP.rs) qpRestore(); const S=QP.sp;
   { const sp9=qpSpot(930); if(sp9){ const c=qpRestC(); sp9.x=c.x; sp9.y=c.y; } }
   { const b2=QP.st>=2, s2=!!QP.scarf; if(!paused){ if(QP._b!==undefined&&b2&&!QP._b) stChg("big"); if(QP._s!==undefined&&s2&&!QP._s) stChg("small"); QP._b=b2; QP._s=s2; } else if(QP._b===undefined){ QP._b=b2; QP._s=s2; } }      // 石雕換圖（大：交出情書；小：戴上圍巾）→ 冒小花＋閃亮亮
   QP.fly=QP.fly.filter(f=>{ if(time-f.t0>=f.dur){ f.q.gog=1; f.q.giving=false; f.q.mode="wade"; achAdd("fun","gog"); try{ dvSync(true); }catch(_){ } achPlayCheck(); f.q.o.b={t0:time,txt:"わぁ♡",life:1.6}; return false; } return true; });
@@ -4837,7 +4843,7 @@ function drawSpOcc(g,o){      // 泡湯的人：若在松樹影子裡，身體�
   tg.globalCompositeOperation="source-over"; g.drawImage(SPTC,ox,oy);
 }
 function drawSpOcc0(g,o){
-  const cx=o.px+ri((o.gx||0)*32)+ckJit(o), bob=reduceMotion()?0:Math.round(Math.sin(time*1.4+o.ph)), fy=o.fy+ri((o.gy||0)*32)-ri(jumpH(o))+bob-3, tk=o.kind==="tiger"?"tigerPool":o.kind==="leo"?"leoPool":null, tg=!!tk&&!o.sh&&art(tk).complete&&art(tk).naturalWidth>0, wl=tg?fy-25:fy-6, rx=o.sh?13:15;      // 身體抬高一點：水只淹到腰
+  const cx=o.px+ri((o.gx||0)*32)+ckJit(o)+((time>=(o.shs||0)&&time<(o.shv||0))?((Math.floor(time*30)%2)?1:-1):0), bob=reduceMotion()?0:Math.round(Math.sin(time*1.4+o.ph)), fy=o.fy+ri((o.gy||0)*32)-ri(jumpH(o))+bob-3, tk=o.kind==="tiger"?"tigerPool":o.kind==="leo"?"leoPool":null, tg=!!tk&&!o.sh&&art(tk).complete&&art(tk).naturalWidth>0, wl=tg?fy-25:fy-6, rx=o.sh?13:15;      // 身體抬高一點：水只淹到腰
   if(!tg) ringArc(g,cx,wl,rx,o.ring,false);
   if(o.sh){ if(o.gx||o.gy){ shadowAt32(g,cx,fy+2,10,3,o.sh); g.save(); g.globalCompositeOperation="multiply"; E(g,snowAt(cx,fy+1)?SHD_SNOW:SHD,cx+2,fy+1,13,4); g.restore(); FORCE_FRAME=(o.moving||o.gmv||o.kind==="n3")?null:0; drawSheet(g,o.sh,"down",(o.moving||o.gmv)?Math.floor(time*6)%2:0,cx,fy+1,1,null,time,o.face||1); FORCE_FRAME=null; } else { FORCE_FRAME=o.awk?0:2; drawSheet(g,o.sh,"down",0,cx,fy+1,1,null,time); FORCE_FRAME=null; }
     towelR(g,cx-7,fy-28,14);      // 頭上的毛巾
@@ -7547,6 +7553,7 @@ function sGoto(v){
   $("sWelcome").hidden=v!=="welcome"; $("sChar").hidden=v!=="char"; $("sAcc").hidden=v!=="acc"; $("sBar").hidden=v==="welcome";
   const last = i===o.length-1, nextName = o[i+1]==="char"?"選擇角色":"選擇配飾";
   $("sGo").textContent = steps ? paramText("開始按鈕","開始挑選！") : "進入庭院";
+  try{ saveRowSync(v==="welcome"&&!WARD.on); }catch(_){ }
   $("sNextC").textContent = last ? "進入庭院" : (o[i+1]==="acc" ? paramText("選角下一步按鈕","前往衣櫃打扮") : "下一步："+nextName);
   $("sBtn").textContent = WARD.on ? "換完趕快關上" : "進入庭院"; if(WARD.on&&last) $("sNextC").textContent="換完趕快關上";
   $("sEye").textContent = WARD.on ? DT.wardrobe.eye : "出發前準備";
@@ -7568,7 +7575,7 @@ function closeWardrobe(save){
   $("start").classList.remove("ward"); $("sX").hidden=true; hideOv($("start")); paused=false; clearKeys();
   if(save){ burst(player.x,player.y-.3,3,6); achAward("closet"); }
 }
-function enterGame(){ if(WARD.on) return closeWardrobe(true); buildWorld(); hideOv($("start")); paused=false; setMusic($("musicChk").checked); }
+function enterGame(){ if(WARD.on) return closeWardrobe(true); buildWorld(); try{ if(SAVE_PEND){ saveApply(SAVE_PEND); SAVE_PEND=null; } }catch(e){ console.warn("save apply",e); } SAVE_ON=true; hideOv($("start")); paused=false; setMusic($("musicChk").checked); try{ saveGame(); }catch(_){ } }
 function showWho(){ const p=players[chosen]||{}; $("cNm").textContent=p.name||""; $("cDs").textContent=p.text||""; }
 function showAccWho(){ const k=curSlot, sn=SLOTS.find(s=>s.k===k).n, i=chosenAcc[k], a=i>=0?accs[k][i]:null; $("aNm").textContent=a?(a.name||sn):"不戴"+sn; $("aDs").textContent=a?(a.text||""):"清清爽爽的樣子，也很好看。"; }
 setInterval(()=>{                                      // 預覽：站立／走路兩個姿勢輪流
@@ -8048,13 +8055,68 @@ function galBuild(){
   $("galSum").textContent="共 "+GALS.length+" 張";
 }
 
+
+/* ---------- 存檔（v1）：只存「做過的事」，不存正在發生的事；進度存在玩家自己的瀏覽器 ----------
+   存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
+   不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
+   之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v398";
+let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
+function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
+function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
+function saveRead(){ return saveMigrate(saveRaw()); }
+function saveBuild(){
+  const acc={}; for(const k of ["eye","neck","cloth"]){ const i=chosenAcc[k], a=i>=0?accs[k][i]:null; acc[k]=a?(a.name||""):""; }
+  const gogBoth=!!(QP.sp&&QP.sp.length&&QP.sp.every(q=>q.gog));
+  const pondSt=gogBoth?5:(QP.st>=3&&QP.scarf)?3:0;
+  return {v:SAVE_V,game:GAME_VER,t:Date.now(),char:(players[chosen]||{}).name||"",acc,
+    cer:!!(GATH.got&&!GATH.busy),
+    pond:{st:pondSt,heard:!!(QP.heard||pondSt>0),scarf:!!(QP.scarf||pondSt>=3),gog:gogBoth,uses:QP.uses|0,mute:!!QP.mute,sun:!!QP.sunUsed},
+    pile:PILE.st==="sleep"?1:0,
+    seen:[...seenSet]};
+}
+function saveGame(){ if(!SAVE_ON) return; const old=saveRaw(); if(old&&typeof old.v==="number"&&old.v>SAVE_V) return;      // 遇到比這份遊戲更新的存檔：不覆蓋
+  try{ localStorage.setItem(SAVE_KEY,JSON.stringify(saveBuild())); }catch(_){ } }
+function saveClear(){ try{ localStorage.removeItem(SAVE_KEY); }catch(_){ } }      // 只清存檔，不碰成就
+function saveRowSync(on){
+  const sv=on?saveRead():null, row=$("sSaveRow"), info=$("sSaveInfo");
+  row.hidden=!sv; $("sGo").hidden=!!sv; info.hidden=!sv;
+  if(sv){ const d=new Date(sv.t||0); info.textContent="上次存檔："+(isFinite(d)?(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"):"—")+"（"+(sv.char||"？")+"）"; }
+}
+function saveContinue(){
+  const sv=saveRead(); if(!sv){ saveRowSync(true); return; }
+  if(sv.pond&&sv.pond.gog&&!accs.eye.some(a=>a._dv)) accs.eye.push(DVACC);      // 面鏡兩邊都給過了：衣櫃裡要有潛水面鏡
+  const ci=players.findIndex(p=>p.name===sv.char); chosen=ci>=0?ci:0;
+  for(const k of ["eye","neck","cloth"]){ const i=accs[k].findIndex(a=>a.name===(sv.acc||{})[k]); chosenAcc[k]=(sv.acc&&sv.acc[k]&&i>=0)?i:-1; }
+  (sv.seen||[]).forEach(k=>seenSet.add(k));
+  SAVE_PEND=sv; enterGame();
+}
+function saveApply(sv){      // 世界建好之後，把「做過的事」補回去（玩家回到庭院入口）
+  if(sv.cer){ const G=GATH; gNpcs(); G.got=true; G.love=true; G.busy=false; G.ph="idle"; G.talked=true; if(G.go&&G.hu){ G.go.x=13; G.go.y=8; G.hu.x=14; G.hu.y=8; G.go.moving=G.hu.moving=false; } }
+  if(sv.pond){ QP.rs=sv.pond; }
+  if(sv.pile){ const B=PILE.bow, o=PILE.sp; PILE.fin=true; PILE.st="sleep"; PILE.carry=false; PILE.reveal=false; PILE.sc=null; PILE.hasBq=true; PILE.bGo=null; B.mode="sleep"; B.x=PILE.bk.x-.34; B.y=PILE.bk.y; B.b=null; B.hop=0; if(o){ o.b=null; o.hop=0; } }
+}
+function qpRestore(){      // 池塘（小精靈要等池塘初始化後才有）
+  const r=QP.rs; QP.rs=null; if(!r) return;
+  QP.heard=!!r.heard; QP.scarf=!!r.scarf; QP.uses=r.uses|0; QP.mute=!!r.mute; QP.sunUsed=!!r.sun;
+  if(r.gog){ QP.st=5; QP.gotG=true; QP.gogN=0; QP.sp.forEach(q=>{ qpUndress(q); q.gog=1; q.mode="wade"; }); }
+  else if(r.st>=3){ QP.st=3; }
+  else QP.st=0;
+  QP._b=QP.st>=2; QP._s=!!QP.scarf;      // 石雕換圖不要再閃一次
+}
+$("sCont").addEventListener("click",saveContinue);
+$("sNew").addEventListener("click",()=>{ askYN({eye:"重新開始",title:"要重新開始嗎？",text:"目前的遊戲進度會被清掉\n（已獲得的成就不會消失）",yes:"先不要",no:"重新開始"},()=>{ paused=true; },()=>{ saveClear(); paused=true; saveRowSync(true); $("sGo").focus(); }); });
+setInterval(()=>{ if(SAVE_ON&&!document.hidden) saveGame(); },4000);
+addEventListener("pagehide",()=>{ try{ saveGame(); }catch(_){ } });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ try{ saveGame(); }catch(_){ } } });
+
 /* ---------- 調音面板：每首曲子自己拉音量，數字可複製 ---------- */
 const TUNE=[["sled","雪橇"],["stall","溫泉攤位"],["wedding","捧花"],["photo","女僕照"],["chaos","女僕照＋藍蝴蝶結追擊"],["chase","藍蝴蝶結追擊"],["watch","小精靈觀賞模式"],["dive","池塘潛水"],["gallery","畫廊"],["snow","雪地"]];
-let TUNE_CUR=null, TUNE_TK=0;
+let TUNE_CUR=null, TUNE_TK=0, TUNE_ON=false, TUNE_W0=null;
 function tuneVal(m){ const v=FBASE[m]; return v==null?FDEF:v; }
 function tuneSave(){ try{ const o={}; for(const [m] of TUNE) if(FBASE[m]!=null&&Math.abs(FBASE[m]-(FBASE0[m]==null?-1:FBASE0[m]))>1e-9) o[m]=FBASE[m]; localStorage.setItem("wg_tune",JSON.stringify(o)); }catch(_){ } }
 function tuneText(){ return "調音結果（音量倍率）\n"+TUNE.map(([m,n])=>n+"："+tuneVal(m).toFixed(2)+(FBASE0[m]!=null&&Math.abs(tuneVal(m)-FBASE0[m])>1e-9?"（原 "+FBASE0[m].toFixed(2)+"）":"")).join("\n"); }
-function tuneStop(){ if(TUNE_CUR&&MINI.want===TUNE_CUR){ try{ miniMusic(null); }catch(_){ } } TUNE_CUR=null; clearInterval(TUNE_TK); TUNE_TK=0; tuneUi(); }
+function tuneStop(){ if(TUNE_CUR&&MINI.want===TUNE_CUR){ try{ miniMusic(null); }catch(_){ } } TUNE_CUR=null; clearInterval(TUNE_TK); TUNE_TK=0; if(TUNE_ON&&MUSIC.el) try{ MUSIC.el.pause(); }catch(_){ } tuneUi(); }
 function tuneUi(){ document.querySelectorAll("#tuneList .tuneRow").forEach(r=>{ const m=r.dataset.m; r.querySelector("button").textContent=(TUNE_CUR===m)?"■ 停止":"▶ 試聽"; }); $("tuneOut").value=tuneText(); }
 function tuneBuild(){
   const box=$("tuneList"); box.innerHTML="";
@@ -8072,8 +8134,8 @@ function tuneBuild(){
         let real; if(c.g) real="WebAudio 增益 "+c.g.gain.value.toFixed(2); else { const ov=c.el.volume; let ok=true; try{ c.el.volume=ov>.5?ov-.1:ov+.1; ok=Math.abs(c.el.volume-(ov>.5?ov-.1:ov+.1))<.01; c.el.volume=ov; }catch(_){ ok=false; } real="播放器音量 "+c.el.volume.toFixed(2)+(ok?"":"（⚠這台裝置不接受音量調整）")+"｜"+(/^https?:/.test(location.protocol)?"網址開啟":"檔案開啟（沒有 WebAudio）"); } $("tuneMsg").textContent="播放中｜"+real+"｜音量滑桿 "+Math.round(VOL.bgm*100)+(c.el.paused?"｜（還沒開始播）":""); },300); }); box.append(r); }
   $("tuneMsg").textContent=""; tuneUi();
 }
-function tuneOpen(){ paused=true; clearKeys(); tuneBuild(); showOv($("tune")); $("tune").querySelector(".dlg-body").scrollTop=0; }
-function tuneClose(){ tuneStop(); hideOv($("tune")); paused=!$("ach").hidden; }
+function tuneOpen(){ paused=true; clearKeys(); TUNE_W0=MINI.want||null; TUNE_ON=true; try{ miniMusic(null); if(MUSIC.el) MUSIC.el.pause(); }catch(_){ } tuneBuild(); showOv($("tune")); $("tune").querySelector(".dlg-body").scrollTop=0; }
+function tuneClose(){ TUNE_ON=false; tuneStop(); hideOv($("tune")); paused=!$("ach").hidden; try{ if(TUNE_W0) miniMusic(TUNE_W0); else if(MUSIC.on&&MUSIC.el&&MUSIC.el.src) MUSIC.el.play().catch(()=>{}); }catch(_){ } TUNE_W0=null; }
 $("tuneBtn").addEventListener("click",tuneOpen); $("tuneClose").addEventListener("click",tuneClose); $("tune").addEventListener("pointerdown",ev=>{ if(ev.target===$("tune")) tuneClose(); });
 $("tuneCopy").addEventListener("click",()=>{ const t=tuneText(), ta=$("tuneOut"); ta.value=t; ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){ } try{ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{},()=>{}); }catch(_){ } $("tuneMsg").textContent=ok?"已複製，貼給我就好":"請長按下面的文字框全選複製"; });
 $("tuneReset").addEventListener("click",()=>{ for(const [m] of TUNE) if(FBASE0[m]!=null) FBASE[m]=FBASE0[m]; else delete FBASE[m]; tuneSave(); const was=TUNE_CUR; tuneStop(); tuneBuild(); });
