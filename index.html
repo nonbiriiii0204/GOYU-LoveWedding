@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="color-scheme" content="light">
 <title>五悠日和 — 今日、ふたりの日</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Jost:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>#ldr{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(170deg,#f1f5ff,#fbf7ff 55%,#fff3ee);font:500 14px/1.4 "Noto Sans TC",system-ui,sans-serif;color:#7a6a82;letter-spacing:.1em;transition:opacity .35s}#ldr.out{opacity:0;pointer-events:none}#ldr i{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:50%;background:#cc7186;animation:ldrB 1s ease-in-out infinite}#ldr i:nth-child(2){background:#8094db;animation-delay:.16s}#ldr i:nth-child(3){background:#f0b27a;animation-delay:.32s}@keyframes ldrB{0%,80%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-8px);opacity:1}}@media (prefers-reduced-motion:reduce){#ldr i{animation:none}}</style>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Jost:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&family=Dokdo&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Jost:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&family=Dokdo&display=swap"></noscript>
 <style>
   /* 配色：白 / 粉（偏紅）/ 淺橘 / 淺藍 / 天藍（偏紫） */
   :root{
@@ -148,11 +149,17 @@
   #again:active,#musicBtn:active,#thxBtn:active,#achBtn,#mapBtn:active{transform:translateY(1px)}
   #musicBtn[aria-pressed="false"]{color:var(--ink-3);background:var(--surface-2)}
   @media (pointer:coarse){body:not(.watching) #toast{left:156px!important;right:12px;transform:none!important;max-width:none!important;text-align:center;pointer-events:none}}
+  .gapRow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line-2);font-size:13px}.gapRow .gw{flex:0 0 34px;font-weight:700}.gapRow .gt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gapRow input{width:46px;font-size:13px;text-align:center}.gapRow{flex-wrap:wrap}.gapRow .gn{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--ink-2)}.gapRow .gfx{flex:0 0 100%;display:flex;gap:4px;padding-left:34px;box-sizing:border-box}.gapRow .gfx select{flex:1;min-width:0;font-size:12px;padding:2px;border:1px solid var(--line-2);border-radius:6px;background:#fff}#gapTop .btn{padding:5px 14px;font-size:13px;min-height:0}#gapTop{position:sticky;top:calc(-1*var(--s5));z-index:3;background:var(--card,#fff);margin:calc(-1*var(--s5)) calc(-1*var(--s5)) 0;padding:var(--s5) var(--s5) 6px;box-shadow:0 6px 8px -6px rgba(90,70,50,.25)}.gapRow button{padding:2px 8px;font-size:12px}.gapRow.cur{background:#fff3ee}.gapRow.tov .gtx{background:#fff3c8!important}.gapRow.ov input{background:#fff3c8}
   .tuneRow{padding:8px 0;border-bottom:1px solid var(--line-2)}.tuneRow .tn{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px}.tuneRow input[type=range]{width:100%;margin:6px 0 0}.tuneRow .tv{font-size:12px;color:var(--ink-2)}
   #toast{white-space:pre-line}
   #galList{display:flex;flex-direction:column;gap:18px}
+  #tips .card{max-width:520px}.tipC{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 0 0 1.5px #e3e0f0}.tipC h3{margin:0 0 6px;font-size:15px;letter-spacing:.08em;color:var(--ink-1)}#tips .tipC p{margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink-2);white-space:pre-line;text-align:left}#tips .tipC h3{text-align:left}.tipC code{background:#f1eefb;border-radius:5px;padding:1px 5px;font-size:12.5px}.tipR{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tipR input{flex:1;min-width:120px;border:1.5px solid #d9d4ea;border-radius:10px;padding:7px 10px;font-size:14px;background:#fff;color:var(--ink-1)}.tipB{border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;background:#f3dcc0;color:#6b4b34;cursor:pointer}.tipB.on{background:#cc7186;color:#fff}.tipM{font-size:12px;color:var(--ink-3)}
+  #gal{padding:6px}#gal .card{max-width:820px}#gal .dlg-body{padding-left:10px;padding-right:10px}
+  @media (max-width:520px){#gal{padding:3px}#gal .dlg-body{padding-left:6px;padding-right:6px}.galCard{padding:6px 6px 10px}}
   .galCard{background:#fffaf2;border-radius:14px;padding:10px 10px 12px;box-shadow:0 0 0 2px #e6cfa8,0 0 0 5px #fffaf2,0 0 0 6px #e6cfa8,0 6px 14px rgba(120,90,50,.16)}
   .galCard canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px;background:#eef4fb}
+  .galPlay{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;background:#f3dcc0;color:#6b4b34;cursor:pointer}
+  .galBarW{display:flex;align-items:center;gap:8px;margin:8px 2px 0}.galBar{flex:1;min-width:0;accent-color:#cc7186;height:22px;margin:0}.galTm{font-size:11px;color:var(--ink-3);letter-spacing:.04em;min-width:68px;text-align:right;font-variant-numeric:tabular-nums}
   .galCard h3{margin:10px 2px 2px;font-size:15px;font-weight:700;color:var(--ink-1);letter-spacing:.08em;text-align:center}
   .galCard p{margin:0 2px;font-size:12.5px;color:var(--ink-3);text-align:center;white-space:pre-line}
   .tipToast{zoom:1.25;display:block;width:fit-content;white-space:pre-line!important;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:#fff;color:var(--ink-2);box-shadow:var(--shadow-card);padding:10px 16px;font-size:13.5px!important;line-height:1.5;text-align:left}
@@ -619,6 +626,7 @@
 </style>
 </head>
 <body>
+<div id="ldr"><div><i></i><i></i><i></i></div><div>載入中</div></div>
 <div id="app">
   <div id="hud">
     <span id="title"><span class="tm">今日、ふたりの日</span><span class="ts">五悠日和</span></span>
@@ -756,7 +764,7 @@
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="achT">
     <div class="dlg-bar">
       <div class="ttl"><h2 id="achT">成就</h2><span class="eyebrow" id="achSum"></span></div>
-      <div id="achBar2"><button id="achEye" class="btn" type="button" aria-pressed="false" aria-label="看全部成就的說明" title="看全部成就的說明（可複製）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="dexBtn" class="btn" type="button">圖鑑</button><button id="galBtn" class="btn" type="button">畫廊</button><button id="tuneBtn" class="btn" type="button">調音</button>
+      <div id="achBar2"><button id="achEye" class="btn" type="button" aria-pressed="false" aria-label="看全部成就的說明" title="看全部成就的說明（可複製）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="dexBtn" class="btn" type="button">圖鑑</button><button id="galBtn" class="btn" type="button">畫廊</button><button id="tuneBtn" class="btn" type="button">調音</button><button id="gapBtn" class="btn" type="button">劇情時間</button><button id="tipBtn" class="btn" type="button">小提醒</button>
       <button id="achClose" class="btn btn-icon" type="button" aria-label="關閉">✕</button></div>
     </div>
     <div class="dlg-body"><div id="achMed"></div><div id="achList"></div></div>
@@ -775,10 +783,30 @@
     <div class="dlg-body"><div id="tuneList"></div><p id="tuneMsg" style="margin:10px 0 6px;font-size:13px;color:var(--ink-2);white-space:pre-line"></p><textarea id="tuneOut" readonly rows="6" style="width:100%;box-sizing:border-box;font-size:13px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button id="tuneCopy" class="btn btn-primary" type="button">複製數字</button><button id="tuneReset" class="btn" type="button">還原預設</button></div></div>
   </div>
 </div>
+<div id="gapP" class="overlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="gapT">
+    <div class="dlg-bar"><div class="ttl"><h2 id="gapT">劇情時間</h2><span class="eyebrow">調整捧花台詞的間隔與動作時間</span></div><button id="gapClose" class="btn btn-icon" type="button" aria-label="關閉">✕</button></div>
+    <div class="dlg-body">
+      <div id="gapTop"><canvas id="gapCv" width="300" height="190" style="width:100%;max-width:230px;display:block;margin:0 auto 6px;border-radius:12px;background:#e9d3ac"></canvas>
+      <div id="gapTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div>
+      <div style="display:flex;gap:8px"><button id="gapPlay" class="btn btn-primary" type="button">▶ 從頭播</button><button id="gapStop" class="btn" type="button">■ 停止</button></div></div>
+      <div id="gapList"></div>
+      <p style="margin:10px 0 4px;font-size:12px;color:var(--ink-2);line-height:1.5">每列：左邊小字＝台詞（可直接改，Enter 換行；黃底＝改過）；「隔」＝這句出現後多久出下一句；「留」＝這句的氣泡停多久（留比隔長，兩人的氣泡就會同時出現）；第二行可選這句的氣泡表情、表情冒在誰頭上、跳跳（點 ▶ 從那句開始播）。注意：「今天也想把幸運」「那我要丟捧花囉」「大家都在看耶」「咳、咳咳」「在呢～親愛的」「先吃掉」「偷喝酒」「怎麼一直在亂講話」這幾句的關鍵字會觸發跳跳或氣泡表情，改掉就不會觸發，要換先跟我說。上面是簡化小舞台，只預覽台詞、時間、氣泡表情和跳跳；鏡頭與小精靈歡呼不在裡面。調好按「複製數字」貼給我。</p>
+      <textarea id="gapOut" readonly rows="5" style="width:100%;box-sizing:border-box;font-size:12px"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px"><button id="gapCopy" class="btn btn-primary" type="button">複製數字</button><button id="gapReset" class="btn" type="button">還原預設</button></div>
+    </div>
+  </div>
+</div>
 <div id="gal" class="overlay" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="galT">
     <div class="dlg-bar"><div class="ttl"><h2 id="galT">畫廊</h2><span class="eyebrow" id="galSum"></span></div><button id="galClose" class="btn btn-icon" type="button" aria-label="關閉">✕</button></div>
     <div class="dlg-body"><div id="galList"></div></div>
+  </div>
+</div>
+<div id="tips" class="overlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="tipT">
+    <div class="dlg-bar"><div class="ttl"><h2 id="tipT">小提醒</h2><span class="eyebrow">給自己看的小工具</span></div><button id="tipClose" class="btn btn-icon" type="button" aria-label="關閉">✕</button></div>
+    <div class="dlg-body"><div id="tipList"></div></div>
   </div>
 </div>
 <div id="mapDlg" class="overlay" hidden>
@@ -2469,6 +2497,7 @@ ART.emo_awk="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAAkCAYAAACQVDZDA
 ART.emo_cry="data:image/png;base64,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";
 ART.emo_shy="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAAkCAYAAACQVDZDAAAEX0lEQVR4AexbbY4cOwjs5H+OmUvkALlEjpkDbKYiIXkRHgMGm+716PH8AS6qoFGkSPl+nd+pwKnAtgqcAdxW+rqJP5y/uorqMksZQGf/PuqW6dnMeL+8aqNwvPm17zhP7VmLb4kLGUAuwEKgjY3CaTEz9pyn9pzB5WCOK8D7M34hR0ThtOghA9gCPnEfVfgonKAaX8QnCo/jZOPzfHc8Tw1gdoGz8e/YsAjOq+u6Oh/VKDtvBL5rACMSU5E06+p8xCk7bzY+6WhX5GzPK/erciMPbJU25IJ58pkH0JvIQ46/WZUbeWA8f9YZuWBZ+IS7Igfl6q3ZHLLxe7pw78ltGkBPAhCLtGwO2fjvarEz9zted/FVqJ+Vg2kA4xpRE8lavAwVWRyycD01qMTFwz/yjXoAKxWtEpfIZhwsfwUqfRMWLuoB9JfmHi8tRctWFM0lGi9Cf0VOEbqsGKoBrFisipysxa8a//fnr4tM4kg+rB6/9GbmruK3oOWkGkBrcdAYMukt+bB6/NKbmTttsWZyWN/u4tTrCfGf9V8XIe1doYNMYkI+rB6/9Ea6Cx/AHmFKPusnnN0rdJBJXMiH1eOX3njuLIPMuf748/tTyln/J7DXwcLtFR72H9fBgWf9HO/deTiAliJx4qeBcul5neSotbecU3bvotRZvk/kXKlTw204gCCtsZXCNHy0MZoitVgrdVq5tTwt+5WaLLyiYyvqDBnAisKimwe8J+p8oib0iltVndMDWFUYb8D/88T/nqjziZqkFlfWOTWAlYVJjfDePVHnEzVJ/a2u0z2A1YVJzfDc3V3nt9dvpJv/hQuPn/VzPDq/qH2jfcZ6h94NB1BTpNkGjd73mqPh1nurub9DAzU6pBjUnCzDL2Fm3Gm/AWh9l3/WL2FruA0HUALGHQiT4cyNfFi5D2fck+G8yzRFAjdwxdqzWb+Eq+UmvT1314WekF1CQciHVXAP30tvrHfuAbQmumM8GkMm8ScfVo9fenPuvlYFzgB+gX5X/JO0Iqcdn4JqACsWqyKnHQ08Oa+r4reg5aQawOvhP22xVpYhmlM03kwtKnGZ0RHxVj2AlYpWiYumCScmvwKVvgkLF/UA5pdwbwZL0bKZZnEBLiybfw8fuWE9/1e8Nw0gigfbVSjkhu3Kf/L6K7Cib8gB87Oce4ncMAuKaQAtwNGxVmGe/MgB87yNeIPcsAisHsaqf2FB+aEHRuenrl6N5gE8Dcz5hLwNtLDZ0TsLv4jYHRrf9W6kyTSAO8SNBET7d2icaeBIP/SQ9WKRv7Ve3Oi+xcB+FB/th85ozHd4ERqHAwhRZD0yINJaL25032JgP4qP9kNnNOY7vB0awQd5W8Nda63Psm8xVu3RM7JeTq6hFze6j8Jp8wwHsA2m/YgI92vPhL9ypeZh7eXl/Htxo/sonFGe1s9z4tz6n7iHxta4xtZn2XOciPNwACWCEYkrY3DNnCv3a88c55znKyDVfh51HcI/AAAA//92s+WbAAAABklEQVQDAFdoOHGW4Tu8AAAAAElFTkSuQmCC";
 ART.emo_sweat="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAAkCAYAAACQVDZDAAAEWklEQVR4Aexby23YMAxNOk2X6rVD9dqluk0aBiDCEKb4lUQ7CsBaH+p9KNPJpT9ezs+pwKnAtgqcBtxW+r7Eb8Gfvo76KpvSgMH7e+tbpmcr4/cVdVuFE+W3nuM6rXMrvievpAG5AY8AmluFQzFnjLlO63yGloOpV4Dfj37iOqMKh6KXNCAFfOK4qvBVOEU1fkE9VXgcZzY+57vjPNWAsws8G/+OF1aheXVdV/NhjWbzVuCHGrCCGItkea7mQ02zeWfjow/6BE46XzlexQ08EKu8ARdEhM/dgFEiFPf77z8cup9Zbish8EBY87N5wAWRxdHOr+DYrWGnxwi3qwEjBPRCsPnwSfes46wGjWc2/oh/J/dI1132OtTPq8HVgHUX0RPJW7wZLmZpmIUbqUEnLRH9lWfMDZgtGv+tx+ceU1ktHi5vbsaXl+vkf1ag0zvh0WJuwE+rzxx5iiZVAJsPn1Ketl6hhXJU4mW9oa5KTYhZ8azyZ9ViasBssSRT0rpFfFaThePkfK0A3hc+v+7um1W9C+gLnxlHVk2mBswIucNZa7FGXvil8fno7NVehaYr3P1rRwGtwPQGlF7EP79+fuiQ9j82zz/pClQ1Mr8nPo8IrdIW4eZnuB8+5/lVc7UBOxWJm+6iTbosaZ37OPN4Bbq8A1cOLNrUBrwCftKapUi7/HbRJn1IpPVd9YrySj6k9SjP1bltDbjC3JXh6jXJx/kTu7rSz8Tb1oD4gi4t6yFzV+DpH5jd/rY1oGTc/YacA6cCN67Atga8cc1M0rt8YF7ff0yCNyS9S3vdQNuKUm3AbJG0PzW1/VG1stpG2Nm9jK8s94rzT//AVPizvJ9qA1ZcpvQySusVnFYMS5GsWDRv1QVSzpXjDnfn8utMXuVvSQOCdzDEA9ZP3LMCFR+Yzs5X+VvWgJ2LndEGH5XReW1/dLZqb9Zv+Yy+jpoyfqJnTQ3YsVidNElNJq1HL2vHOc2Dtr9Cc+Zd0PRr+5I/qyZTA0okT1m3FmvkFy6Kxyhf26vQRDkyeOCLYuFYWsd96ZnRImFm1iUf0nqGi581N2CnonXSwgt6NX/CGryMPDr5yr4T3BvMo/48WswNGBVzl3Oeos32NEsL4ELM1i/hAzeEtP8d110NCMWD2FUo4IbYxX944xVYcW/AARFXmTsJ3BAeFFcDeoCrc73GIvzAARE5W3EGuCEqsCSM1f/DAvxASHqesh716G7Ac4FzXpnoBXrU7Lg7j76K3B0eR3eneXI14A5zmoHq/R0eMxeo+Qc/GFIu8NOQ8rR1igFjLb96H3xWY47wKjyqDQimMCQxIISGlKetUwwYa/nV++CzGnOEt8Mj6AFeGrBGg+55xhRj1RjuDEPi5B6kPG29CofyqA1Ik3GsCeH71jnir3zi5cFT4uX6pTxtvQpH46H7nBPmdP+JY/BIg3uke54xx6mYqw14JbCCuDMG98y18n3rnOOceb4CV7XPo65D+A8AAP//roYi7AAAAAZJREFUAwAlf1RiA0iDKwAAAABJRU5ErkJggg==";
+ART.emo_heart="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAAkCAYAAACQVDZDAAAFZklEQVR4AexbQY4VOwx8sGfDHbkDmgOMuAN3ZMMBhlcjWbJMOy4nTjqv1SPVT+I45bLdHqQv+Pq4f+4K3BU4rQL3AJ5W+n0Df3T+7JvRvsqmDGBn/z72LdO1ldl+9WZbxdMbn31ndbJnlj/jVzKANoGMAO1bxaM5Z+ytTvY8Q8vNGVfA9id+cexRxaPZSwZQE15xX1X4Kp6iGj9ETxWf5ZnNb+O94nloAGcXeDb/KzasQvPquq6OJzWaHbeCv2sAKwJLkZh1dTzRNDvubH7JQ6+Iqc8r96tiIw6wKjfEAnripQewN1CPOPtmVWzEAWz8WWfEAmbxC++KGBLLW2drmM3v5QV7T+zUAPYEgLBKzNYwm79VizNjt3S9yt0O9ctqSA1gXSP2ZMoWb0YWszRkef/+eHtoeLlqH9l7vmLPapF3V1zpAWSLJk2Q1Sua3OvV87V2Vot9d5/jCkg/rOeRHTbrhzPsAParsNM3kdFCD2BUSBQcsH6wAdpuz3IHOyDnlWumaNCo4enUPrL3fLU9o0W/8/YsHzR6HGIXH1nFfrS2fFhNR7yjNujS8Pi0j+w93147NYBRsSAuEiA+srb8GZ9IU4u/9w66APseNkDb7VnuYAfk/Irrkf4/v94fwBn5sN8CdANWI2yAttuz3MEOyNlbWU3UAHpBsvYj4WgakOWq9GeKdaTdahAfWe29Pkc+jCbNN7qP9ET833++fbrYXv7P++m2/D+MDvGRtSWS8Wm9l7vhARwVsnvjpFDselQPfJQAy1Hpt3KQ0UuA1b9SG6tpdf/CAVxRJDQNYIskfiu0IdZRU2BnIbnZIRzlZeNf2Y/5Bkbr3Ns/Rls4gFduHnJjigS/UaCJQIZnlbaMpsjX/pKJ/F/lHr0DqvVuM4BXbVx1w3bnsx/pt9/vu0s+Vd82A7ikcaeW+nHa/yVk0r4HJa7SjD8khgfwblzcOPHY/ZdMdS+r+aSOZ60z+jc8gChGdaGr+aBxBLvpyeTy5fmT8a/KleF5SvuS0dbry2jp5R59Fw4gW6SqJDM8rLbRIuF9Rhf8I1TzRfEy96PaRt9ntLLfQLUmho/RFg5gphiMqBbf6PsWt3fHFEneVuljeTLaRGPVCo1Alq/nTTZGl//zUZW2Kp6npEfpAIIQ4gDsM+h5k+Gv8h3VOfq+Kg+Wh9ULP4DlPctvVOPoe5t3+QBKAFYo/AB59wor9AJZrT1vsjGO/Gf+SYqcgKO4LdtMTa24uINeAPsMet5E/NQAzigWkgEigd79DE1eLM/O6ocf4PHsbPf+FgnyAXbQ3vstsPrhB2RyZTVRA5gJLL6v0DjRyhZL/NkVTQNYf+1XramCD7kItNbsvkJLNmaPf0WuUVx6AEeKJolgjQQx9yNaGH7Wh/0lw/Lt6IeeCXbUJ5p6volZ/ctooQdQEmVXaRpW9s2ZfpmiHelEnoKj+4xtVIsXC7yAdz/bjtjA7Dg9/NI7rD3ve9+kBhDFA3qDjb5DbGCUp+o9miWo4rwqz4q+IQbA1lB6h5V90/JDbKDlY+9SA2gfrzxnE+vRhhhAz9uKN4gNVHB5HKv/hQXyATw9V7H35pgewLuBcz6Z3gZm1JzRu4y+Ct8zcmz1LsopNYBnJBclUH1/Ro4jDYzyRz4CzxfxNTy/yK45sI/8q++RZzVni68ix3AAkZTAEwMhGp5fZNcc2Ef+1ffIs5qzxXdGjtCDuBqwaei7zF5zrNqjZwIvps3B84vsVTw6TjiA2ln2kRB7z56Ff+UqzcPqxbX6Pb/IXsUTxdH3NibO+v6Ke+SoYXPUd5m95ak4hwN4JLAi8M4cNmer1d6zZ8tzn8crcFT7cdZ1DP8AAAD//4y6Z8cAAAAGSURBVAMAjzggcZumHCMAAAAASUVORK5CYII=";
 ART.tigerPool="data:image/png;base64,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";
 ART.leoPool="data:image/png;base64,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";
 ART.onsenIcon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAgCAYAAAB3j6rJAAAA/ElEQVR4Xs2W0Q3DIAxEU9SVukpH6FAdoat0qFZUIkLBnC/4QH2fBNmPA5JsW5Db/fkJlviRFEUUhERUaSxLhBGGiTAFVAxvDSvJzuuKsAVUDCeiZljk/XpcikwvvTOpDouocUXYVVnzmNQKrgiibhQlJMLAptIVYQuomJ5IhtlCKMIUUCFLBEmXG4Xm7CLsNa1hGiCannnAEumNnwHVaJ5ZEpneuJLSI6Fmqw5rdpAd1ij/J4K2aBZ1z7T6VW79w2SHZmtWJGP1uFqx1xNVN8dboPu7Z+HJeU1rSq1dxNq7mRwX05yR44QZWD2aRKyPmgq0SCjiHWQEamrxBWAhhXUpqEmVAAAAAElFTkSuQmCC";
@@ -3509,7 +3538,7 @@ function stCust(c,dt){
   else if(c.ph==="shift"){ if(stPath(c,dt)){ c.ph="ask"; c.t=0; o.moving=false; o.face=-1; } }
   else if(c.ph==="arrive"){ if(c.t>.4&&!c.h2){ c.h2=1; o.jp=time; } if(c.t>.85){ c.h2=0; c.ph="ask"; c.t=0; c.t0=time; } }
   else if(c.ph==="take"){ if(c.t>=.4){ c.ph="eat"; c.t=0; const [x,y]=[o.x+(o.gx||0),o.y+(o.gy||0)];
-      if(c.ok){ o.b={t0:time,txt:"♡",life:2.0}; burst(x,y,3,0); ST.right++; if(achInc("stallOk")>=3) achAward("stallJob"); } else emote(o,["cry","angry","sweat"][Math.floor(Math.random()*3)],2.4); } }
+      if(c.ok){ emote(o,"heart",2.0); burst(x,y,3,0); ST.right++; if(achInc("stallOk")>=3) achAward("stallJob"); } else emote(o,["cry","angry","sweat"][Math.floor(Math.random()*3)],2.4); } }
   else if(c.ph==="eat"){ if(c.t>=2.4){ c.ph="done"; c.t=0; if(c.ok) o.b={t0:time,txt:o.kind==="n2"||o===SN.b||o===SN.d?"みー♡":"ちー♡",life:1.6}; } }
   else if(c.ph==="done"){ if(Math.floor(c.t*3.2)!==Math.floor((c.t-dt)*3.2)||c.t<=dt) o.jp=time; if(c.t>=1.3||ST.ph==="out"){ c.ph="back"; c.t=0; c.slot=-1; stBack(c); } }
   else if(c.ph==="back"){ if(stPath(c,dt)){ o.gx=o.gy=0; c.ph="idle"; c.slot=-1; c.cd=3+Math.random()*5; o.stc=false; o.b=null; } }
@@ -3905,12 +3934,13 @@ function drawEmotes(){
   const g=mctx;
   for(const s of emoList()){
     const e=s.emo; if(!e) continue; const age=time-e.t0; if(age>e.life){ s.emo=null; continue; }
+    const FL=(typeof GATH==="object"&&GATH&&s===GATH.go);
     const hd=s===player?46:(s.px!=null||s.stc?52:s.zOk?headTop(s)+3:(s.bsz||s.size||32)+3);
     const [sx,sy]=toScreen((s.x+(s.gx||0))*T+T/2,((s.fy!=null?s.fy:ri(s.y*32+28))+(s.gy||0)*32-hd+4-(s.hop||0))*1.5);
     const sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fade=age>e.life-.4?Math.max(0,(e.life-age)/.4):1;
-    g.save(); g.globalAlpha=fade; g.translate(sx+30+(e.k==="shy"?24:0)+(e.ox||0),sy+(e.k==="shy"?3:4)+(e.oy||0)); g.scale(sc,sc);
-    const im=art("emo_"+e.k);
-    if(ready(im)){ const fr=Math.floor(age*(e.k==="angry"?8:5))%4; g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); }      // 用你畫的像素圖（4 格循環）
+    g.save(); g.globalAlpha=fade; g.translate(sx+(FL?-1:1)*(30+(e.k==="shy"?24:0)+EO(s).x)+(e.ox||0),sy+(e.k==="shy"?3:4)+(e.oy||0)+EO(s).y); g.scale(sc,sc);
+    const im=emoSheet(e.k,FL);
+    if(ready(im)||(im&&im.getContext)){ const fr=Math.floor(age*(e.k==="angry"?8:5))%4; g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); }      // 用你畫的像素圖（4 格循環）
     else { g.fillStyle=C.white; g.beginPath(); g.ellipse(0,0,21,15,0,0,7); g.fill(); g.beginPath(); g.moveTo(-15,6); g.lineTo(-8,13); g.lineTo(-27,16); g.closePath(); g.fill(); drawEmoIcon(g,e.k,age); }
     g.restore();
   }
@@ -4487,8 +4517,8 @@ function qpJump(o){ const d=pondD(o.x*32+16,o.y*32+20); return (d>-17&&d<13)?Mat
 function qpRest(q,avoid){ const o=q.o, side=o.x<6?"L":"R", C=QREST[side].filter(p=>!qpSegHit(o.x,o.y,p[0],p[1])&&!(avoid&&Math.hypot(p[0]-avoid[0],p[1]-avoid[1])<.5)); if(!C.length||q.xs!=null) return false; const p=C[Math.floor(Math.random()*C.length)], pool=QPW[side]; let best=pool[0], bd=1e9; for(const w of pool){ const d=Math.hypot(w[0]-p[0],w[1]-p[1]); if(d<bd){ bd=d; best=w; } }
   q.rp=p; q.re=best; q.rs=0; q.rrnd=(avoid&&avoid.rr!=null)?avoid.rr:Math.random()*4; q.mode="rest"; q.tg=null; q.via=null; q.viaDone=false; q.dv=-1; return true; }
 function qpRestBoth(q,P){ if(!P||P.spl||P.xs!=null||P.dv>=0||(P.mode!=="swim"&&P.mode!=="wade")||q.xs!=null) return false; if(!qpRest(q)) return false; q.rr=q.rrnd; qpRest(P,{0:q.rp[0],1:q.rp[1],length:2,rr:q.rrnd}); return true; }      // 兩隻一起上岸休息、一起下水
-function qpGiveSp(i){ const q=QP.sp[i]; if(!q||q.mode!=="shore"||QP.gogN<=0) return; QP.gogN--; QP.st=5; q.giving=true; if(i===0&&QP.gogN>0) QP.slide=time; qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time,dur:.9,sx:player.x*32+16,sy:player.y*32-14}); }
-function qpStartPlay(){ QP.st=5; QP.t0=time; const sx=8*32+16, sy=24.2*32+10; QP.sp.forEach((q,i)=>{ qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time+i*.25,dur:.9,sx,sy}); }); }
+function qpGiveSp(i){ const q=QP.sp[i]; if(!q||q.mode!=="shore"||QP.gogN<=0) return; QP.gogN--; QP.st=5; stat("pond_gog"); q.giving=true; if(i===0&&QP.gogN>0) QP.slide=time; qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time,dur:.9,sx:player.x*32+16,sy:player.y*32-14}); }
+function qpStartPlay(){ QP.st=5; stat("pond_gog"); QP.t0=time; const sx=8*32+16, sy=24.2*32+10; QP.sp.forEach((q,i)=>{ qpUndress(q); q.mode="wait"; QP.fly.push({q,t0:time+i*.25,dur:.9,sx,sy}); }); }
 function qpUpdate(dt){
   if(!qpInit()) return; if(QP.rs) qpRestore(); const S=QP.sp;
   { const sp9=qpSpot(930); if(sp9){ const c=qpRestC(); sp9.x=c.x; sp9.y=c.y; } }
@@ -5609,7 +5639,8 @@ function drawSled(g,px,py){
 }
 function drawNpc32(g,s){
   const cx=ri(s.x*32+16), fy=ri(s.y*32+28), bob=reduceMotion()?0:ri(Math.sin(time*3+s.id)*1.2);
-  shadowAt32(g,cx,fy+1,10,3,s.sheet); { g.save(); g.globalCompositeOperation="multiply"; E(g,SHD,cx+2,fy,13,4); g.restore(); }      // 五條／虎杖等：腳下加一圈明顯的影子
+  if(npcArt(s)) shadowAt32(g,cx,fy+1,12,3,s.sheet);      // 五條／悠仁（她的圖）：只畫一圈跟地面同色系的影子，不再疊 multiply 的粗影子（在屋內木地板上顏色會怪）
+  else { shadowAt32(g,cx,fy+1,10,3,s.sheet); { g.save(); g.globalCompositeOperation="multiply"; E(g,SHD,cx+2,fy,13,4); g.restore(); } }      // 其他 NPC：腳下加一圈明顯的影子
   if(!(s.sheet&&drawSheet(g,s.sheet,"down",s.moving?(Math.floor(time*7)%2):0,cx,fy-ri(s.hop||0),1,null,time))){
     const A=npcArt(s);
     if(A){ s.bsz=A[1].height-2; let ox=0; if(!s.moving&&GATH.love){ ox=/五條|五条/.test(s.name)?1:-1; }      // 捧花之後兩人靠近、牽著手（間距 32→30px，原圖大小）
@@ -6547,26 +6578,20 @@ function updateGather(dt){
     return;
   }
   if(G.ph==="count"){
-    if(!G.seq){ G.seq=gSeq(DLG.count,0); G.cheerT=G.seq[2].t; const di=G.seq.findIndex(q=>q.tx==="3"); G.dig0=G.seq[di].t-.4; }
+    if(!G.seq){ G.seq=gSeq(DLG.count,0,"count"); G.cheerT=G.seq[2].t; const di=G.seq.findIndex(q=>q.tx==="3"); G.dig0=G.seq[di].t-.4; }
     const seq=G.seq;
     while(G.cn<seq.length&&G.t>=seq[G.cn].t){ const q=seq[G.cn], tx=q.tx; gSay(q.w==="go"?G.go:G.hu,tx,q.life);
-      const tz=tx.replace(/\n/g,""); if(/那我要丟捧花囉/.test(tz)){ G.fake=G.t; }
-      if(/不要突然問我/.test(tz)) emoAll("sweat",2.6);
-      if(/大家都在看耶/.test(tz)){ burst(G.hu.x,G.hu.y-.8,2,0); G.shy=G.t; G.shyOn=true; }
-      if(G.shyOn&&q.w==="hu"&&!/^咳、咳咳/.test(tz)&&!/^[・.。…]+$/.test(tz)) emote(G.hu,"shy",Math.max(2,q.life||2.8));
-      if(/^咳、咳咳/.test(tz)){ G.cough=G.t; G.shyOn=false; G.hu.emo=null; }
+      gApplyFx(gFxAll("count",DLG.count)[G.cn],q);      // 這句的氣泡表情與跳跳（預設＋她在「劇情時間」面板選的）
       if(/^[123]$/.test(tx)||/^接好囉/.test(tx)) gAudience(1);
       G.cn++; }
-    if(G.fake!=null){ const f=G.t-G.fake; G.hu.hop=(f<1.2)?Math.abs(Math.sin(f*7))*7:0; if(f>.9&&!G.fk2){ G.fk2=1; burst(G.hu.x,G.hu.y-.6,0,2); } }
-    if(G.shy!=null&&G.t-G.shy<1.2) G.hu.hop=Math.abs(Math.sin((G.t-G.shy)*10))*3;
-    if(G.cough!=null&&G.t-G.cough<.9) G.hu.hop=Math.abs(Math.sin((G.t-G.cough)*14))*2.2;
+    gHopTick();
     // 致詞後：小精靈們原地跳跳、冒愛心歡呼（約 3 秒）；倒數開始再一起歡呼
     G.cheer=(G.t>=G.cheerT&&G.t<G.cheerT+3)||G.t>=G.dig0;
     if(G.t>=G.cheerT&&!G.pc){ G.pc=1; const L=[...RUN,...(WOR?[WOR]:[]),...GX.map(e=>e.o)]; L.forEach((o,i)=>{ burst(o.x,o.y-.7,3,2); later(.15*i,()=>{ if(G.ph==="count") say(o,i%2?"み！":"ち！"); }); }); gAudience(1); }
     if(G.t>=G.cheerT+1.6&&G.pc===1){ G.pc=2; [...RUN,...(WOR?[WOR]:[]),...GX.map(e=>e.o)].forEach(o=>burst(o.x,o.y-.7,2,1)); }
     G.audT=(G.audT||0)-dt; if(G.audT<=0){ G.audT=6; gAudience(0); }
     if(G.t>=G.seq[G.seq.length-1].t){
-      G.seq=null; G.ph="throw"; G.t=0; G.fake=null; G.fk2=0; G.hu.hop=0; G.pc=0; G.shy=null; G.shyOn=false; G.cough=null;
+      G.seq=null; G.ph="throw"; G.t=0; G.hops=[]; G.go.hop=G.hu.hop=0; G.pc=0;
       const cand=[...RUN,...(WOR?[WOR]:[]),...GX.map(e=>e.o)]; G.tg=cand[Math.floor(Math.random()*cand.length)];      // 一定丟在某隻小精靈身上
       G.L={x:G.tg.x,y:G.tg.y}; G.shower=true;
       burst(G.hu.x,G.hu.y-.6,2,3);
@@ -6611,21 +6636,21 @@ function updateGather(dt){
     if(G.ot==null&&((allIn&&G.t>=2.6)||G.t>9)){ G.ot=G.t; G.cn2=0; G.ringBurst=0; }
     if(G.ot!=null){ const ot=G.t-G.ot, W=Math.PI*4/7; for(const o of G.ringL) if(o.rg) o.rg.a+=W*dt*(ot<7?1:0);
       const lap=Math.floor(ot/3.5); if(ot<7&&lap>=G.ringBurst){ G.ringBurst=lap+1; for(const o of G.ringL) burst(o.x,o.y-.7,2,1); const [bx,by]=gHead(c); burst(bx,by-.8,3,2); gAudience(1); } }
-    if(!G.cseq){ G.cseq=gSeq(win?DLG.win:DLG.lose,.3); const L=G.cseq[G.cseq.length-1]; G.cend=L.t+L.life+.8; }
-    { const seq=G.cseq; while(G.cn<seq.length&&G.t>=seq[G.cn].t){ gSay(seq[G.cn].w==="go"?G.go:G.hu,seq[G.cn].tx,seq[G.cn].life); if(/畢竟悠仁已經被我娶回家了|不過悠仁可不會讓給你們喔/.test(seq[G.cn].tx.replace(/\n/g,""))) emoAll("sweat",2.6); G.cn++; } }
+    if(!G.cseq){ G.cseqK=win?"win":"lose"; G.hops=[]; G.cseq=gSeq(win?DLG.win:DLG.lose,.3,win?"win":"lose"); const L=G.cseq[G.cseq.length-1]; G.cend=L.t+L.life+.8; }
+    { const seq=G.cseq, key=G.cseqK||"win"; while(G.cn<seq.length&&G.t>=seq[G.cn].t){ gSay(seq[G.cn].w==="go"?G.go:G.hu,seq[G.cn].tx,seq[G.cn].life); gApplyFx(gFxAll(key,DLG[key])[G.cn],seq[G.cn]); G.cn++; } }
     if(G.aw&&G.ot!=null&&G.t>G.cend){ G.aw=false; achAward("bouquet"); }      // 等兩位新郎說完祝福，成就才跳出來，不會蓋住氣泡
     if(c&&c.who==="spirit"&&G.t>.3&&!c.r.b) say(c.r,"ち！");
-    const hp=Math.abs(Math.sin(G.t*8))*5; G.go.hop=G.hu.hop=(G.t<4.5?hp:0);
+    const hp=Math.abs(Math.sin(G.t*8))*5; G.go.hop=G.hu.hop=(G.t<4.5?hp:0); gHopTick();
     if(G.ot!=null&&G.t>Math.max(G.ot+7.6,G.cend)&&G.tour0==null) G.tour0=G.t+.4;      // 轉完兩圈後，鏡頭開始巡桌
     // 鏡頭順時針巡桌：右邊那桌 → 左下 → 左上，每桌 4.2 秒；最後鏡頭停在兩位新郎身上說謝謝
     if(G.tour0!=null){ const tt=G.t-G.tour0, ORDER=[1,2,0], k=Math.floor(tt/4.2);
       if(tt>=0&&k<3){ G.slow=true; const ti=ORDER[k], T0=TABLES[ti];
         if(G.tourK!==k){ G.tourK=k; G.cam2={x:T0.x+2,y:T0.y+.6}; later(1.4,()=>{ tableCheers(ti); }); later(2.6,()=>{ for(const q of tableSp(ti)) if(!q.gone) burst(q.x,q.y-.8,2,1); }); } }
       else if(tt>=12.6){ if(G.tourK!==9){ G.tourK=9; G.cam2={x:(G.go.x+G.hu.x)/2,y:(G.go.y+G.hu.y)/2+.4}; G.bye=0; G.byeT=tt; }
-        const bt=tt-G.byeT; if(!G.bseq){ G.bseq=gSeq(DLG.bye,1.4); const L=G.bseq[G.bseq.length-1]; G.bend=L.t+L.life+1.4; G.bi=0; }
-        while(G.bi<G.bseq.length&&bt>=G.bseq[G.bi].t){ const q=G.bseq[G.bi]; gSay(q.w==="go"?G.go:G.hu,q.tx,q.life); if(/先─?吃─?掉─?了/.test(q.tx.replace(/\n/g,""))) emoAll("awk",2.8); if(/偷喝酒/.test(q.tx.replace(/\n/g,""))) emote(G.hu,"shy",Math.max(2.4,q.life||2.8)); G.bi++; }
+        const bt=tt-G.byeT; if(!G.bseq){ G.bseq=gSeq(DLG.bye,1.4,"bye"); const L=G.bseq[G.bseq.length-1]; G.bend=L.t+L.life+1.4; G.bi=0; }
+        while(G.bi<G.bseq.length&&bt>=G.bseq[G.bi].t){ const q=G.bseq[G.bi]; gSay(q.w==="go"?G.go:G.hu,q.tx,q.life); gApplyFx(gFxAll("bye",DLG.bye)[G.bi],q); G.bi++; } gHopTick();
         if(bt>=G.bend){ G.bseq=null;
-          G.got=true; G.love=true;      // 只觸發一次；兩人留在走廊、頭上冒大愛心
+          G.got=true; G.love=true; stat("cer");      // 只觸發一次；兩人留在走廊、頭上冒大愛心
           G.ph="idle"; G.shower=false; G.ring=0; if(G.ringL) G.ringL.forEach(o=>{ o.rg=null; }); G.ringL=null; G.tourK=-1; G.tour0=null; G.ot=null; G.slow=false; G.cam2=null; gRelease(); G.go.hop=G.hu.hop=0;
           for(let ti=0;ti<TABLES.length;ti++) TS[ti].busy=time+2;
           burst(G.go.x,G.go.y-.8,3,0); burst(G.hu.x,G.hu.y-.8,3,0);
@@ -6819,14 +6844,14 @@ function achFmt(t,d){ const f=d&&ACHCF[d.id]; if(!f) return t; let [n,tot]=f(); 
 const ACHCOL={y:"#e687a1",s:"rgb(134,134,223)",p:"#69a2da"};
 function achAppend(el,t,par){ if(!par){ el.append(t); return; } const re=/（[^）]*）/g; let i=0,m; while((m=re.exec(t))){ if(m.index>i) el.append(t.slice(i,m.index)); const sp=document.createElement("span"); sp.className="achPar"; sp.textContent=m[0]; el.append(sp); i=re.lastIndex; } if(i<t.length) el.append(t.slice(i)); }
 function achEm(el,txt,par){ el.textContent=""; const re=/\u0001(\w)\u0002(.*?)\u0003/g; let i=0,m; while((m=re.exec(txt))){ if(m.index>i) achAppend(el,txt.slice(i,m.index),par); const sp=document.createElement("span"); sp.style.color=ACHCOL[m[1]]; sp.style.fontWeight="600"; sp.textContent=m[2]; el.append(sp); i=re.lastIndex; } if(i<txt.length) achAppend(el,txt.slice(i),par); }
-function achAdd(name,val){ const a=(ACHS.sets[name]=ACHS.sets[name]||[]); if(!a.includes(val)){ a.push(val); achSave(); } return a.length; }
-function achInc(name){ ACHS.cnt[name]=(ACHS.cnt[name]||0)+1; achSave(); return ACHS.cnt[name]; }
+function achAdd(name,val){ const a=(ACHS.sets[name]=ACHS.sets[name]||[]); if(!a.includes(val)){ a.push(val); achSave(); stat("set:"+name+":"+val); } return a.length; }
+function achInc(name){ ACHS.cnt[name]=(ACHS.cnt[name]||0)+1; achSave(); stat("cnt:"+name+":"+ACHS.cnt[name]); return ACHS.cnt[name]; }
 const ACHQ=[]; let achBusy=false;
 function achPlayCheck(){ const P=ACHS.sets.play||[], F=ACHS.sets.fun||[]; if(P.includes("snack")&&P.includes("ball")&&F.includes("sled")&&F.includes("orange")&&F.includes("gog")&&F.includes("stall")&&F.includes("dive")) achAward("play"); }
 function achStalk(){ const R=typeof RUN!=="undefined"?RUN:[]; if(R.length&&!R.some(r=>onCtr(r.x,r.y))) return; if(achInc("stalk")>=3) achAward("stalk"); }
 function achAward(id){
   if(ACHS.done[id]) return; const d=ACH.find(a=>a.id===id); if(!d) return;
-  ACHS.done[id]=Date.now(); achSave(); ACHQ.push(d); achPump(); achBtn();
+  ACHS.done[id]=Date.now(); achSave(); stat("ach:"+id); ACHQ.push(d); achPump(); achBtn();
 }
 function achPump(){
   if(achBusy||!ACHQ.length) return; const d=ACHQ.shift(); achBusy=true;
@@ -6839,7 +6864,7 @@ function achPump(){
 }
 function achBtn(){ const n=Object.keys(ACHS.done).length; const b=$("achBtn"); if(b) b.title="成就 "+n+" / "+ACH.length; }
 const ACHV={peek:false,unl:false,step:0};
-function achGateApply(){ for(const e of [$("achEye"),$("dexBtn"),$("galBtn"),$("tuneBtn"),...document.querySelectorAll(".achReset")]) if(e) e.classList.toggle("gHide",!ACHV.unl); }
+function achGateApply(){ for(const e of [$("achEye"),$("dexBtn"),$("galBtn"),$("tuneBtn"),$("gapBtn"),$("tipBtn"),...document.querySelectorAll(".achReset")]) if(e) e.classList.toggle("gHide",!ACHV.unl); }
 function achOpen(){
   paused=true; clearKeys(); if(!ACHV.unl) ACHV.peek=false; const box=$("achList"); box.innerHTML=""; box.classList.toggle("peek",ACHV.peek); $("achEye").setAttribute("aria-pressed",ACHV.peek);
   const done=ACH.filter(a=>ACHS.done[a.id]).length;
@@ -6891,8 +6916,59 @@ function trigger(s){
 }
 function markSeen(s){ if(!s.seen){ s.seen=true; seenSet.add(s.key); updateFound(); } }
 const GOT_TEXT_OLD={go:"剛剛的捧花，好好地交到有緣的人手上了。\n謝謝你一路逛到這裡，也謝謝你來參加這場婚禮。\n接下來請盡情逛逛，桌邊的大家還在等你聊天喔～",ky:"剛剛丟捧花的時候，真的好緊張……！\n不過看到大家都那麼開心，就覺得好幸福。\n今天謝謝你來，請繼續玩得開心喔！"};      // 丟捧花儀式結束後，兩位新郎的對話改用這兩段
-const DLG={"count": [["go", "謝謝大家今天來\n參加我們的婚禮"], ["hu", "今天也想把幸運\n分給大家！"], ["go", "畢竟我今天\n心情超好的唷"], ["go", "對吧？悠仁♡"], ["hu", "不要突然\n問我啦！"], ["hu", "那我要丟捧花囉～"], ["go", "等等！"], ["go", "在丟之前⋯"], ["go", "不先親一下嘛～"], ["hu", "咦！？"], ["hu", "不、不行啦！"], ["hu", "大家都在看耶！"], ["go", "有什麼關係"], ["go", "我就想親\n自己的新郎嘛～"], ["hu", "老師！"], ["hu", "不要把這種事講得\n那麼理所當然啦！"], ["go", "嗯～"], ["go", "老師？"], ["go", "剛剛婚禮上悠仁\n明明已經改口了呢"], ["hu", "現、現在不是說\n這個的時候吧！"], ["go", "明明是我的新郎\n還這麼見外"], ["go", "我可是\n等很久了呢～"], ["hu", "・・・"], ["hu", "・・・"], ["go", "嘖～真可惜"], ["go", "悠仁好小氣"], ["go", "平常明明很大方的說"], ["hu", "悟、悟……"], ["go", "♡"], ["hu", "咳、咳咳"], ["hu", "好、好了！"], ["hu", "我們重新來一次！"], ["go", "3"], ["go", "2"], ["go", "1"], ["hu", "接好囉～！！"]], "win": [["hu", "哇～恭喜你\n接到捧花了！"], ["go", "哎呀～"], ["go", "運氣不錯嘛！"], ["hu", "希望好運也能\n一直陪著你！"], ["go", "不過今天最幸運的\n應該還是我吧？"], ["go", "畢竟悠仁已經\n被我娶回家了～♡"], ["hu", "不要在大家面前\n講這個啦！"], ["go", "有什麼關係"], ["go", "這可是值得炫耀\n一輩子的事耶～"]], "lose": [["hu", "哇！被ちみ\n接走了！恭喜！"], ["go", "哼哼"], ["go", "動作挺快的嘛"], ["go", "不過悠仁可不會\n讓給你們喔～♡"], ["hu", "這跟捧花\n完全沒關係吧！"]], "bye": [["go", "好啦～"], ["go", "今天的捧花\n就送出去了"], ["hu", "謝謝大家來參加！"], ["hu", "接下來可以繼續\n到處逛逛哦！"], ["go", "今天可是我和悠仁\n的大日子呢"], ["go", "當然今天\n最甜的東西…"], ["go", "我已經"], ["go", "先─吃─掉─了～♡"], ["hu", "老師剛剛是不是偷喝酒了…"], ["hu", "怎麼一直在亂講話！？"]]};
-function gSeq(list,t0){ let t=t0||0; return list.map(([w,tx])=>{ if(/^悟、悟/.test(tx)) t+=2.6; const digit=/^[123]$/.test(tx), dots=/^[・.。…♡♥]+$/.test(tx), nl=tx.replace(/\n/g,""), heart=/^[♡♥]+$/.test(tx), gap=digit?1.8:heart?4.8:dots?1.6:Math.min(5.6,Math.max(nl.length<=4?2.2:2.8,1.6+.18*nl.length)); const o={t,w,tx,life:digit?1.5:heart?4.5:dots?1.3:gap-.25}; t+=gap; return o; }); }      // 每句的停留時間依字數拉長
+const DLG={"count": [["go", "謝謝大家今天來\n參加我們的婚禮"], ["hu", "今天也想把幸運\n分給大家！"], ["go", "畢竟我今天\n心情超好的唷"], ["go", "悠仁～你說呢？"], ["hu", "不要突然\n問我啦！"], ["hu", "那我要丟捧花囉～"], ["go", "等等！"], ["go", "在丟之前\n不先親一下嘛～"], ["hu", "咦！？"], ["hu", "不、不行啦！"], ["hu", "大家都在看耶！"], ["go", "有什麼關係"], ["go", "我就想親\n自己的新郎嘛～"], ["hu", "老師！"], ["hu", "不要把這種事講得\n那麼理所當然啦！"], ["go", "嗯～"], ["go", "老師？"], ["go", "剛剛婚禮上悠仁\n明明已經改口了呢"], ["hu", "現、現在不是說\n這個的時候吧！"], ["go", "明明是我的新郎\n還這麼見外"], ["go", "悠仁好小氣呦"], ["hu", "・・・"], ["hu", "・・・"], ["go", "嘖～真可惜"], ["go", "剛剛聽到悠仁\n喊我的名字時"], ["go", "真的好開心啊～"], ["hu", "・・・"], ["hu", "悟、悟……"], ["go", "在呢～\n親愛的♡"], ["hu", "咳、咳咳"], ["hu", "好、好了！"], ["hu", "我們重新來一次！"], ["go", "3"], ["go", "2"], ["go", "1"], ["hu", "接好囉～！！"]], "win": [["hu", "哇～恭喜你\n接到捧花了！！！"], ["go", "哎呀～"], ["go", "運氣不錯嘛！"], ["hu", "希望好運能\n一直陪著你！"], ["go", "不過今天最幸運的\n應該還是我吧？"], ["go", "畢竟我已經\n把悠仁娶回家了呢♡"], ["hu", "不要在大家面前\n講這個啦！"], ["go", "有什麼關係"], ["go", "這可是值得炫耀\n一輩子的事耶～"]], "lose": [["hu", "哇！被ちみ\n接走了！恭喜！"], ["go", "哼哼"], ["go", "動作挺快的嘛"], ["go", "不過悠仁可不會\n讓給你們喔～♡"], ["hu", "這跟捧花\n完全沒關係吧！"]], "bye": [["go", "好啦～"], ["go", "今天的捧花\n終於送出去了"], ["hu", "謝謝大家來參加！"], ["hu", "接下來可以繼續\n到處逛逛哦！"], ["go", "這可是我和悠仁\n的大喜之日呢"], ["go", "啊"], ["go", "當然今天\n最甜的東西"], ["go", "我已經…"], ["go", "先─吃─掉─囉～♡"], ["hu", "老師怎麼一直在亂講話"], ["hu", "難道剛剛偷喝酒了！？"]]};
+const GAPS_DEF={"ver":2,"count":{"2":1.8,"4":3.0,"5":2.8,"6":3.6,"7":3.4,"11":2.4,"12":3.5,"13":1.5,"14":4.1,"15":1.4,"16":2.4,"18":3.5,"19":3.2,"20":2.0,"21":2.0,"22":3.2,"23":3.0,"24":2.6,"26":3.0,"28":2.5,"31":3.0},"win":{"0":4.1,"1":1.0,"3":3.5,"4":3.3,"5":3.5,"6":3.5,"7":1.5},"lose":{"0":4.1,"1":1.3,"2":2.2,"3":3.0},"bye":{"0":1.5,"1":2.8,"2":2.6,"3":3.4,"4":5.3,"5":2.0,"6":2.8,"7":2.9,"8":2.5},"lf":{"count":{"0":4.1,"2":1.6,"4":3.0,"5":2.8,"6":1.6,"7":3.4,"8":2.0,"9":2.8,"11":2.4,"12":3.5,"13":1.3,"14":4.1,"15":1.4,"16":1.7,"17":4.3,"18":3.3,"19":3.2,"20":1.8,"21":1.2,"22":1.2,"23":2.8,"24":2.6,"26":2.3,"27":2.8,"28":2.5,"29":2.3,"30":2.8,"31":2.8,"35":2.5},"win":{"0":3.9,"1":1.0,"2":2.8,"3":3.3,"4":3.1,"5":3.5,"6":3.3,"7":1.5},"lose":{"0":4.0,"1":1.3,"2":2.0,"3":3.0},"bye":{"0":1.5,"1":2.8,"2":2.6,"3":3.2,"4":3.3,"5":1.6,"6":2.3,"7":2.9,"8":2.5,"9":3.4,"10":3.1}},"fx":{"count":{"35":{"j":"happy"}},"win":{"6":{"e":"shy","t":"s","j":"shyhop"}},"lose":{},"bye":{"9":{"j":"shyhop"}}}};      // 她 12/7 在「劇情時間」面板定案的數字（只列跟內建算法不同的；沒調過劇情時間的人用這份）
+let GAPS={}; try{ GAPS=JSON.parse(localStorage.getItem("wg_gaps")||"{}")||{}; }catch(_){ GAPS={}; }
+if(!Object.keys(GAPS).some(k=>k!=="ver")) GAPS=JSON.parse(JSON.stringify(GAPS_DEF));
+if(!GAPS.ver){      // v422：倒數第 8、9 句（在丟之前／不先親一下嘛～）合併成一句，她之前調的序號要跟著往前挪
+  const mv=(o,tx)=>{ if(!o) return o; const n={}; for(const k in o){ const i=+k; if(i<7) n[i]=o[k]; else if(i===7){ } else if(i===8){ if(!tx) n[7]=o[k]; } else n[i-1]=o[k]; } return n; };
+  if(GAPS.count) GAPS.count=mv(GAPS.count,false); if(GAPS.tx&&GAPS.tx.count) GAPS.tx.count=mv(GAPS.tx.count,true); GAPS.ver=2; try{ localStorage.setItem("wg_gaps",JSON.stringify(GAPS)); }catch(_){ } }      // 她在「劇情時間」面板調的台詞間隔（秒）：{count:{序號:秒}}，沒調的用內建算法
+const EO0={go:{x:12,y:-12},hu:{x:-10,y:-18}};      // 五條／悠仁頭上氣泡表情位置的預設微調（螢幕像素，x 往右、y 往下）
+const EMOF={}; function emoSheet(k,flip){      // 五條的氣泡表情在頭的左邊：泡泡白底左右翻轉，裡面的圖案（愛心等）維持原樣
+  const im=art("emo_"+k); if(!flip||!(im&&im.complete&&im.naturalWidth)) return im; if(EMOF[k]) return EMOF[k];
+  const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const g=c.getContext("2d"); g.drawImage(im,0,0); const src=g.getImageData(0,0,c.width,c.height), out=g.createImageData(c.width,c.height), W=c.width, D=src.data, O=out.data;
+  const px=(x,y)=>(y*W+x)*4, isIcon=i=>D[i+3]>0&&(D[i]<235||D[i+1]<235||D[i+2]<235);
+  for(let f=0;f<Math.floor(W/56);f++) for(let y=0;y<c.height;y++) for(let x=0;x<56;x++){ const a=px(f*56+x,y), b=px(f*56+55-x,y); O[b]=D[a];O[b+1]=D[a+1];O[b+2]=D[a+2];O[b+3]=D[a+3]; }
+  if(k==="heart"){ g.putImageData(out,0,0); return EMOF[k]=c; }      // 愛心表情：連愛心也一起左右翻轉（五條專用）
+  for(let f=0;f<Math.floor(W/56);f++) for(let y=0;y<c.height;y++) for(let x=0;x<56;x++){ const a=px(f*56+x,y); if(isIcon(a)){ const b=px(f*56+55-x,y); O[b]=255;O[b+1]=255;O[b+2]=255;O[b+3]=255; } }
+  for(let f=0;f<Math.floor(W/56);f++) for(let y=0;y<c.height;y++) for(let x=0;x<56;x++){ const a=px(f*56+x,y); if(isIcon(a)){ O[a]=D[a];O[a+1]=D[a+1];O[a+2]=D[a+2];O[a+3]=D[a+3]; } }
+  g.putImageData(out,0,0); return EMOF[k]=c;
+}
+function EOw(w){ const o=GAPS.eo&&GAPS.eo[w]; return o?{x:o.x||0,y:o.y||0}:EO0[w]; }
+function EO(s){ if(typeof GATH!=="object"||!GATH) return {x:0,y:0}; return s===GATH.go?EOw("go"):s===GATH.hu?EOw("hu"):{x:0,y:0}; }
+const DLG0=JSON.parse(JSON.stringify(DLG)); function dlgApply(){ for(const k in DLG0){ DLG0[k].forEach(([w,tx],i)=>{ const o=GAPS.tx&&GAPS.tx[k]&&GAPS.tx[k][i]; DLG[k][i][1]=(o!=null?o:tx); }); } } dlgApply();      // 她在「劇情時間」面板改的台詞文字（沒改的用原文）
+function GA(k,d){ const v=GAPS.act&&GAPS.act[k]; return v!=null?v:d; }      // 動作時間（秒）：她在面板調過就用她的
+function gGapBase(list,i){ const [w,tx]=list[i]; const digit=/^[123]$/.test(tx), dots=/^[・.。…♡♥]+$/.test(tx), nl=tx.replace(/\n/g,""), heart=/^[♡♥]+$/.test(tx); return digit?1.8:heart?4.8:dots?1.6:Math.min(5.6,Math.max(nl.length<=4?2.2:2.8,1.6+.18*nl.length)); }
+function gGapDef(list,i){ return gGapBase(list,i)+((list[i+1]&&/^悟、悟/.test(list[i+1][1]))?1.0:0)+((list[i+1]&&/^在丟之前/.test(list[i+1][1]))?1.0:0); }      // 悟、悟／在丟之前 前面多停 1 秒（沒有氣泡的空檔）      // 悟、悟 前面本來就多停 1 秒，算在上一句的間隔裡
+function gGapCur(list,key,i){ const ov=GAPS[key]&&GAPS[key][i]; return ov!=null?ov:gGapDef(list,i); }
+function gSeq(list,t0,key){ let t=t0||0; return list.map(([w,tx],i)=>{ const digit=/^[123]$/.test(tx), dots=/^[・.。…♡♥]+$/.test(tx), heart=/^[♡♥]+$/.test(tx), base=gGapBase(list,i), ov=GAPS[key]&&GAPS[key][i], gap=ov!=null?ov:gGapDef(list,i); const lo=GAPS.lf&&GAPS.lf[key]&&GAPS.lf[key][i], o={t,w,tx,i,life:lo!=null?lo:(ov!=null?Math.max(.6,gap-.25):(digit?1.5:heart?4.5:dots?1.3:base-.25))}; t+=gap; return o; }); }      // 每句的停留時間依字數拉長；有調過就用她的數字
+function gLifeDef(list,key,i){ const [w,tx]=list[i], digit=/^[123]$/.test(tx), dots=/^[・.。…♡♥]+$/.test(tx), heart=/^[♡♥]+$/.test(tx), ov=GAPS[key]&&GAPS[key][i]; return ov!=null?Math.max(.6,gGapCur(list,key,i)-.25):(digit?1.5:heart?4.5:dots?1.3:gGapBase(list,i)-.25); }
+const GEMO=[["sweat","汗"],["shy","害羞"],["heart","愛心"],["awk","尷尬"],["angry","生氣"],["cry","哭哭"]], GHOP=[["happy","開心跳跳"],["fake","假裝要丟（跳）"],["shyhop","害羞跳"],["cough","咳嗽跳"]], GTG=[["s","說話的人"],["o","對方"],["b","兩人"]];
+function gFxDef(key,list){ let shy=false; return list.map(([w,tx],i)=>{ const tz=tx.replace(/\n/g,""), d={emo:null,hop:null};      // 預設：每句的氣泡表情（emo）與跳跳（hop）；aud＝同時讓旁邊的小精靈也冒這個表情
+  if(key==="count"){
+    if(/不要突然問我/.test(tz)) d.emo={k:"sweat",w:"s",aud:"sweat"};
+    if(/^在呢～親愛的/.test(tz)) d.emo={k:"heart",w:"s"};
+    if(/今天也想把幸運/.test(tz)) d.hop="happy"; else if(/那我要丟捧花囉/.test(tz)) d.hop="fake";
+    if(/大家都在看耶/.test(tz)){ shy=true; d.hop="shyhop"; }
+    if(shy&&w==="hu"&&!/^咳、咳咳/.test(tz)&&!/^[・.。…]+$/.test(tz)) d.emo={k:"shy",w:"s"};
+    if(/^咳、咳咳/.test(tz)){ shy=false; d.emo={k:"clr",w:"s"}; d.hop="cough"; }
+  } else if(key==="win"||key==="lose"){
+    if(i===0) d.hop="happy";
+    if(/畢竟悠仁已經被我娶回家了|不過悠仁可不會讓給你們喔/.test(tz)) d.emo={k:"sweat",w:"o",aud:"sweat"};
+  } else if(key==="bye"){
+    if(/先─?吃─?掉─?[了囉]/.test(tz)) d.emo={k:"heart",w:"s",aud:"awk"};
+    if(/偷喝酒|怎麼一直在亂講話/.test(tz)) d.emo={k:"shy",w:"s"};
+  }
+  return d; }); }
+function gFxAll(key,list){ const D=gFxDef(key,list); return D.map((d,i)=>{ const ov=GAPS.fx&&GAPS.fx[key]&&GAPS.fx[key][i]; if(!ov) return d; const r={emo:d.emo,hop:d.hop};
+  if(ov.e!=null){ r.emo=ov.e==="none"?null:{k:ov.e,w:ov.t||(d.emo&&d.emo.w)||"s"}; } else if(ov.t&&d.emo) r.emo={...d.emo,w:ov.t};
+  if(ov.j!=null) r.hop=ov.j==="none"?null:ov.j; return r; }); }
+const GHOPP={happy:[1.8,6,8.5],fake:[1.2,7,7],shyhop:[1.2,3,10],cough:[.9,2.2,14]};      // [秒,高,速度]
+function gEmoDur(k,life){ return (k==="sweat"||k==="awk")?GA(k,k==="sweat"?2.6:2.8):Math.max(k==="heart"?GA("heart",2.6):2,life||2.8); }
+function gApplyFx(fx,q){ const G=GATH, sp=q.w==="go"?G.go:G.hu, ot=q.w==="go"?G.hu:G.go;
+  if(fx.emo){ const e=fx.emo, tg=e.w==="s"?[sp]:e.w==="o"?[ot]:[G.go,G.hu]; if(e.k==="clr") tg.forEach(o=>{ o.emo=null; }); else tg.forEach(o=>emote(o,e.k,gEmoDur(e.k,q.life))); if(e.aud) emoAll(e.aud,GA(e.aud,2.6)); }
+  if(fx.hop){ G.hops=(G.hops||[]).filter(x=>x.o!==sp); G.hops.push({o:sp,k:fx.hop,t0:G.t,b:0}); if(fx.hop==="happy") burst(sp.x,sp.y-.8,3,0); if(fx.hop==="shyhop") burst(sp.x,sp.y-.8,2,0); } }
+function gHopTick(){ const G=GATH; if(!G.hops||!G.hops.length) return; for(const x of G.hops){ const P=GHOPP[x.k], d=GA(x.k,P[0]), f=G.t-x.t0; if(f<d){ x.o.hop=Math.abs(Math.sin(f*P[2]))*P[1]; if(x.k==="fake"&&f>.9&&!x.b){ x.b=1; burst(x.o.x,x.o.y-.6,0,2); } } else { if(!x.d){ x.d=1; x.o.hop=0; } } } G.hops=G.hops.filter(x=>!x.d); }
 const TITLE_OV={"五條":"五條悟","虎杖":"虎杖悠仁","告示牌":"ちみ們的小秘密"};
 const EYE_OV={"五條":"新郎","虎杖":"新郎","ちみゆ":"桌邊","ちみご":"桌邊","ちびちみゆ":"桌邊","さくらちみゆ":"屋簷下","あおちみご":"屋簷下"};
 const GOT_TEXT={go:"（面前的白髮男子雙手抱胸，一臉得意）\n「怎麼樣？今天的婚禮還不錯吧？」\n「我和悠仁可是花了不少心思準備呦～」\n「從場地布置到各種小細節都好好確認過了！」\n「點心也很不錯吧？那也是特別挑過的」\n\n「哼哼，果然很完美呢！」\n「不愧是我和悠仁的婚禮～」\n\n（突然，他直起身子，伸手指了指身旁的櫻髮男子，語氣變得很理直氣壯，笑容有點狡猾）\n「啊，對了！」\n「悠仁今天很忙的，畢竟他得一直陪著我嘛～♡」\n「所以就別去打擾他了，想找人聊天的話，就去找其他人吧！」",ky:"（眼前的櫻髮男子笑著環顧四周，看起來相當開心）\n「今天真的好熱鬧喔！」\n「其實一開始還有點緊張，不過看到大家都玩得這麼高興就放心了！」\n\n「啊，對了！老師剛剛是不是又說了什麼奇怪的話？」\n「真是的，明明今天是婚禮，還是跟平常一樣！」\n\n（櫻髮男子不好意思地搔了搔臉頰，稍稍移開視線，望向一旁正專心品嚐甜點的白髮男子）\n「不過……能和悟一起走到今天、成為一家人，真的是我這輩子最幸福的事了！」\n「嘿嘿，總覺得說出來還是有點不好意思」\n\n（正想著自己會不會因為被眼前這副可愛的表情迷住而慘遭白髮男子滅口時，突然被櫻髮男子的拍手聲嚇了一跳）\n「啊！對了對了，我差點忘記！」\n「好像還有一些ちみ們需要幫忙呢」\n「如果有空的話，也去找他們聊聊吧！」"};
@@ -7356,6 +7432,25 @@ function setMusic(on){
 document.addEventListener("visibilitychange",()=>{ if(document.hidden){ for(const m in FCH){ try{ FCH[m].el.pause(); }catch(_){ } } if(MUSIC.el) MUSIC.el.pause(); if(actx) actx.suspend(); } else if(MUSIC.on){ if(actx) actx.resume(); if(MUSIC.el&&!MINI.want) MUSIC.el.play().catch(()=>{}); } });
 
 /* ---- 排行榜（Google Apps Script）：每次成績都列，取前 50 名 ---- */
+/* ---------- 匿名統計：只送「隨機匿名代號＋事件名＋版本」，不含任何個資；STAT_URL 空白就完全不送（網址加 ?nostat 也不送） ---------- */
+const STAT_URL = "https://script.google.com/macros/s/AKfycbxDIxHAP1q8pgvqLDvWIxSLw3Og1h0ZMThkohTv_3a8Bj0vmkD0AbOXZw7IjwmE_Ets4w/exec";
+let STAT_MEM="";
+function statUid(){ try{ let u=localStorage.getItem("wg_uid"); if(!u){ u=Math.random().toString(36).slice(2,8)+Date.now().toString(36); localStorage.setItem("wg_uid",u); } return u; }catch(_){ return STAT_MEM||(STAT_MEM="m"+Math.random().toString(36).slice(2,10)); } }
+const STAT_SENT=new Set();
+function statOff(){ try{ return localStorage.getItem("wg_nostat")==="1"; }catch(_){ return false; } }
+function stat(ev){ try{
+  const base=new URLSearchParams(location.search).get("stat")||STAT_URL; if(!base||/[?&]nostat\b/.test(location.search)||statOff()) return;
+  if(ev!=="open"){ if(STAT_SENT.has(ev)) return; STAT_SENT.add(ev); let sv=[]; try{ sv=JSON.parse(localStorage.getItem("wg_stat")||"[]"); }catch(_){ } if(sv.includes(ev)) return; sv.push(ev); try{ localStorage.setItem("wg_stat",JSON.stringify(sv)); }catch(_){ } }
+  const u=new URL(base,location.href); u.search=new URLSearchParams({action:"stat",uid:statUid(),ev,v:GAME_VER}).toString();
+  fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});
+}catch(_){ } }
+function statSync(){ try{      // 舊玩家：把已經拿到的成就／做過的事補報一次（每個事件每人只報一次）
+  for(const k of Object.keys(ACHS.done||{})) stat("ach:"+k);
+  for(const [n,a] of Object.entries(ACHS.sets||{})) for(const v of a) stat("set:"+n+":"+v);
+  for(const [n,c] of Object.entries(ACHS.cnt||{})) stat("cnt:"+n+":"+c);
+  const sv=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); if(sv&&sv.cer) stat("cer");
+}catch(_){ } }
+setTimeout(()=>{ stat("open"); statSync(); },1500);      // 等後面的常數都建好再送
 const lbUrl = () => new URLSearchParams(location.search).get("board") || LEADERBOARD_URL;
 const lbOn = () => !!lbUrl();
 let lbName="", lbRun=0, lbMine=null, lbBack="intro";
@@ -7601,7 +7696,7 @@ function closeWardrobe(save){
   $("start").classList.remove("ward"); $("sX").hidden=true; hideOv($("start")); paused=false; clearKeys();
   if(save){ burst(player.x,player.y-.3,3,6); achAward("closet"); }
 }
-function enterGame(){ if(WARD.on) return closeWardrobe(true); buildWorld(); try{ if(SAVE_PEND){ saveApply(SAVE_PEND); SAVE_PEND=null; } }catch(e){ console.warn("save apply",e); } SAVE_ON=true; hideOv($("start")); paused=false; setMusic($("musicChk").checked); try{ saveGame(); }catch(_){ } }
+function enterGame(){ if(WARD.on) return closeWardrobe(true); buildWorld(); try{ if(SAVE_PEND){ saveApply(SAVE_PEND); SAVE_PEND=null; } }catch(e){ console.warn("save apply",e); } SAVE_ON=true; stat("enter"); hideOv($("start")); paused=false; setMusic($("musicChk").checked); try{ saveGame(); }catch(_){ } }
 function showWho(){ const p=players[chosen]||{}; $("cNm").textContent=p.name||""; $("cDs").textContent=p.text||""; }
 function showAccWho(){ const k=curSlot, sn=SLOTS.find(s=>s.k===k).n, i=chosenAcc[k], a=i>=0?accs[k][i]:null; $("aNm").textContent=a?(a.name||sn):"不戴"+sn; $("aDs").textContent=a?(a.text||""):"清清爽爽的樣子，也很好看。"; }
 setInterval(()=>{                                      // 預覽：站立／走路兩個姿勢輪流
@@ -8033,51 +8128,479 @@ $("dexT1").addEventListener("click",()=>dexTab(1)); $("dexT2").addEventListener(
 $("achEye").addEventListener("click",()=>{ ACHV.peek=!ACHV.peek; const sc=$("ach").querySelector(".dlg-body").scrollTop; achOpen(); $("ach").querySelector(".dlg-body").scrollTop=sc; });
 
 /* ---------- 畫廊：一張張「相框＋淡淡場景」的小精靈插圖（用遊戲裡同一份圖畫出來） ---------- */
-const GW=192, GH=128, GSC=3;
-function galSp(name){ const e=dexEntries().find(x=>x.name===name); return e||{}; }
-function galBg(g,sx,sy,wash){ if(!BASE) drawBase(document.createElement("canvas").getContext("2d"),0); g.imageSmoothingEnabled=false; g.drawImage(BASE,sx,sy,GW,GH,0,0,GW,GH); g.fillStyle="rgba(255,255,255,"+(wash==null?.42:wash)+")"; g.fillRect(0,0,GW,GH); }
-function galSpark(g,x,y,c){ g.fillStyle=c||"#fff"; g.fillRect(x,y-2,1,5); g.fillRect(x-2,y,5,1); }
-function galSay(g,txt,x,y){ g.save(); g.font="bold 9px sans-serif"; g.textAlign="center"; g.lineJoin="round"; g.lineWidth=2.4; g.strokeStyle="#cc7186"; g.fillStyle="#fff"; g.strokeText(txt,x,y); g.fillText(txt,x,y); g.restore(); }
-function galDS(g,e,dir,x,fy,ff,back){ const sh=back?e.bk:e.sh; if(!sh) return false; const k=sh.k||1; if(k!==1){ g.save(); g.translate(x,fy); g.scale(k,k); const ok=drawSheet(g,sh,dir,0,0,0,ff||1,null,0,ff||1); g.restore(); return ok; } return drawSheet(g,sh,dir,0,x,fy,ff||1,null,0,ff||1); }
+/* ───── 畫廊：一張一張慢慢做。每張都是「點一下才動」的小動畫（沒點時是靜態圖）；畫廊自己畫自己的，完全不碰遊戲裡的東西（只讀、只借用畫圖的函式）。
+   第 1 張：雪地小精靈（烤棉花糖→雪天使→堆雪人→雪橇不小心撞壞→再來一輪）。
+   舊的三張（滑雪橇／泡溫泉／桌邊乾杯）先收起來，之後一張一張重做。 ───── */
+const GW=200, GH=220, GSC=3;      // 畫面＝200×220（鏡頭拉遠） 個遊戲像素（直的，手機比較合），放大 4 倍（整數倍，像素才不會歪；比原本 6 倍輕）
+let GALT=0, GPLAY=-1, GRAF=0, GL0=0, GLAST=0, GCARDS=[];      // GALT＝動畫時間（秒）；0＝靜態圖
+function galSpark(g,x,y,c,a){ g.save(); g.globalAlpha=a==null?1:a; g.fillStyle=c||"#fff"; g.fillRect(ri(x),ri(y)-2,1,5); g.fillRect(ri(x)-2,ri(y),5,1); g.restore(); }
+function galSay(g,txt,x,y,sz,age,dur){      // 跟遊戲一樣的白色圓角氣泡＋小尖角：彈出變大、結尾淡出、字用遊戲像素字體，愛心粉色
+  age=age==null?1:age; dur=dur||1.5; const s=sz||8.6, sc=age<.18?.2+1.0*(age/.18):age<.3?1.2-.2*((age-.18)/.12):1, fd=age>dur-.3?Math.max(0,(dur-age)/.3):1;
+  g.save(); g.font="700 "+s+"px "+PIXFONT(); g.textAlign="left"; g.textBaseline="middle"; try{ g.letterSpacing=".6px"; }catch(_){ }
+  const parts=txt.split(/([♡♥])/).filter(q=>q), ws=parts.map(q=>g.measureText(q==="♡"?"♥":q).width), tw=ws.reduce((p,q)=>p+q,0), w=Math.ceil(tw)+8, h=Math.round(s+7);
+  g.globalAlpha=fd; g.translate(Math.round(x),Math.round(y+8)); g.scale(sc,sc); g.fillStyle="#fff";
+  g.beginPath(); g.roundRect(-w/2,-h-3,w,h,Math.min(h/2,8)); g.fill(); g.beginPath(); g.moveTo(-2.5,-4); g.lineTo(2.5,-4); g.lineTo(0,0); g.closePath(); g.fill();
+  let xx=-tw/2; parts.forEach((q,i)=>{ const hh=q==="♡"||q==="♥"; g.fillStyle=hh?"#cc7186":"#3e4478"; g.fillText(hh?"♥":q,Math.round(xx),-h/2-3+1); xx+=ws[i]; });
+  g.restore(); }
+
+/* ---- 雪地小精靈這一區：全部用時間 t（秒）算出「這一刻誰在哪、在做什麼」 ---- */
+const GSN={ok:false};
+/* ───── 時間表（秒）。ち（A）比較急、み（B）慢半拍，所以多數動作兩人錯開 0.3～1 秒；陣列＝[ち, み] ───── */
+const GSNL={TS:3.5, LOOP:84.9,
+  R:[1.2,2.4], ROAST:[[6.0,6.5],[6.8,7.0]], EAT:[1.4,1.5],      // 烤棉花糖：開始時間、第 1／2 輪烤多久、吃多久
+  STAND:[11.2,11.7], WALK:[11.9,12.4], TA:[14.6,15.1],           // み先看向雪地→站起來→走去（約 1.4 秒，腳步跟得上）→躺進雪裡
+  IMP:[3.4,3.9], UP:[3.9,4.4],                                   // 雪天使：躺下後第幾秒印出來、第幾秒起身（相對各自躺下的時間）
+  FRONT0:[20.2,21.2], FRONT1:[21.8,22.8], LOOKEND:25.2,          // 起身後開心跳跳、走到前面看雪印、看到 23.4
+  W0:[25.6,26.0], W1:[28.8,29.2], ROLL0:29.8, ROLL1:36.3,        // 走去滾雪球、到定點停一下、滾 6.5 秒
+  JOIN0:37.2, JOIN1:42.4, CH1:46.0,                              // 滾完停一下→組裝 4 秒（最後合體很快）→雪人完成跳跳
+  CU0:[46.7,47.2], CU1:[49.6,50.1], R2:[50.0,50.7], ROAST2:[6.5,7.0],   // 回坐墊、第二輪烤棉花糖
+  TH:61.7, HINT:60.1, END:67.8};      // HINT＝雪花提示開始（TH 比提示晚 2.6 秒，雪橇才衝進來）                                            // 雪橇撞到雪人的時間（前 1 秒才有小提示）、收尾
+const KJ=1.35;      // 組裝雪人那段走路／搬運的放慢倍率
+GSNL.SLED0=GSNL.TH-.9;
+function gsnInit(){
+  if(GSN.ok) return;
+  const mk=a=>{ const s=mkSheet(a,null); if(s) s.k=32/48; return s; };
+  const s1=mk(ART.snowSp3), s2=mk(ART.snowSp1), s3=mk(ART.snowSp4), s4=mk(ART.snowSp2);
+  if(!s1||!s2||!s3||!s4||![s1,s2,s3,s4].every(s=>ready(s.a))) throw new Error("wait");
+  if(!GSN.img){ GSN.img=new Image(); GSN.img.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABYCAYAAABWO7HcAAAFFElEQVR4AeyZMasdRRTHJ2mMaGMUrEVQLKxFGz+BIGIa5UUhoLY2tnYW9oIKAc1Dm1gIfgIbtdYiICT5AiFVQl4g5IXf5v3h3H07e2Z3z+xbLnPhnzM758yZc347m3vvu+dTe40SaIBG8aTUADVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNzTT5CTcN/cDZBzRxugBsgh4LjbCWqAHAKOu52gBsgh4LjbCWqAHAKOu52gBsgh4LjbCdoCoHtHj4+lv2/cOUZOXVk3eVgvZQODHNVP0L2jx8e21jdfudhd0mA3KPwHMIhw5WBMHsS4hqoCUkO5wksb8/Lk8kfMVwWUK7B/AnJxU+ZLYU/JSWw1QN5dL4WUy2PX00gtVQNUq2Cbdw1IZwrINsgjMiQLxBuz3ouZ6q8CKPdYTC3OApy6Niq+CqApxQEhpyl5asWeOSDb2HPPnEvIznlj4HoxS/yrAwKA1ZLi11gbDmjo/59SIPcfHie0RuOle4QDKt04Ms4+ZtHvZKGAhk4PIPqngmsJf4RqQQoFNNaogGDH4rbmCwOUOz1jDR98emXYfTLr+U/CBk3UoxYGaLDKlSftYxa1dQgg7/RwEiRb+OFPV+3lqXHfrxyypxZUmAgB5NVFo5IXO+ZXDtmxWHwRj9kqgHTHsRQ+V6y3mptnyrpVAOmOY4eKo2nm+5Y5K9ZbWV+t8SqAvOJpGjjWemvW8m8CEM0Cx1rGW9BmAEXA+O/23Yg0OzlCAD1/4fy5nax7dBECCB417h55SzW0/9tvvLT4xoUBohGKRIzXEvuhWvuFAbJ3i4LXUg6MrScXUzIfBojNXv/my9TXv49e7OZk/7/yRVoqcnk5UtArDNDdg4PuN/gX3vpgp7RL315O17+6lrA43nv12YSOfrjeWcZTxDpyYbUupUTqKgoDRHWCg7X67M/fk67/uPmgA3bh80ud5TqdvBhLQNXYWq3Dav5k+Y75+Z0Puxu2MznjIhSQ9v/x3fc1PGUvf/RxojlOAJaAfqPyYfH3pXV2vh/bv7axU8ZhgGiSjYHDicFyPSQgEYMdEgBoEDu0vj+nWKx8pWsVn7NhgNjg2q+/dKcDOABgbo6ANqVBYoGDnbPf2JpQQNqIQoG1RMpVatnTxn7y12+LPySSLwxQVEEUtUR6Z9O76pJcrA0DRDIgvXb1+3QWYn8r3gUjIIUC8v42bRuIHnNTlBM4fFbCam6uDQVEEfyyYMXc2hIc7NJTFAYod3osrNKxBTq2xsb1x8DR3BJIYYBUTIS1UMbyEWf9PGb6PGbn+RQ/F9ImAdnmvHEfkhc/1R8CKPd4TS0mIj76FIUAimhsSY6xU2TfyXjUbnz93dMvsYUb7gWgXK/A4SsPX30U8/KtfzQssnsDyJ4iPWaCg4UGX30uHh5O+gqyN4AAYAUkgFg4fNK3MSXjvQWk5oGE5sAhRwgg/kBPsq0JKNLc2kIA8fyfNaRa+4cA4pfVLUCyp2RzP/voDsraYmuPa+4ZcoIAYO9YzYLZS2IfpGtZW4vm5towQP0Chgrvxyy5rp1ftYUC6t85mpC0YYQlZy5Pv4ZcXOl8KKCxTWlKGosb8y1dP5Y75wsHVHIH1ahsrjj5ZXNxmi/ZW7GlNhwQG1MoYlwiAejbkrXEsBdiHC0DKDp1SrWKtpXW3qMqIBqhAYnrCCkfNiLfWI7qgOzmNCTZ+ZKx1mFL4qNingAAAP//qvICnwAAAAZJREFUAwCB6iZKEiXE7AAAAABJRU5ErkJggg=="; }
+  if(!(GSN.img.complete&&GSN.img.naturalWidth)) throw new Error("wait");
+  GSN.A=s1; GSN.B=s2; GSN.C=s4; GSN.D=s3;
+  GSN.angA=mkAngel({sheet:s1,lieA:SNLIE-Math.PI/6,lieF:-1}); GSN.angB=mkAngel({sheet:s2,lieA:-Math.PI*.3}); GSN.heart=mkHeartImp();
+  if(!ready(art("giftU"))||!ready(art("giftBU"))) throw new Error("wait");
+  GSN.ok=true;
+}
+const GSNC=[[241.6,-93.6],[299.2,-93.6]], GSNAP=[[304,-32.8],[339.2,-32.8]], GSNS=[224,-26.4], GSNPB=[265.6,-22.56];      // 坐墊、雪天使位置、雪人位置、小球放的位置（遊戲裡的格子換成像素）
+const GSNRA=[204,-37.6], GSNEA=[229,-37.6], GSNRB=[322,-5.6], GSNEB=[286,-5.6];      // 兩人滾雪球的起點與終點（像素）
+const gcl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const gsm=u=>{ u=gcl(u,0,1); return u*u*(3-2*u); }, glp=(a,b,u)=>a+(b-a)*u;
+const gsnRU=u=>{ u=gcl(u,0,1); return .45*u+.55*(u<.5?2*u*u:1-2*(1-u)*(1-u)); };      // 滾雪球：慢慢起步、中間快、快到時放慢
+function gsnMarsh(t,t0,roast,eat){      // 烤棉花糖進度：先烤、停一下轉一轉、再烤到金黃；回傳 {p,eat}
+  if(t>=t0&&t<t0+roast){ const f=(t-t0)/roast, p=f<.45?f*1.15:f<.62?.52:.52+(f-.62)/.38*.48; return {p,eat:false}; }
+  if(t>=t0+roast&&t<t0+roast+eat) return {p:1,eat:true}; return null; }
+function gsnChar(t,i){      // i＝0 ち／1 み：這一刻在哪、在做什麼（只管自己；雪人組裝與回坐墊之後在 gsnPose 處理）
+  const L=GSNL, C=GSNC[i], AP=GSNAP[i], S=GSNS;
+  const q={x:C[0],y:C[1],face:i?1:-1,walk:0,lift:-3,hop:0,lieK:0,lieA:i?-Math.PI*.3:SNLIE-Math.PI/6,lieF:i?undefined:-1};
+  const go=(x0,y0,x1,y1,u)=>{ u=gsm(u); q.x=glp(x0,x1,u); q.y=glp(y0,y1,u); q.walk=(u>0&&u<1)?1:0; q.lift=0; if(x1!==x0) q.face=x1>x0?-1:1; };
+  const FR=i?[AP[0]+3.2,-4]:[AP[0]-3.2,-4], RS=i?GSNRB:GSNRA, st=L.STAND[i], wk=L.WALK[i], ta=L.TA[i], T=t-ta;
+  if(t<st){ if(i===1&&t>=st-.9){ q.face=-1; } }      // み先朝雪地的方向看（回頭看一眼）
+  else if(t<st+.5){ q.lift=-3*(1-gsm((t-st)/.5)); q.face=i?-1:q.face; }
+  else if(t<wk){ q.lift=0; q.face=i?-1:-1; }
+  else if(t<ta){ q.face=-1; go(C[0],C[1],AP[0],AP[1],(t-wk)/(ta-wk)); }
+  else if(t<L.FRONT0[i]){ q.lift=0; q.x=AP[0]; q.y=AP[1]; q.face=1;
+    if(T<L.UP[i]+.35){ if(T<.35) q.hop=7*Math.sin(T/.35*Math.PI);
+      const f0=i?.5:.25, f=T<f0?0:Math.min(1,(T-f0)/.5), ph=i?2.2:0, ws=f<1?0:(T>1.1?.16*Math.sin((T-1.1)*2.6+ph)*Math.min(1,(T-1.1)/.6):0);
+      q.lieK=f+ws; if(T>=L.UP[i]) q.lieK=Math.max(0,1-(T-L.UP[i])/.35); }
+    else { const u=(((T-L.UP[i]-.35)+i*.12)%.42)/.42; q.hop=u<.65?8*Math.sin(u/.65*Math.PI):0; } }      // 雪天使完成：開心連跳      // 躺進雪裡、揮手腳、起身；起身後停一下
+  else if(t<L.FRONT1[i]){ q.lift=0; go(AP[0],AP[1],FR[0],FR[1],(t-L.FRONT0[i])/(L.FRONT1[i]-L.FRONT0[i])); }
+  else if(t<L.W0[i]){ q.lift=0; q.x=FR[0]; q.y=FR[1]; q.face=i?1:-1; }
+  else if(t<L.W1[i]){ go(FR[0],FR[1],RS[0],RS[1],(t-L.W0[i])/(L.W1[i]-L.W0[i])); }
+  else { q.lift=0; q.x=RS[0]; q.y=RS[1]; q.face=i?1:-1; }
+  return q;
+}
+function gsnPose(t){
+  const L=GSNL, TH=L.TH, C=GSNC, S=GSNS, PB=GSNPB, RA=GSNRA, EA=GSNEA, RB=GSNRB, EB=GSNEB;
+  const o={A:null,B:null,ballA:null,ballB:null,man:false,impA:false,impB:false,impH:false};
+  const A=o.A=gsnChar(t,0), B=o.B=gsnChar(t,1);
+  o.impA=t>=L.TA[0]+L.IMP[0]; o.impB=t>=L.TA[1]+L.IMP[1]; o.impH=o.impB&&t>=L.TA[1]+L.IMP[1]+.3;
+  const go=(q,x0,y0,x1,y1,u)=>{ u=gsm(u); q.x=glp(x0,x1,u); q.y=glp(y0,y1,u); q.walk=(u>0&&u<1)?1:0; q.lift=0; if(x1!==x0) q.face=x1>x0?-1:1; };
+  if(t>=L.ROLL0&&t<L.ROLL1){      // 各自滾一顆雪球（越滾越大，留下痕跡）
+    const u=gsnRU((t-L.ROLL0)/(L.ROLL1-L.ROLL0)), lin=(t-L.ROLL0)/(L.ROLL1-L.ROLL0), ra=Math.max(1,19*Math.pow(lin,.8)), rb=Math.max(1,14*Math.pow(lin,.8));
+    A.x=glp(RA[0],EA[0],u); A.y=RA[1]; B.x=glp(RB[0],EB[0],u); B.y=RB[1]; A.walk=B.walk=1; A.face=-1; B.face=1; A.hop=B.hop=Math.abs(Math.sin(t*7))*1.8;
+    o.ballA={x:A.x+ra+8,y:A.y,r:ra,lift:0}; o.ballB={x:B.x-(rb+8),y:B.y,r:rb,lift:0};
+  } else if(t>=L.ROLL1&&t<L.JOIN0){ A.x=EA[0]; A.y=EA[1]; B.x=EB[0]; B.y=EB[1]; A.face=-1; B.face=1; o.ballA={x:EA[0]+27,y:EA[1],r:19,lift:0}; o.ballB={x:EB[0]-22,y:EB[1],r:14,lift:0}; }      // 滾完停一下、喘口氣
+  else if(t>=L.JOIN0&&t<L.JOIN1){      // 組裝雪人：推到定位（吃力）→ 舉起小球（最慢）→ 抱著走過去 → 跳起來放上去 → 靜一拍
+    const T2=t-L.JOIN0; A.face=-1; B.face=1; A.lift=B.lift=0;
+    const a0=[EA[0]+27,EA[1]], b0=[EB[0]-22,EB[1]];
+    if(T2<1.2*KJ){ const e=gsm(T2/(1.2*KJ)); const ax=glp(a0[0],S[0],e), ay=glp(a0[1],S[1],e), bx=glp(b0[0],PB[0],e), by=glp(b0[1],PB[1],e);
+      o.ballA={x:ax,y:ay,r:19,lift:0}; o.ballB={x:bx,y:by,r:14,lift:0}; A.x=ax-27; A.y=ay; B.x=bx+22; B.y=by; A.walk=B.walk=1; A.hop=B.hop=Math.abs(Math.sin(t*5))*1.6;
+    } else {
+      const bx0=PB[0]+22, by0=PB[1]; o.ballA={x:S[0],y:S[1],r:19,lift:0}; const aS=[S[0]-27,S[1]];
+      if(T2<2.0*KJ){ const e=gsm((T2-1.2*KJ)/(.8*KJ)); A.x=glp(aS[0],S[0]-40,e); A.y=glp(aS[1],S[1]+3.2,e); A.walk=e<1?1:0; B.x=bx0; B.y=by0; o.ballB={x:B.x-5.76*e,y:B.y+.64*e,r:14,lift:28*e}; B.hop=-2*Math.sin(e*Math.PI); }
+      else { A.x=S[0]-40; A.y=S[1]+3.2;
+        if(T2<3.4*KJ){ const e=gsm((T2-2.0*KJ)/(1.4*KJ)); B.x=glp(bx0,S[0]+32,e); B.y=by0+.64; B.walk=1; B.hop=Math.abs(Math.sin(t*6))*1.2; o.ballB={x:B.x-5.76,y:B.y+.02,r:14,lift:28}; }
+        else { const e=gsm((T2-3.4*KJ)/.3), sx=S[0]+32-5.76; B.x=S[0]+32; B.y=by0+.64; if(T2-3.4*KJ<.25){ B.hop=6*Math.sin((T2-3.4*KJ)/.25*Math.PI); A.hop=4*Math.sin((T2-3.4*KJ)/.25*Math.PI); }
+          o.ballB={x:glp(sx,S[0],e),y:glp(B.y,S[1],e),r:14,lift:28+3*e+Math.sin(e*Math.PI)*10}; } }
+    }
+  } else if(t>=L.JOIN1&&t<TH){      // 雪人完成：先愣住看雪人 → 蹦蹦跳（み慢一點）→ 停一下欣賞 → 各自走回坐墊
+    o.man=true; const SA=[S[0]-40,S[1]+3.2], SB=[S[0]+32,PB[1]+.64];
+    for(const [q,i,P0] of [[A,0,SA],[B,1,SB]]){ q.face=i?1:-1; q.lift=0;
+      if(t<L.CU0[i]){ q.x=P0[0]; q.y=P0[1]; const s0=L.JOIN1+.6+i*.25; if(t>=s0&&t<L.CH1){ const u=(((t-s0)+i*.1)%.45)/.45; q.hop=u<.6?8*Math.sin(u/.6*Math.PI):0; } }
+      else if(t<L.CU1[i]) go(q,P0[0],P0[1],C[i][0],C[i][1],(t-L.CU0[i])/(L.CU1[i]-L.CU0[i]));
+      else { q.x=C[i][0]; q.y=C[i][1]; q.lift=-3; q.walk=0; } }
+  }
+  if(t>=TH){ for(const [q,i] of [[A,0],[B,1]]){ q.x=C[i][0]; q.y=C[i][1]; q.lift=-3; q.face=i?1:-1; q.walk=0; } const e=t-TH; if(e<.4){ A.hop=B.hop=6*Math.sin(e/.4*Math.PI); } }
+  else if(t>=L.HINT&&t>=L.CU1[1]){ B.face=t>=L.HINT+.3?-1:B.face; }      // 撞前 2 秒：雪花吹來，み先轉頭朝右邊看
+  return o;
+}
+function gsnCam(t){      // 鏡頭 [左右, 上下]：烤棉花糖在上面→雪天使往下往右→堆雪人跟著球往左→雪橇來前回到火堆
+  const L=GSNL, K=[[0,272,-135],[L.STAND[0],272,-135],[L.WALK[0]+2.7,322,-116],[L.FRONT0[0]-.4,322,-116],[L.FRONT1[1],322,-102],[L.W1[1],250,-102],[L.ROLL1,250,-102],[L.JOIN0,250,-112],[L.JOIN1,250,-116],[L.CU0[0],250,-116],[L.CU1[1],272,-116],[99,272,-116]];
+  for(let i=0;i<K.length-1;i++){ const p=K[i], q=K[i+1]; if(t>=p[0]&&t<q[0]){ const u=gsm((t-p[0])/(q[0]-p[0])); return [glp(p[1],q[1],u),glp(p[2],q[2],u)]; } }
+  return [K[K.length-1][1],K[K.length-1][2]];
+}
+function gsnSp(g,sh,x,y,face,t,id,q){
+  const cx=ri(x)+(q.shake?(Math.floor(t*30)%2?1:-1):0), gy=ri(y), lift=ri(q.lift||0), hop=ri(q.hop||0), lk=q.lieK||0;
+  if(lift<0){ g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,cx+1,gy+2,10,3); g.restore(); }
+  else { shadowAt32(g,cx,gy+1,10,3,sh); g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,cx+2,gy,13,4); g.restore(); }
+  const fy=gy-lift-hop;
+  if(lk>0){ g.save(); g.translate(cx,gy-12); g.rotate(-lk*(q.lieA||SNLIE)); g.translate(0,12); drawSheet(g,sh,"down",0,0,0,1,null,t+id,q.lieF||face); g.restore(); }
+  else drawSheet(g,sh,"down",q.walk?1:0,cx,fy,1,null,t+id,face);
+  return fy;
+}
+function gsnCush(g,px,py,col){ ESH(g,px+1,py+3,14,4); E(g,col[1],px,py+1,13,5); E(g,col[0],px,py,12,5); R(g,"#fff",px-1,py-1,2,1); R(g,col[1],px-1,py-4,2,2); }      // 畫廊的坐墊：比遊戲大約 1.1 倍
+function gsnSweat(g,x,y,t){ const b=Math.round(Math.sin(t*9)); R(g,"#7ec8ff",x,y+b,2,3); R(g,"#bfe6ff",x,y+b,1,1); R(g,"#7ec8ff",x+5,y-3-b,2,3); R(g,"#bfe6ff",x+5,y-3-b,1,1); }
+
+function gsnTree(g,x,y,H,t,sd){      // 聖誕樹：圓潤的三層（邊角都是圓的）、白雪蓬蓬的圓帽、圓圓的彩球與串燈、圓角星星、小花盆
+  E(g,"#c7d7ec",x+2,y+1,19,4);
+  R(g,"#c9694a",x-6,y-9,12,8); E(g,"#c9694a",x,y-9,6,2); E(g,"#e58a63",x,y-10,6,2); R(g,"#a8503a",x+2,y-8,4,7); R(g,"#e58a63",x-6,y-9,3,8);      // 圓圓的小花盆
+  R(g,"#7a4f33",x-2,y-13,4,5);
+  const tiers=[[y-14,17,22,1],[y-30,14,20,2],[y-45,10,19,3]];      // [底部 y, 半寬, 高, 層]
+  tiers.forEach(([by,hw,hh,k])=>{
+    for(let r=0;r<hh;r++){ const f=(r+2)/(hh+1), w=Math.round(hw*Math.pow(f,.82)), yy=by-hh+r+1, rnd=r>hh-4?(hh-1-r===0?3:hh-1-r===1?2:1):0, ww=Math.max(1,w-rnd);
+      R(g,"#1f6b49",x-ww-1,yy,ww*2+3,1); R(g,"#2f9a5f",x-ww,yy,ww*2+1,1); R(g,"#47b873",x-ww,yy,Math.max(1,Math.round(ww*.55)),1); R(g,"#25804f",x+Math.round(ww*.45),yy,Math.round(ww*.55)+1,1); }
+    E(g,"#2f9a5f",x,by-1,hw-1,3); E(g,"#25804f",x+3,by,hw-4,2);      // 圓圓的裙擺
+    for(let i=-2;i<=2;i++) D(g,"#2f9a5f",x+i*hw*.4,by,3);
+    E(g,"#fff",x-hw*.35,by-hh+3+k,hw*.5+3,3); E(g,"#e6eef9",x+hw*.15,by-hh+5+k,hw*.35+2,2);      // 蓬蓬的雪帽
+  });
+  R(g,"#fff",x-2,y-61,5,2); E(g,"#fff",x,y-60,5,3);
+  const cols=["#ff5a6e","#ffd24a","#6ab7ff","#ff9fe0","#9be07a"], pts=[[-9,-20],[8,-24],[-3,-33],[11,-38],[-10,-42],[3,-49],[-5,-54],[7,-18],[0,-26]];
+  pts.forEach(([dx,dy],i)=>{ const on=Math.sin(t*3+i*1.7+sd)>-.2; D(g,on?cols[(i+sd)%5]:"#8a6a4a",x+dx,y+dy,2); if(on) R(g,"#fff",x+dx-1,y+dy-1,1,1); });      // 圓圓的彩球
+  for(let i=-16;i<=14;i+=3){ const yy=y-26+Math.round(Math.sin(i*.35)*2.2)+Math.round(i*.05); R(g,"#ffe9a8",x+i*.9,yy-8+Math.round(Math.abs(i)*.1),1,1); }      // 一串小燈
+  const sp=.6+.4*Math.sin(t*3+sd); gsnStar5(g,x,y-67,7,"#ffd24a","#ffe98a"); galSpark(g,x,y-67,"#fff6b8",sp);      // 五角星星
+}
+function gsnStar5(g,cx,cy,R,c1,c2){      // 五角星（一格一格填）
+  const P=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?R*.46:R; P.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]); }
+  const inside=(x,y)=>{ let c=false; for(let i=0,j=9;i<10;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j]; if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi) c=!c; } return c; };
+  for(let y=-R-1;y<=R+1;y++) for(let x=-R-1;x<=R+1;x++){ const X=ri(cx)+x, Y=ri(cy)+y; if(inside(X+.5,Y+.5)){ g.fillStyle=(x<0&&y<1)?c2:c1; g.fillRect(X,Y,1,1); } }
+}
+function gsnHat(g,cx,cy,t){      // 雪人的小聖誕帽（再小一點）：連起來的彎尖圓錐、尖端白絨球、軟軟的白邊
+  const sw=Math.round(Math.sin(t*2)*.4); let lx=cx, ly=cy;
+  for(let r=0;r<8;r++){ const w=Math.max(1,Math.round(4.4-r*.5)), sx=cx+Math.round(r*r*.08), y=cy-1-r; lx=sx+(r>5?sw:0); ly=y;
+    R(g,"#b83a52",lx-w-1,y,w*2+3,1); R(g,"#ec5b73",lx-w,y,w*2+1,1); R(g,"#ff8aa0",lx-w,y,Math.max(1,Math.round(w*.45)),1); }
+  D(g,"#e6eef9",lx+2,ly-1,1.9); D(g,"#fff",lx+2,ly-1,1.4);
+  E(g,"#d6e2f3",cx,cy,6,2.1); E(g,"#fff",cx,cy-1,6,1.9); D(g,"#fff",cx-5,cy-1,1.3); D(g,"#fff",cx+5,cy-1,1.3);
+}
+const GSNART={};      // 她畫的薑餅人／薑餅屋／戴聖誕帽雪人（含影子；沒載入完就用程式畫的舊版）
+GSNART.house=new Image(); GSNART.house.src="data:image/png;base64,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";
+GSNART.m0=new Image(); GSNART.m0.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAeCAYAAADdGWXmAAADkklEQVR4AZSVW4hNfRjG3732mOnrU9P3zfc15HQh2ykNbSUhN64coqQGsaUGhaQoUe5ISQ6RjBtEzY0rca1MickhobHlYmQ35sJhlzB7aPn/3pl3WWvNWmuPaT/rPT3P++y1579anmT8rTz/ygcZlGAEDwSNhCTTDP7t3QVhCaCOgz6I95PqumarLpQDXWdpoR9HMBxDUteMHet6NgtYvmSuxEEfwKuHuma2CJPmCZPEwOJCxxU1JzceeRoyze7smZlDaEbkBkzLl7dpyZzE+ORJyDTj/8MiFieJw3148JN41ss0E983nqw/1BXklozqhfjGCcdsM2X6anTzRLtGbbkLRvS2n7nnKj6/vxhVEuqaFTquSveLN6pluSbuQl59X5HubUel4A5KwfFcO/OTaNa5tegDVZ68KuLQ2luQ1jXHtEXEqOBMtOHmcMjRAfI4RplBXLp4lhjkYEkUTjlw60hgiBGncWCWe+hHOKYhssdJIp+IGQSIYcbLi1uk3FkSXeoGGBpcKdX+is7hURsWFWcI+6wmBmYMzGj2ruvM3GHMSUPek+aJk7W2S2vXF0316OuTOMzz/ZygHar9lHGNeZk6uSViGJipeuTSc2qDIBiq/XAd3ebi8MeMLGpXKTmn+SHPzm2UwSF0IlOn/K9ju0TMuu/3ar+xocHdlaYiukiCv4H28Zpb1ILLCM/3Rcb/3URnFAKzHdceKR3Dxqa8VPo/KFBw8ogGM4r3Hzx5LQ8fvzaasMv20gzMKAyQKv0fpfL+k7UkvHj721KkDkjursjRAzPifQciZgzD8MWXu93PRX9T9/tU+98JRizcXztMCGY8Cq4Qd0bEdkDAhBcwecSMRgTOoNg2Xb5+Gwzap8cNP9inG4+73cO3wvzp2XZZOH+G9jAwILQXcKrZpVLRR8zRR8BCIlBD90XIrZ9zJynv5dRwbc8mRhHw+kk146dDjIJF4uX1DlkeBn3ge54AryGvd8fyMNiTbuamiA2uFJYC390FINd+7OL91Sy37/X5IDxKNWtZcVB6+6rKnb/3hka7lPs+SzllhqZp8T75VB1UhA1Tzb7/W5SheR1q2HVgtUYWgVrbLqm17dRefIbG+2+OfS81tCLV7J/mJkGEOA76IN6npm/LiewhglSzVcum5SC2TF8ggCUGhMDqcKSPzsAeeiDVjCFEg4nHEk1DZI8h08xIRIRjBfwkjNksSfynvV8AAAD//zZXEFAAAAAGSURBVAMAu8zRTAPtNDQAAAAASUVORK5CYII=";
+GSNART.m1=new Image(); GSNART.m1.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAeCAYAAADdGWXmAAADjUlEQVR4AbxVS0hUYRT+7h1DokCkQMlFC3OipHyCRUXUqrAHEkVBZBsfBNWmIGgdFNGmRaRtNIrc1CaiRVBBLhTLRQTZ2MbHmI9MByXzMd7+71zPzPV25+Gm8X73nPOdx/efuXfQxn/8rFmstb7a4fn8llwmrEnML6BxJhHNZyXGocTBfaUgGtp6xNKH+TBnTMYro5gO4uC8wiIQYy9vyuBwQ5uIMtA6+qmQVkwHqJB3iFeUeea0nn4Q0oqxgYM4mH46sC5dnrmMYiw6daMDBH0FY0LjbGxCTL8CtclmB89vnxUkOUhMPsnJLyIZBngipgJqWad+ePowCvrCKDh+i3QCjMmHpw8ZLimkfYb857KZ3L9nO7wgVztWCiLRcbddBEXECEceXUykeCAGWs9+xn7IZiR3ND+hEVBYHN+Nr7zC/9JsfGFJdTrBhNjXh+eleHEhLjZ2cknsyNt3IHC9HvEHUdlOrfJipRpgHw9bU7kN/g1FrLPrGwaHJgTzi0vQLadPuMIrczIa1rNXD8wGr6Dd2P7RIgajv5jDxEQMPfdOgw2LC0uYrQNCl4rAry/Ijhx1nx3rWP/5/jnwwBzG7WgVspkG8biD6OikCA6PTGIo+hOwsOrDF2QVoYGpswwY5q7Lwe4rz+iuQkKs0WwYHZ0ySZeiPzLO2DyH0ajh3Ysbup7Lb3ndBkI5tdywu/e7hmLdyeICFCRq77yxigrzYZm/lRRiK4K6mcaap+361E8jUKFGs4QQ5rZKzMSJi5s5cPC+8wvgmB+tQezHMPj78grxmREzM3Om10FXbz+ChEwSKcUcZxk1FSWoKivG77l51gr4b0Uc3swBZuscjB/5g1DIQnV5iRyM2xAs8SJQrOVCpVNTGUZ82UFOyC1RwUhrvQyUbc0k5fmVh2xXsKW+ynwVJum73Ek+UkM20+cg2CHZkMO9IE84tg3Czgm5h2GjD2nF2KyQPiMog2GZp2mBvvC+m70+D68+DDiENxUo1vS41+rujcBaXpba8stPxeotMjCNyEBMQn+uz/C5e69iKjYv8AoGinHKhjMd5q2KgM0d146JpU8slDVjoaxJOH9ucVcD7M07OUJAUXHMLaVYfl4uKMhmPziM8POMyZu5iYtzNLDV8dvaA1stFm4qrgDBIQqt1dhrmWOfgnPIESnFmGShQpuzsdpDyzmKtGJaRMvGbMH6IGQtFtS8Vu4vAAAA//+pGyHGAAAABklEQVQDAL3ezUzfU0GrAAAAAElFTkSuQmCC";
+GSNART.m2=new Image(); GSNART.m2.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAgCAYAAADjaQM7AAAD7ElEQVR4AbyUS2hcVRjH/3dq6IPKpK1l1AjSpsT6TEMUlVRESVe+QAkqSOOmsRsRwaIgiBtBETfu2pUTKhREQcVVSl1YV/URWpEy9BXMNIZqM6OQJpnq7fl9zTe5M733Jt30Mv/7nfO9fufce+4UdAOvZWFnBp6NXXG42tfmMbft8eQ8F0YDkksP9QnNvvm+3IefMX605ejXuFri5kjccmHk0Qg7fexXjAkIIuZ+FmLBnNuyMK9NNmaMH5CPmS+nFcOSjYAwT4Lchz9LubCtP34T0cRFk3Vv3yfUGN4g92OJIWqwacqFUXB423nRGADCh4q3dpmfGCIvD0RNLuzA8IPx4wP3isYvvHOI/Bbhdwd55Ps8zebCFMdpNeYDjpLAvHyK8mFRFHLSgV9++JJQ/c9qyOGXnkfElQrjG/KEntqTKp3s0dFX33NX0+LvqT0h1HTmDFpg+3f3218TL5vnP/Dw9qXSfcNL4zAqPfNBuF/7O7DYI7lgz2rCaB5FkeZeuVmDp27XzkfuUhQlHs3HZQFwTX/7rvdo2sHTXUL0QICRJxgMkPS/+h7YosbCfwZcc/Bfy/l9/WFVikc0vb0iAC6Clc7vQwwdUUe5ZnVAiNGnr3erlFiwwbR4xeH0zTcu6+69B60Q4E2rCiredsdiRqvp2fOZOkZngmpq7O4MhzGyWkD0oZ/iSL47g42UfwrHzoa6cKGuY58M2Q7/GVpnjWY/+q2VEmb42CUfNJKiUHNZxz99WYDoo3DtCE/Ld3eVEJz8xk+c0ebNRYZW8Ef1L9GIfw7eFQAXPkv0W1gu+ZPn/7YF02f8+FnRc6T8S4hKTdjI4u7GT5wLCeesRanUaZZv6ezO52zMzUH4mbumpmdUnbpoAoTfQYybMCYAXQ7tKId3EuQ7BOS7I0YdYsxJHBn9OUqKmKsF5k4sxx+NdVfFyw9vX/WpSbEbwIg8IOji82s01j2p/cP9ie+FjCVlwkgZ21ZVf2+3Zi/N20HpGK2FI351pwBYBCJ341dz2nU6nNpwotM+aHIyYYB2neoSTYpfXFJ9aK3tkOYuGrAQYpxcZEACKcqEkUuxS4VVtkOaJ4UfxYWCUP3F9fY4qW9XNiw8DopdVhiA1liR4iDG5m+7FdYW9d0PEzFKhjJhmwb36eRE3XJ3vP65Wb9VJmqqZMSoWf3oG5qpz5uSwEzY3MZ+Ne7fY8BDbz1tlkZooXevFnpfM197jJrCLff4ugzok0zYhuJqUURxu/Cjdj9z/N4cSx8syoQ99didEYmbuvuEaOKiEPk8afFT56IPPpQJI0iiy4tXYr0GSx9XLsyTsBSuVOSnacWwtOLr9V0BAAD//yLi0OEAAAAGSURBVAMA1q0wX0BvOY4AAAAASUVORK5CYII=";
+GSNART.snow=new Image(); GSNART.snow.src="data:image/png;base64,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";
+function gsnArtDraw(g,k,x,y,K,fl){ const im=GSNART[k]; if(!(im&&im.complete&&im.naturalWidth)) return false; K=K||1; const w=Math.round(im.naturalWidth*K), h=Math.round(im.naturalHeight*K); g.save(); g.imageSmoothingEnabled=false; if(fl){ g.translate(Math.round(x)+w,Math.round(y)); g.scale(-1,1); g.drawImage(im,0,0,w,h); } else g.drawImage(im,Math.round(x),Math.round(y),w,h); g.restore(); return true; }
+function gsnGMan(g,x,y,v,fl){
+  if(gsnArtDraw(g,"m"+(v||0),x-13,y-(v===2?26:24),1,fl)) return;      // 薑餅人：胖胖圓圓、白色糖霜笑臉與鈕扣
+  const parts=[[0,-16,5],[0,-9,5],[-7,-12,2.6],[7,-12,2.6],[-3.5,-3,2.8],[3.5,-3,2.8],[-6,-13,2.6],[6,-13,2.6]];
+  ESH(g,x+1,y,9,2.5);
+  for(const [dx,dy,r] of parts) D(g,"#9a5f34",x+dx,y+dy,r+1);
+  for(const [dx,dy,r] of parts) D(g,"#d99a5f",x+dx,y+dy,r);
+  D(g,"#e8b27a",x-1,y-17,3); D(g,"#e8b27a",x-1,y-10,3);
+  R(g,"#3b2a22",x-3,y-17,1,2); R(g,"#3b2a22",x+2,y-17,1,2); R(g,"#fff",x-2,y-14,1,1); R(g,"#fff",x-1,y-13,3,1); R(g,"#fff",x+2,y-14,1,1);
+  D(g,"#ff8aa0",x-4,y-14,1); D(g,"#ff8aa0",x+4,y-14,1);
+  if(v===1){ for(let i=0;i<9;i++) R(g,i%2?"#fff":"#e5485f",x-4+i,y-12,1,2); R(g,"#e5485f",x+3,y-10,2,2); R(g,"#fff",x+3,y-8,2,2); R(g,"#e5485f",x+3,y-6,2,1); }      // 紅白相間圍巾版（沒有鈕扣）
+  else if(v===2){ D(g,"#ff8aa0",x-3,y-22,2); D(g,"#ff8aa0",x+3,y-22,2); D(g,"#ff5a6e",x,y-22,1.2); }      // 粉蝴蝶結＋裙擺糖霜版
+  else { for(const [by,bc] of [[-10,"#ff5a6e"],[-6,"#6ab7ff"]]){ R(g,bc,x-1,y+by,3,1); R(g,bc,x,y+by-1,1,3); } }      // 紅藍圓鈕扣（3×3 去掉四角＝圓的）
+  R(g,"#fff",x-8,y-11,1,1); R(g,"#fff",x+7,y-11,1,1); R(g,"#fff",x-4,y-1,1,1); R(g,"#fff",x+3,y-1,1,1);
+}
+function gsnGHouse(g,x,y,t){      // 薑餅屋：圓角餅乾牆、白色糖霜雪頂、糖果窗、圓拱門、軟糖點點
+  const W=15; ESH(g,x+3,y,20,4);
+  for(let r=0;r<17;r++){ const c=r<2||r>14; R(g,"#9a5f34",x-W-(c?-1:0),y-r,W*2+1+(c?-2:0),1); R(g,"#d99a5f",x-W+1+(c?1:0),y-r,W*2-1-(c?2:0),1); }
+  R(g,"#e8b27a",x-W+1,y-14,3,12);
+  for(let r=0;r<16;r++){ const w=Math.max(1,Math.round(W+3-r*1.2)); R(g,"#a8703f",x-w-1,y-17-r,w*2+3,1); R(g,"#b36a3a",x-w,y-17-r,w*2+1,1); R(g,"#c97c46",x-w,y-17-r,Math.max(1,Math.round(w*.4)),1); }
+  D(g,"#c9a074",x,y-34,2.8); D(g,"#fff",x,y-34,2.1); R(g,"#9a5f34",x+8,y-30,5,8); R(g,"#fff",x+7,y-31,7,2);      // 尖尖的屋頂＋雪頂小圓球＋小煙囪
+  for(let i=-3;i<=3;i++){ D(g,"#fff",x+i*5,y-18-Math.round(Math.abs(i)*.2),3); } for(let r=1;r<12;r++){ const w=Math.max(1,W+1-Math.round(r*1.2)); R(g,"#fff",x-w,y-17-r,w*2+1,1); } 
+  D(g,"#ff5a6e",x-8,y-22,2); R(g,"#fff",x-9,y-23,1,1); D(g,"#6ab7ff",x+8,y-21,2); R(g,"#fff",x+7,y-22,1,1); D(g,"#ffa24a",x+1,y-27,2); R(g,"#fff",x,y-28,1,1);
+  R(g,"#5a3418",x-4,y-11,9,11); E(g,"#5a3418",x,y-11,4.5,4); R(g,"#7a4a2b",x-3,y-10,7,10); E(g,"#7a4a2b",x,y-10,3.5,3); D(g,"#ffd24a",x+2,y-5,1);
+  for(const sx of [-10,10]){ R(g,"#fff",x+sx-3,y-13,7,7); R(g,"#ffe58a",x+sx-2,y-12,5,5); E(g,"#fff",x+sx,y-13,3.5,1.5); R(g,"#fff",x+sx,y-12,1,5); }
+  for(let i=0;i<5;i++){ D(g,["#fff","#ff8aa0","#fff","#6ab7ff","#fff"][i],x-11+i*5.5,y-2,1.1); }
+}
+function gsnBigHouse(g,x,y,t){      // 薑餅屋：先畫在小畫布上再放大 1.45 倍
+  if(gsnArtDraw(g,"house",x-21*1.45,y-39*1.45,1.45)) return;
+  const c=GSN.hc||(GSN.hc=document.createElement("canvas")); if(c.width!==60){ c.width=60; c.height=60; } const q=c.getContext("2d"); q.clearRect(0,0,60,60); q.imageSmoothingEnabled=false; gsnGHouse(q,30,52,t);
+  const K=1.45; g.save(); g.imageSmoothingEnabled=false; g.drawImage(c,Math.round(x-30*K),Math.round(y-52*K),Math.round(60*K),Math.round(60*K)); g.restore(); }
+function gHop(u,H){      // 自然跳躍：離地最快、越升越慢、最高點稍停、越落越快（拋物線；不加蹲／回彈，像素畫面抖起來會怪）；u＝0..1
+  if(u<=0||u>=1) return 0; const p=(2*u-1)*(2*u-1); return H*(1-Math.pow(p,1.25));
+}
+function gsnPrints(g,t){      // 小精靈走過雪地留下的貓腳印（跟遊戲一樣：圓肉球＋四顆趾頭、左右交錯、約 2.8 秒慢慢淡掉）；每 .2 秒一步，位置依當時的走位算出來
+  const DT=.2, k1=Math.floor(t/DT), k0=Math.max(0,Math.ceil((t-2.8)/DT));
+  for(let k=k0;k<=k1;k++){ const tk=k*DT, age=t-tk; if(age<0||age>2.8) continue; 
+    const P=gsnPose(tk), P1=gsnPose(tk+.06), P0=gsnPose(tk-.06);
+    [[P.A,P1.A,P0.A],[P.B,P1.B,P0.B]].forEach(([q,q1,q0],i)=>{ if(!q.walk||(q.lift||0)<0||q.lieK) return; const dx=q1.x-q0.x, dy=q1.y-q0.y; if(Math.hypot(dx,dy)<.2) return; const a=Math.atan2(dy,dx), side=((k+i)%2?1:-1)*2.3;
+      drawPaw(g,q.x-Math.sin(a)*side,q.y+Math.cos(a)*side,a,Math.max(0,1-age/2.8),.66); }); }
+}
+function gsnBigTree(g,x,y,t){      // 先畫在小畫布上，再整張放大 1.3 倍（像素維持清楚）
+  const c=GSN.tc||(GSN.tc=document.createElement("canvas")); if(c.width!==80){ c.width=80; c.height=100; } const q=c.getContext("2d"); q.clearRect(0,0,80,100); q.imageSmoothingEnabled=false; gsnTree(q,40,94,56,t,1);
+  const K=1.6, KY=1.3; g.save(); g.imageSmoothingEnabled=false; g.drawImage(c,Math.round(x-40*K),Math.round(y-94*KY),Math.round(80*K),Math.round(100*KY)); g.restore(); }      // 寬 1.6 倍、高 1.3 倍
+function gsnWLights(g,x,y,v,t){      // 白樹上的圓形裝飾燈：粉、藍、橘、白
+  const f=v?-1:1, cols=["#ff8fc0","#6ab7ff","#ffa24a","#8fdcff"];
+  [[-14,-31],[14,-33],[0,-42],[-7,-55],[9,-51]].forEach(([dx,dy],i)=>{ const on=Math.sin(t*3+i*1.9)>-.5; const c=cols[i%4]; D(g,"rgba(60,70,110,.35)",x+dx*f+1,y+dy+1,2.5); D(g,on?c:"#d5deef",x+dx*f,y+dy,2.5); if(on) R(g,"#fff",x+dx*f-1,y+dy-1,1,1); });
+}
+function gsnIgloo(g,px,gy,t){      // 畫廊專用的雪屋：胖胖圓圓的半球、圓圓的入口、有小花圈
+  ESH(g,px+6,gy-1,52,8); const H=46, W=43;
+  const wOf=r=>Math.round(W*Math.pow(1-Math.pow(r/(H+1),2.5),1/2.5));
+  for(let r=-1;r<=H;r++){ const w=wOf(Math.max(0,r))+(r<2?-2+r+1:0), y=gy-2-r; R(g,"#a9bbdc",px-w-1,y,w*2+3,1); }      // 外框
+  for(let r=0;r<H;r++){ const w=wOf(r)-(r<2?2-r:0), y=gy-2-r;
+    R(g,"#e4edf9",px-w,y,w*2+1,1); R(g,"#fff",px-w,y,Math.max(1,Math.round(w*.5)),1); R(g,"#c7d7ec",px+Math.round(w*.4),y,w-Math.round(w*.4)+1,1);
+    const sx=px+Math.round(w*.4); if(r%8===7){ R(g,"#c0d0e8",px-w+1,y,Math.max(0,sx-(px-w+1)),1); R(g,"#9fb3d6",sx,y,px+w-sx,1); } else { const off=(Math.floor(r/8)%2)*9; for(let k=-5;k<=5;k++){ const x=px+k*18+off-9; if(x>px-w+2&&x<px+w-2) R(g,x>=sx?"#9fb3d6":"#c0d0e8",x,y,1,1); } } }
+  E(g,"#fff",px-12,gy-2-H+3,14,3); E(g,"#fff",px+8,gy-2-H+5,9,2);      // 頂上的雪團
+  const TW=17, TNH=21;      // 圓圓的入口
+  for(let r=-1;r<=TNH;r++){ const w=Math.round(TW*Math.pow(1-Math.pow(Math.max(0,r)/(TNH+1),2.3),1/2.3)); R(g,"#a9bbdc",px-w-1,gy-r,w*2+3,1); }
+  for(let r=0;r<TNH;r++){ const w=Math.round(TW*Math.pow(1-Math.pow(r/(TNH+1),2.3),1/2.3)); R(g,"#e4edf9",px-w,gy-r,w*2+1,1); R(g,"#fff",px-w,gy-r,Math.max(1,Math.round(w*.45)),1); R(g,"#c7d7ec",px+Math.round(w*.5),gy-r,w-Math.round(w*.5)+1,1); }
+  const DH=15, DW=9; for(let r=0;r<DH;r++){ const w=r<DH-DW+1?DW:Math.round(Math.sqrt(Math.max(0,DW*DW-(r-(DH-DW))*(r-(DH-DW))))); R(g,"#34406a",px-w,gy-r,w*2+1,1); }      // 圓拱門
+  R(g,"#4a5890",px-DW+2,gy-6,DW*2-3,6); const fl=.6+.4*Math.sin(t*5); D(g,"rgba(255,214,130,"+(.55+.3*fl).toFixed(2)+")",px,gy-11,3); R(g,"#ffe9b0",px-1,gy-12,2,2);      // 裡面有小燭光
+  const wx=px+22, wy=gy-2-30; D(g,"#2f9a5f",wx,wy,7); D(g,"#e4edf9",wx,wy,3); for(let i=0;i<8;i++){ const a=i*Math.PI/4; D(g,"#47b873",wx+Math.cos(a)*5,wy+Math.sin(a)*5,1.5); }      // 圓圓的花圈
+  D(g,"#ff5a6e",wx-3,wy+6,2); D(g,"#ff5a6e",wx+3,wy+6,2); R(g,"#ff5a6e",wx-1,wy+5,3,3); D(g,"#ff8a98",wx-3,wy+5,1);
+}
+function gsnCane(g,x,y,lean){      // 拐杖糖：胖胖的圓頭粗線，紅白斜紋，彎鉤是圓弧；lean＝-1 時鉤子朝左
+  const f=lean<0?-1:1, pts=[];
+  for(let i=0;i<=14;i++) pts.push([x,y-i]);
+  for(let a=0;a<=10;a++){ const ang=Math.PI-a*Math.PI/10; pts.push([x+f*(4+Math.cos(ang)*4),y-14-Math.sin(ang)*4]); }
+  for(let i=1;i<=3;i++) pts.push([x+f*8,y-14+i]);
+  ESH(g,x+2,y,6,2);
+  for(const [px,py] of pts) D(g,"#c8485f",px,py,2.5);      // 外框
+  pts.forEach(([px,py],i)=>D(g,((i/3)|0)%2?"#fff":"#ff5a6e",px,py,1.6));
+  pts.forEach(([px,py],i)=>{ if(i%6===2) R(g,"#fff",px-1,py-1,1,1); });
+}
+function gsnBauble(g,x,y,c,c2){      // 落在雪地上的圓球裝飾
+  ESH(g,x+1,y+1,5,2); R(g,"#ffe9a8",x-1,y-9,2,2); D(g,c,x,y-3,5); D(g,c2,x+1,y-2,4); R(g,"#fff",x-2,y-6,2,1); R(g,"#fff",x-3,y-5,1,1);
+}
+function gsnScene(g,t){
+  gsnInit(); const P=gsnPose(t), A=P.A, B=P.B, TH=GSNL.TH, S=GSNS, L=[];
+  /* 背景：雪屋（遊戲裡那一間，位置一樣）＋聖誕樹與禮物 */
+  L.push({y:-999,f:()=>{
+    for(const [x,y] of [[200,-120],[340,-150],[228,-58],[352,-92],[180,-84],[386,-18],[170,-8],[300,14]]) galSpark(g,x,y,"#fff",.55+.45*Math.abs(Math.sin(t*2+x)));
+    const props=[      // 背景擺設：照 y（越下面越前面）排序，前面的東西不會被後面的蓋住
+      {y:-141.6,f:()=>gsnIgloo(g,ri(7.3*32+16),ri(-5.3*32+28),t)},
+      {y:-184,f:()=>{ drawWhiteTree(g,340,-184,1); gsnWLights(g,340,-184,1,t); }},
+      {y:-128,f:()=>{ drawWhiteTree(g,346,-128,0); gsnWLights(g,346,-128,0,t); }},      // 遊戲裡雪地的白色樹（下面那棵在前面）
+      {y:-122,f:()=>drawSnowLamp(g,334,-118)}, {y:-102,f:()=>drawSnowLamp(g,350,-100)},      // 雪燈（跟遊戲一樣）
+      {y:-122,f:()=>gsnBigTree(g,206,-122,t)},      // 唯一的聖誕樹（放大 1.3 倍）
+      {y:-126,f:()=>gsnCane(g,298,-130,1)}, {y:-112,f:()=>gsnCane(g,314,-110,1)},
+      {y:-130,f:()=>gsnBauble(g,238,-130,"#ff5a6e","#ff8a98")}, {y:-127,f:()=>gsnBauble(g,256,-127,"#6ab7ff","#9fd0ff")},
+      {y:-168,f:()=>gsnBigHouse(g,293,-176,t)}, {y:-158,f:()=>gsnGMan(g,294,-165,1,true)}, {y:-90,f:()=>gsnGMan(g,332,-88,0)}, {y:-84,f:()=>gsnGMan(g,354,-80,2)},
+      {y:-110,f:()=>{ ESH(g,194,-109,11,3); qpPic(g,"gift",193,-110); }}, {y:-108,f:()=>{ ESH(g,220,-107,11,3); qpPic(g,"giftB",219,-108); }}];      // 樹下兩個她畫的禮物（一藍一粉）
+    props.sort((p,q)=>p.y-q.y); for(const o of props) o.f();
+  } });
+  /* 地上：滾雪球的痕跡、雪天使 */
+  L.push({y:-999,f:()=>{
+    gsnPrints(g,t);
+    if(t>=GSNL.ROLL0&&t<GSNL.JOIN0){ const R0=GSNL.ROLL0, RL=GSNL.ROLL1-R0; for(let tt=R0;tt<Math.min(t,GSNL.ROLL1);tt+=.4){ const age=t-tt, al=age>.3?Math.max(0,1-(age-.3)/.9):1; if(al<=0) continue; const u=(tt-R0)/RL, ra=Math.max(1,19*Math.pow(u,.8)), rb=Math.max(1,14*Math.pow(u,.8));
+      g.save(); g.globalAlpha=al; E(g,SHD_SNOW,glp(GSNRA[0],GSNEA[0],u)+ra+8,GSNRA[1]-1,Math.max(2,ri(ra*.95)),Math.max(1,ri(ra*.4))); E(g,SHD_SNOW,glp(GSNRB[0],GSNEB[0],u)-(rb+8),GSNRB[1]-1,Math.max(2,ri(rb*.95)),Math.max(1,ri(rb*.4))); g.restore(); } }
+    if(P.impA||P.impB){ g.save(); g.globalAlpha=.85; if(P.impA) g.drawImage(GSN.angA.cv,ri(GSNAP[0][0])-GSN.angA.ox,ri(GSNAP[0][1])-GSN.angA.oy); if(P.impB) g.drawImage(GSN.angB.cv,ri(GSNAP[1][0])-GSN.angB.ox,ri(GSNAP[1][1])-GSN.angB.oy);
+      if(P.impH) g.drawImage(GSN.heart.cv,ri((GSNAP[0][0]+GSNAP[1][0])/2)-GSN.heart.ox,ri(GSNAP[0][1])-GSN.heart.oy); g.restore(); }
+    if(t>=TH){ const e=gcl((t-TH)/.5,0,1), k=1-Math.pow(1-e,2), px=ri(S[0]), gy=ri(S[1]);      // 撞碎的雪塊
+      for(const [dx,dy,r] of [[-10,0,5],[8,2,4],[0,4,6],[-3,-3,3],[13,-2,3]]) drawBigBall(g,px+ri(dx*(.4+k*1.3)),gy+ri(dy*k)-ri(Math.sin(k*Math.PI)*8),r); } }});
+  if(P.man){ const px=ri(S[0]), gy=ri(S[1]); L.push({y:S[1],f:()=>{ ESH(g,px+5,gy-2,27,6); if(!gsnArtDraw(g,"snow",px-24,gy-68)){ g.drawImage(GSN.img,px-39,gy-88); gsnHat(g,px-3,gy-88+33,t); } } }); }
+  if(P.ballA) L.push({y:P.ballA.y+.02,f:()=>drawBigBall(g,ri(P.ballA.x),ri(P.ballA.y),Math.round(P.ballA.r))});
+  if(P.ballB) L.push({y:P.ballB.y+.02+(P.ballB.lift?.5:0),f:()=>drawBigBall(g,ri(P.ballB.x),ri(P.ballB.y)-ri(P.ballB.lift||0),Math.round(P.ballB.r))});
+  L.push({y:-106,f:()=>drawFire(g,ri(7.95*32+16),ri(-4*32+22))});
+  GSNC.forEach((c,i)=>L.push({y:c[1]-9.6,f:()=>gsnCush(g,ri(c[0]),ri(c[1]+3),i?["#8094db","#6577c2"]:["#cc7186","#b25a70"])}));
+  /* 兩隻烤棉花糖／喝熱飲的 */
+  const MA=[["#63c3ff","#8fd6ff","#5772ad","#5090cf"],["#ff9761","#ffb68f","#965040","#c2603a"]];
+  const RND=[[0,1],[0,1]];
+  const marshOf=i=>{ const L=GSNL; let m=gsnMarsh(t,L.R[i],L.ROAST[i][0],L.EAT[i]); if(m) return m; m=gsnMarsh(t,L.R2[i],L.ROAST[i][1],L.EAT[i]); if(m&&!m.eat) m.p*=.82; return m; };      // 第二輪烤得比較淡
+  [[A,GSN.A,0,.3],[B,GSN.B,1,1.1]].forEach(([q,sh,i,id])=>{
+    const w=q.lift<0?marshOf(i):null; q._w=w; if(w) q.hop=(q.hop||0)+(w.eat?Math.abs(Math.sin(t*9))*3:Math.abs(Math.sin(t*3.2+i*1.6))*1.4);      // 烤棉花糖時很開心：輕輕蹦蹦跳，吃的時候跳高一點
+    L.push({y:q.y+.04,f:()=>{ const fy=gsnSp(g,sh,q.x,q.y,q.face,t,id,q), cx=ri(q.x), dir=q.face===-1?1:-1;
+      if(q.lift<0){ if(w&&!w.eat) drawStickMarsh(g,cx+dir*8,fy-8,dir,w.p); else drawMug(g,cx+dir*11,fy-9,MA[i]); } } });
+  });
+  /* 雪橇（撞雪人那一下） */
+  const sx0=t<GSNL.SLED0?540:(t<TH?298+260*(TH-t):298+3*Math.sin(gcl((t-TH)/.35,0,1)*Math.PI)), py=-26;      // 雪橇快速滑進來（260px/秒），前面拉的那隻在 TH 那一刻碰到雪人
+  if(t>=GSNL.SLED0){
+    const moving=t<TH, SC=[GSN.C,GSN.D], PL=[{x:sx0-52,y:-26,id:3.3,sh:GSN.D}];      // 藍色那隻在前面拉
+    const rd={x:sx0,y:-26,hop:moving?Math.abs(Math.sin(t*12))*1.6:0};      // 紅色那隻坐在雪橇上
+    L.push({y:-26,f:()=>{ const px=ri(sx0); g.save(); g.translate(px,0); g.scale(-1,1); drawSled(g,0,py); g.restore();
+      for(const pl of PL){ const hx=ri(pl.x)+8, hy=ri(pl.y)-9; g.strokeStyle="#e8d9a8"; g.lineWidth=1; g.beginPath(); g.moveTo(px-21,py-1); g.lineTo(hx,hy); g.stroke(); }
+      if(moving){ for(let i=0;i<4;i++){ const ln=10+((t*40+i*13)%12)+4, yy=py-14+i*7+((i*5)%3), x0=px+26+((t*70+i*21)%18); R(g,i%2?"#4f86d6":"#6f9fe0",x0,yy,ln,1); } } }});
+    PL.forEach(pl=>L.push({y:pl.y+.04,f:()=>{ const fy=gsnSp(g,pl.sh,pl.x,pl.y,1,t,pl.id,{walk:moving?1:0,hop:moving?Math.abs(Math.sin(t*14))*2:0,shake:t>=TH&&t<TH+.4});}}));
+    L.push({y:-25.9,f:()=>{ gsnSp(g,GSN.C,rd.x,-20,1,t,2.2,{walk:0,lift:8,hop:rd.hop-(t>=TH+.2&&t<TH+.6&&Math.floor(t*30)%2?1:0),shake:t>=TH+.2&&t<TH+.6}); }});
+  }
+  L.sort((p,q)=>p.y-q.y); for(const it of L) it.f();
+  /* 汗滴、對話、小亮點 */
+  /* 撞壞雪人：四隻都冒汗的氣泡表情（用她畫的那張，約 4.5 秒），外側的往外、避免被畫面裁到 */
+  if(t>=TH+1.5&&t<TH+5.5){ const age=t-TH-1.5, life=4.0, sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fade=age>life-.4?Math.max(0,(life-age)/.4):1;
+    const SW=[[A,true,"sweat"],[B,false,"sweat"],[{x:sx0-52,y:-26},true,"cry"],[{x:sx0,y:-26},false,"cry"]];      // ち／み冒汗，雪橇上的兩隻哭哭
+    for(const [q,fl,ek] of SW){ const im=emoSheet(ek,fl); if(!(im&&(im.getContext||(im.complete&&im.naturalWidth)))) continue; const fr=Math.floor(age*5)%4, cx=ri(q.x)+(fl?-31:31), cy=ri(q.y)-ri(q.hop||0)-40;
+      g.save(); g.globalAlpha=fade; g.translate(cx,cy); g.scale(sc*2/3,sc*2/3); g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); g.restore(); } }
+  if(t>=GSNL.JOIN1&&t<GSNL.JOIN1+1.1){ for(let i=0;i<7;i++){ const a=i*1.1+t*3, x=S[0]+Math.cos(a)*(22+i*2), y=S[1]-30+Math.sin(a*1.3)*20; galSpark(g,x,y,i%2?"#fff3b0":"#fff",1-(t-GSNL.JOIN1)/1.1); } }
+  if(t>=TH&&t<TH+.7){ for(let i=0;i<14;i++){ const a=i*.9+.3, v=34+(i%4)*10, e=t-TH, x=S[0]+Math.cos(a)*v*e, y=S[1]-30+Math.sin(a)*v*e*.8+60*e*e; R(g,"#fff",x,y,2,2); } }
+  const say=(q,txt,t0,dur,dy)=>{ if(t<t0||t>=t0+dur||t<GSNL.TS+1.0) return; const fy=ri(q.y)-ri(q.lift||0)-ri(q.hop||0), fl=Math.round(Math.sin((t-t0)*5)*1)-Math.round(Math.min(1,(t-t0)/.2)*0); galSay(g,txt,ri(q.x),fy-(dy||48)+2,8.6,t-t0,dur); };
+  const pc={x:sx0-52,y:-26};
+  const Lm=GSNL, TA=Lm.TA, RR=Lm.R, R2=Lm.R2, RO=Lm.ROAST, EA2=Lm.EAT;
+  say(A,"ち♡",RR[0]+3.6,1.3); say(B,"み♡",RR[1]+3.9,1.3);
+  say(A,"もぐ♡",RR[0]+RO[0][0]+.1,1.3); say(B,"もぐ♡",RR[1]+RO[1][0]+.1,1.3);
+  say(A,"ち！",Lm.STAND[0],1.0); say(B,"み！",Lm.STAND[1],1.0);
+  say(A,"わっ！",TA[0],1.1,52); say(B,"きゃっ！",TA[1],1.1,52); say(A,"ふふっ♪",TA[0]+2.3,1.4,40); say(B,"きゃは♪",TA[1]+2.3,1.4,54);
+  say(A,"ち♡",Lm.FRONT1[0]+.3,1.8); say(B,"み♡",Lm.FRONT1[1]+.3,1.8);
+  say(A,"ち！",Lm.W1[0]+.1,1.0); say(B,"み！",Lm.W1[1]+.1,1.0); say(A,"ん〜しょ！",Lm.ROLL0+.8,1.4); say(B,"ごろごろ〜",Lm.ROLL0+2.8,1.4); say(A,"よいしょ♪",Lm.ROLL0+4.8,1.4);
+  say(A,"ち♡",Lm.ROLL1+.2,1.2); say(B,"み♡",Lm.ROLL1+.5,1.2);
+  say(B,"よいしょ！",Lm.JOIN0+1.5,1.3,58); say(A,"がんばれ！",Lm.JOIN0+1.6,1.3);
+  say(A,"やったー♡",Lm.JOIN1+.7,1.8); say(B,"ち♡ち♡！",Lm.JOIN1+1.0,1.8);
+  say(A,"ち♡",R2[0]+.4,1.3); say(B,"わーい♪",R2[1]+.4,1.3); say(B,"み♡",R2[1]+3.8,1.3); say(A,"もぐ♡",R2[0]+RO[0][1]+.1,1.3); say(B,"もぐ♡",R2[1]+RO[1][1]+.1,1.3);
+  say(A,"ち？",GSNL.HINT+.35,1.0); say(B,"み？",GSNL.HINT+.5,1.0);
+  say(A,"ち…！？",TH+.5,3.2); say(B,"み…！",TH+.5,3.2); say(pc,"あっ！",TH+.6,1.6,40);
+  if(t>=GSNL.HINT&&t<TH+.55){ const DD=TH+.55-GSNL.HINT, tt=t-GSNL.HINT, al=Math.min(1,tt*5)*Math.min(1,(DD-tt)*4);      // 撞前約 1.6 秒起，雪橇衝進來、停下來才結束：右邊吹來一陣明顯的雪花
+    g.save(); g.globalAlpha=al;
+    for(let i=0;i<44;i++){ const sp=140+(i*37%110), gust=1+.4*Math.sin(tt*4+i*.8), x=S[0]+150-((tt*sp*gust+i*53)%380), y=-98+(i*29%88)+tt*9+Math.sin(tt*7+i*1.3)*7, big=i%3===0, fr=((tt*9+i)|0)%2;      // 一陣一陣的風：忽快忽慢、上下飄、花形轉動
+      if(big&&fr){ R(g,"#8fb0de",ri(x)-1,ri(y)-1,5,5); R(g,"#fff",ri(x),ri(y),3,3); R(g,"#fff",ri(x)-1,ri(y)-1,1,1); R(g,"#fff",ri(x)+3,ri(y)-1,1,1); R(g,"#fff",ri(x)-1,ri(y)+3,1,1); R(g,"#fff",ri(x)+3,ri(y)+3,1,1); }
+      else if(big){ R(g,"#8fb0de",ri(x)-1,ri(y)-1,5,3); R(g,"#8fb0de",ri(x),ri(y)-2,3,5); R(g,"#fff",ri(x),ri(y)-1,3,3); R(g,"#fff",ri(x)+1,ri(y)-2,1,5); R(g,"#fff",ri(x)-1,ri(y),5,1); }
+      else { R(g,"#8fb0de",ri(x)-1,ri(y),4,2); R(g,"#8fb0de",ri(x),ri(y)-1,2,4); R(g,"#fff",ri(x),ri(y),2,2); R(g,"#fff",ri(x)-1,ri(y)+.5,4,1); R(g,"#fff",ri(x)+.5,ri(y)-1,1,4); }
+      if(i%2===0){ const L2=6+(sp-140)/10; R(g,"#b9cdea",ri(x)+5,ri(y),L2,1); R(g,"#d5e3f6",ri(x)+7,ri(y)+2,L2*.7,1); } }
+    g.restore(); }
+  /* 愛心 */
+  for(const [q,i] of [[A,0],[B,1]]){ if(!q._w) continue; const v=(t*.9+i*.5)%1; g.save(); g.globalAlpha=1-Math.max(0,(v-.6)/.4); pxHeart(g,ri(q.x-3+Math.sin(t*4+i)*2),ri(q.y-50-v*12),"#ff8fa8"); g.restore(); if(q._w.eat){ const v2=(t*1.6+i*.3)%1; g.save(); g.globalAlpha=1-v2; pxHeart(g,ri(q.x+(i?-14:14)),ri(q.y-44-v2*10),"#cc7186"); g.restore(); } }
+  { const h0=Lm.FRONT1[0]+.2, h1=Lm.LOOKEND-.2; if(t>=h0&&t<h1){ const u=t-h0; for(const [q,ph] of [[A,0],[B,.5]]){ const v=(u*1.1+ph)%1; g.save(); g.globalAlpha=1-Math.max(0,(v-.6)/.4); pxHeart(g,ri(q.x-3+Math.sin(u*5+ph)*2),ri(q.y-48-v*10),"#cc7186"); g.restore(); } }
+    if(t>=Lm.JOIN1+.6&&t<Lm.CH1){ const u=t-Lm.JOIN1-.6; for(const [q,ph] of [[A,0],[B,.5]]){ const v=(u*1.4+ph)%1; g.save(); g.globalAlpha=1-Math.max(0,(v-.6)/.4); pxHeart(g,ri(q.x-3),ri(q.y-48-v*10-ri(q.hop||0)),"#ff9fb5"); g.restore(); } } }
+}
+function gsnWob(i,k){ return Math.sin(i*12.9898+k*78.233)*.5; }
+function gsnLineStar(g,x,y,r,rot){ g.beginPath(); for(let i=0;i<10;i++){ const a=rot-Math.PI/2+i*Math.PI/5, rr=i%2?r*.55:r; g[i?"lineTo":"moveTo"](x+Math.cos(a)*rr,y+Math.sin(a)*rr); } g.closePath(); g.lineWidth=2.6; g.stroke(); }      // 圓角星星：粗線條＋圓接點
+function gsnLineGift(g,x,y,s){ g.lineWidth=2.2; g.beginPath(); g.roundRect(x-s/2,y-s*.3,s,s*.75,s*.18); g.stroke(); g.beginPath(); g.moveTo(x,y-s*.3); g.lineTo(x,y+s*.45); g.moveTo(x-s/2,y+s*.05); g.lineTo(x+s/2,y+s*.05); g.stroke();
+  g.beginPath(); g.moveTo(x,y-s*.3); g.bezierCurveTo(x-s*.55,y-s*.95,x-s*.7,y-s*.35,x,y-s*.3); g.moveTo(x,y-s*.3); g.bezierCurveTo(x+s*.55,y-s*.95,x+s*.7,y-s*.35,x,y-s*.3); g.stroke(); }
+function gsnLineFlake(g,x,y,r,rot){ g.lineWidth=2.2; g.beginPath(); for(let i=0;i<6;i++){ const a=rot+i*Math.PI/3, c=Math.cos(a), s=Math.sin(a); g.moveTo(x,y); g.lineTo(x+c*r,y+s*r); g.moveTo(x+c*r*.55,y+s*r*.55); g.lineTo(x+c*r*.55+Math.cos(a+.8)*r*.32,y+s*r*.55+Math.sin(a+.8)*r*.32); g.moveTo(x+c*r*.55,y+s*r*.55); g.lineTo(x+c*r*.55+Math.cos(a-.8)*r*.32,y+s*r*.55+Math.sin(a-.8)*r*.32); } g.stroke(); g.fillStyle="#dfe4ff"; for(let i=0;i<6;i++){ g.beginPath(); g.arc(x+Math.cos(rot+i*Math.PI/3)*r,y+Math.sin(rot+i*Math.PI/3)*r,1.2,0,7); g.fill(); } }
+const GSNGL={      // 手寫圓體：用圓頭的線條自己寫每個字母（不靠字體，每支手機都一樣）
+  M:[[[0,1],[0,0],[.5,.62],[1,0],[1,1]]], E:[[[.92,.04],[.05,0],[0,1],[.92,.96]],[[.02,.5],[.7,.5]]], R:[[[0,1],[0,0],[.6,.02],[.8,.28],[.6,.55],[0,.56]],[[.4,.57],[.9,1]]],
+  Y:[[[0,0],[.5,.55],[1,0]],[[.5,.55],[.5,1]]], C:[[[.95,.17],[.6,0],[.15,.12],[0,.5],[.15,.88],[.6,1],[.95,.83]]], H:[[[0,0],[0,1]],[[1,0],[1,1]],[[0,.5],[1,.5]]], I:[[[.5,0],[.5,1]]],
+  S:[[[.92,.15],[.6,0],[.15,.1],[.1,.32],[.5,.5],[.9,.68],[.85,.9],[.4,1],[.02,.85]]], T:[[[0,.02],[1,0]],[[.5,0],[.5,1]]], A:[[[0,1],[.5,0],[1,1]],[[.2,.66],[.8,.66]]] };
+function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；四隻小精靈原地跳跳（陰影），頭上是紅藍漸層圓體 MERRY CHRISTMAS
+  g.save(); g.globalAlpha=al; g.fillStyle="#fff"; g.fillRect(0,0,GW,GH);
+  const pop=k=>gcl((e-.3-k*.15)/.4,0,1);
+  for(let i=0;i<90;i++){ const cxI=i%9, cyI=(i/9)|0, rr=(a,b)=>{ const v=Math.sin(i*a+b)*43758.5; return v-Math.floor(v); };      // 格子＋小抖動＝平均分布（滿版置中，不避開文字）
+    const x=cxI*22.2+11.2+(rr(78.2,1.3)-.5)*8, y=cyI*22+11+(rr(39.3,2.7)-.5)*8;
+    const r=.9, u=pop(i*.06%1); g.globalAlpha=al*u*(.8+.2*Math.sin(e*2+i)); g.fillStyle=i%2?"#5590E2":"#F46A4F"; g.beginPath(); g.arc(x,y+Math.sin(e*1.3+i)*1.2,r,0,7); g.fill(); }
+  g.globalAlpha=al; g.lineCap="round"; g.lineJoin="round";
+  const word=(s,y,hgt,k,lw,gap)=>{ const wd0=hgt*.72, WM=c=>c==="I"?.35:1, tot=[...s].reduce((a,c)=>a+wd0*WM(c),0)+(s.length-1)*gap; let x=GW/2-tot/2;
+    [...s].forEach((c,i)=>{ const wd=wd0*WM(c), u=pop(k+i*.06), cx=x+wd/2, cy=y+gsnWob(i,5)*1.6+(1-u)*5;
+      g.save(); g.globalAlpha=al*u; g.translate(cx,cy); g.rotate(gsnWob(i,3)*.14);
+      const gr=g.createLinearGradient(GW/2-tot/2-cx,0,GW/2+tot/2-cx,0); gr.addColorStop(0,"#5590E2"); gr.addColorStop(.5,"#a98ab8"); gr.addColorStop(1,"#F46A4F");
+      g.strokeStyle=gr; g.lineWidth=lw; g.lineCap="round"; g.lineJoin="round";
+      for(const st of GSNGL[c]){ g.beginPath(); st.forEach(([px,py],j)=>{ g[j?"lineTo":"moveTo"]((px-.5)*wd,(py-.5)*hgt); }); g.stroke(); }
+      g.restore(); x+=wd+gap; }); };
+  const NPF='"Dokdo"', npOk=(()=>{ try{ if(document.fonts.check("40px "+NPF)) return true; document.fonts.load("40px "+NPF); }catch(_){} return false; })();
+  const word2=(s,y,px,k,gap)=>{ g.save(); g.font=px+"px "+NPF+",cursive"; g.textAlign="center"; g.textBaseline="middle"; const ws=[...s].map(c=>g.measureText(c).width), tot=ws.reduce((a,b)=>a+b,0)+(s.length-1)*gap; let x=GW/2-tot/2;
+    [...s].forEach((c,i)=>{ const u=pop(k+i*.06), cx=x+ws[i]/2, cy=y+gsnWob(i,5)*1.2+(1-u)*5; g.save(); g.globalAlpha=al*u; g.translate(cx,cy); g.rotate(gsnWob(i,3)*.1); const gr=g.createLinearGradient(GW/2-tot/2-cx,0,GW/2+tot/2-cx,0); gr.addColorStop(0,"#5590E2"); gr.addColorStop(.5,"#a98ab8"); gr.addColorStop(1,"#F46A4F"); g.fillStyle=gr; g.fillText(c,0,0); g.strokeStyle=gr; g.lineWidth=1; g.lineJoin="round"; g.strokeText(c,0,0); g.restore(); x+=ws[i]+gap; }); g.restore(); };
+  if(npOk){ g.save(); g.font="46px "+NPF+",cursive"; const w46=[..."CHRISTMAS"].reduce((a,c)=>a+g.measureText(c).width,0)+8*3; g.restore(); const px=Math.min(46,46*150/w46)*.85;      // 兩行同大小；最寬的 CHRISTMAS 不超過 150 寬
+    word2("MERRY",67,px,0,3); word2("CHRISTMAS",67+px,px,1,3); }      // 字體：Dokdo（Google Fonts）；兩行一樣大；沒載入時用下面的手寫線條版
+  else { word("MERRY",62,26,0,3.4,6); word("CHRISTMAS",98,16,1,2.6,4); }
+  // 結尾流程：四隻手牽手從左邊慢慢走進來（貓腳印）→ 到中間分開走到各自定點 → 短短亂跳 → 停 1 秒 → 輪流跳 → 停一下 → 亂跳著往右離開（貓腳印）
+  const SEQ=[[0],[1],[2],[3],[0,1],[2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]], SH=[GSN.A,GSN.B,GSN.D,GSN.C], XS=[34,78,122,166], OFF=[-48,-16,16,48];
+  const WK0=.3, SP0=5.1, SP1=6.0, CH0=SP1+.1, NC=0, HL=.4, TS0=CH0+NC*HL+1.0, SL=.42, IC0=TS0+SEQ.length*SL+.6, ICN=2, EX0=IC0+ICN*HL, XN=6, XH=.42;
+  const rnd=(i,k)=>{ const v=Math.sin(i*127.1+k*311.7)*43758.5453; return v-Math.floor(v); };
+  const chp=(i,j)=>j<=0||j>=NC?[XS[i],160]:[XS[i]+(rnd(i,j)-.5)*20,160+(rnd(i+9,j)-.5)*5];
+  const icp=(i,j)=>j<=0||j>=ICN?[XS[i],160]:[XS[i]+(rnd(i+5,j)-.5)*20,160+(rnd(i+14,j)-.5)*5];
+  const st=(i,e)=>{ let x=XS[i], y=160, hop=0, walk=0, face=1, hand=0;
+    if(e<SP0){ const u=gcl((e-WK0)/(SP0-WK0),0,1); x=glp(-62,100,gsm(u))+OFF[i]; walk=u>0?1:0; face=-1; hand=1; }
+    else if(e<SP1){ const u=gsm((e-SP0)/(SP1-SP0)); x=glp(100+OFF[i],XS[i],u); walk=u<1?1:0; face=XS[i]>100+OFF[i]?-1:1; hand=1-u; }
+    else if(e<TS0-1.0){ const k=Math.floor((e-CH0)/HL), u=(e-CH0)/HL-k; if(k>=0&&k<NC){ const p0=chp(i,k), p1=chp(i,k+1), m=u; x=glp(p0[0],p1[0],m); y=glp(p0[1],p1[1],m); hop=gHop(u,10); face=p1[0]>p0[0]?-1:1; } }
+    else if(e<IC0){ SEQ.forEach((grp,k)=>{ if(grp.includes(i)){ const u=(e-TS0-k*SL)/SL; if(u>0&&u<1) hop=Math.max(hop,gHop(u,14)); } }); }
+    else if(e<EX0){ const k=Math.floor((e-IC0)/HL), u=(e-IC0)/HL-k; if(k>=0&&k<ICN){ const p0=icp(i,k), p1=icp(i,k+1); x=glp(p0[0],p1[0],u); y=glp(p0[1],p1[1],u); hop=gHop(u,10); face=p1[0]>p0[0]?-1:1; } }      // 離開前：原地亂跳 3 下
+    else { const d=(3-i)*.15, e2=e-EX0-d; if(e2>0){ const k=Math.floor(e2/XH), u=e2/XH-k, X1=250; if(k<XN){ const xa=glp(XS[i],X1,k/XN), xb=glp(XS[i],X1,(k+1)/XN), ya=160+(k?(rnd(i+3,k)-.5)*6:0), yb=160+((rnd(i+3,k+1)-.5)*6); x=glp(xa,xb,u); y=glp(ya,yb,u); hop=gHop(u,12); face=-1; } else { x=X1; } } }
+    return {x,y,hop,walk,face,hand}; };
+  const paws=[]; SH.forEach((sh,i)=>{ for(let tk=WK0+.1; tk<Math.min(e,SP1); tk+=.34){ const a=st(i,tk), b=st(i,tk+.05); if(!a.walk||a.x<-8) continue; paws.push([a.x,a.y+1+((Math.floor(tk/.34)+i)%2?2.2:-2.2),b.x>=a.x?0:Math.PI,tk]); }
+    for(let k=0;k<XN;k++){ const tl=EX0+(3-i)*.15+(k+1)*XH; if(tl<=e&&k<XN-1){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } } });
+  SH.forEach((sh,i)=>{ for(let k=0;k<NC;k++){ const tl=CH0+(k+1)*HL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } }
+    for(let k=0;k<ICN;k++){ const tl=IC0+(k+1)*HL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } }
+    SEQ.forEach((grp,k)=>{ if(grp.includes(i)){ const tl=TS0+(k+1)*SL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),XS[i]>100+OFF[i]?0:Math.PI,tl]); } } }); });
+  paws.forEach(([x,y,ang,tk])=>{ const ag=e-tk; if(ag>=0&&ag<2.8) drawPaw(g,x,y,ang,Math.max(0,1-ag/2.8)*al,.66); });
+  g.globalAlpha=al;
+  const S4=SH.map((sh,i)=>st(i,e));
+  S4.forEach((a,i)=>{ if(a.x<-30||a.x>235) return; gsnSp(g,SH[i],a.x,a.y,a.face,e,i*1.7,{hop:a.hop,walk:a.walk}); });
+  g.restore();
+}
+function galSnowDraw(g){
+  const an=GALT>0, t=an?(GALT+GSNL.TS)%GSNL.LOOP:GSNL.TS;
+  gsnInit();
+  const [cx,cy]=gsnCam(t), sx=Math.round(cx-GW/2), sy=Math.round(cy-GH/2)+BOY;
+  g.imageSmoothingEnabled=false; g.fillStyle="#eef4fb"; g.fillRect(0,0,GW,GH);      // 雪地底色（畫廊自己畫，不借遊戲地圖）
+  g.save(); g.translate(-sx,-sy+BOY); try{ gsnScene(g,t); } finally { g.restore(); }
+  if(an&&t>=GSNL.END){ const e=t-GSNL.END, cin=gcl(e/.9,0,1); gsnEndCard(g,e,cin); }      // 結尾：漸層背景＋MERRY CHRISTMAS
+  const fa=an?Math.max(gcl((t-(GSNL.LOOP-.7))/.6,0,1),gcl(1-t/.6,0,1)):0; if(fa>0){ g.fillStyle="rgba(238,244,251,"+fa+")"; g.fillRect(0,0,GW,GH); }      // 轉場：先淡成雪白、再顯出開頭
+}
+/* ───── 畫廊 第 2 張：泡溫泉（遊戲裡溫泉那一區：池子、老虎、三隻小精靈、旁邊落雪的松樹、背後的小攤位） ───── */
+const GSPW={W:300,H:330,SC:2,VX:330,VY:-340}, GSPL={TS:4.0,LOOP:36.0,SP:64,OUT:[5.0,11.0,17.0],MEM:[2,3,1],SLOT:[2,1,0],FOOD:["man","straw","orange"]};      // MEM＝GSPQ 的哪一隻；SLOT＝排在攤位前的第幾格（0 最左、2 最靠攤位）
+let GSPQ=null, GSPC=null;
+function gspInit(){
+  if(GSPQ) return GSPQ; const s1=snSheet(/ちびちみご/), s2=snSheet(/ちびちみゆ/), s3=mkSheet(ART.sp03spring,null); if(s3) s3.k=1; if(!s1||!s2) return null;
+  const mk=(kind,px,fy,sh,ring)=>({kind,sh,ring,px,fy,x:(px-16)/32,y:(fy-28)/32,size:32,ph:kind.length*1.7+px*.01,orange:true,face:1,gx:0,gy:0});
+  GSPQ=[mk("tiger",422.8,-97.6,null,"#e0524a"),mk("n1",447,-72,s1,"#f08aa8"),mk("n2",505.2,-72,s2,"#7aa0ff"),mk("n3",476,-96,s3,"#ff6a2e")]; return GSPQ;
+}
+function gspPlan(i){      // 第 i 位（0,1,2）出門買東西的行程：各階段的時間點與走的路
+  const L=GSPL, o=GSPQ[L.MEM[i]], T0=L.OUT[i], sl=L.SLOT[i], bx=o.px, by=o.fy, sx=(GZ.x-3.8+sl*1.1)*32+16, sy=(GZ.yf+.9)*32+28;
+  let ex=sx, ey=sy; { const n=60; for(let k=1;k<=n;k++){ const x=bx+(sx-bx)*k/n, y=by+(sy-by)*k/n, u=(x-SPG.cx)/(SPG.A+20), v=(y-SPG.cy)/(SPG.B+20); if(u*u+v*v>=1){ ex=x; ey=y; break; } } }
+  const L1=Math.hypot(ex-bx,ey-by), L2=Math.hypot(sx-ex,sy-ey), sp=L.SP, a1=T0+L1/sp, a2=a1+1.1, a3=a2+L2/sp, a4=a3+.85, a5=a4+1.4, a6=a5+.4, a7=a6+2.4, a8=a7+1.3, a9=a8+(L1+L2)/sp;
+  return {o,i,T0,bx,by,ex,ey,sx,sy,L1,L2,a1,a2,a3,a4,a5,a6,a7,a8,a9,food:L.FOOD[i]};
+}
+function gspPos(P,t){      // 回傳 {x,y,face,moving,ph}；ph＝pool／go／shake／arrive／ask／take／eat／done／back
+  const sp=GSPL.SP, lerp=(ax,ay,bx,by,u)=>[ax+(bx-ax)*u,ay+(by-ay)*u];
+  if(t<P.T0||t>=P.a9) return {ph:"pool"};
+  if(t<P.a1){ const u=(t-P.T0)/(P.a1-P.T0||1), [x,y]=lerp(P.bx,P.by,P.ex,P.ey,u); return {x,y,face:P.ex>P.bx?-1:1,moving:true,ph:"go"}; }
+  if(t<P.a2) return {x:P.ex,y:P.ey,face:P.sx>P.ex?-1:1,moving:false,ph:"shake"};
+  if(t<P.a3){ const u=(t-P.a2)/(P.a3-P.a2||1), [x,y]=lerp(P.ex,P.ey,P.sx,P.sy,u); return {x,y,face:P.sx>P.ex+.5?-1:P.sx<P.ex-.5?1:-1,moving:true,ph:"go"}; }
+  if(t<P.a8) return {x:P.sx,y:P.sy,face:-1,moving:false,ph:t<P.a4?"arrive":t<P.a5?"ask":t<P.a6?"take":t<P.a7?"eat":"done"};
+  { const d=(t-P.a8)*sp, tot=P.L1+P.L2; let x,y; if(d<P.L2){ [x,y]=lerp(P.sx,P.sy,P.ex,P.ey,d/(P.L2||1)); } else { [x,y]=lerp(P.ex,P.ey,P.bx,P.by,(d-P.L2)/(P.L1||1)); } const nx=d<P.L2?P.ex:P.bx; return {x,y,face:nx>x?-1:1,moving:true,ph:"back"}; }
+}
+function gspHopT(P){ const L=[P.a3,P.a3+.4]; for(let k=0;k<4;k++) L.push(P.a7+k/3.2); return L; }
+function galSpringDraw(g){
+  const G=GSPL, an=GALT>0, t=an?(GALT+G.TS)%G.LOOP:G.TS, Q=gspInit(); if(!Q) return;
+  const _tm=time; time=t;
+  try{
+    g.save(); g.translate(-GSPW.VX,-GSPW.VY);
+    g.fillStyle="#eef4fb"; g.fillRect(GSPW.VX-4,GSPW.VY-4,GSPW.W+8,GSPW.H+8);
+    for(let i=0;i<26;i++){ const x=GSPW.VX+8+((i*53)%GSPW.W-16), y=GSPW.VY+10+((i*97)%GSPW.H-20), k=(Math.sin(t*1.6+i*2.1)+1)/2; if(k>.78) galSpark(g,x,y,"#fff",.9); }
+    if(!GSPC){ GSPC=document.createElement("canvas"); GSPC.width=330; GSPC.height=190; const q=GSPC.getContext("2d"); q.imageSmoothingEnabled=false; q.translate(-(SPG.cx-165),-(SPG.cy-95)); bakeSpring(q); }
+    g.drawImage(GSPC,SPG.cx-165,SPG.cy-95);
+    g.save(); g.fillStyle="rgba(95,88,150,.16)"; for(const e of lpShd(19,-5)){ g.beginPath(); g.ellipse(e[0],e[1],e[2],e[3],0,0,7); g.fill(); } g.restore();
+    const P=(x,y)=>[ri(x*32+16),ri(y*32+28)], IT=[], plans=[0,1,2].map(gspPlan), eq={};
+    // 小精靈走到哪、這一刻在做什麼
+    plans.forEach(pl=>{ const o=pl.o, s=gspPos(pl,t); o.gx=0; o.gy=0; o.moving=false; o.shs=0; o.shv=0; o.jp=-9; o.stc=false;
+      if(s.ph!=="pool"){ o.gx=(s.x-o.px)/32; o.gy=(s.y-o.fy)/32; o.moving=!!s.moving; o.face=s.face; if(s.ph==="shake"){ o.shs=pl.a1; o.shv=pl.a1+.7; } if(s.ph==="eat"||s.ph==="done"||s.ph==="take"||s.ph==="ask"||s.ph==="arrive"||s.ph==="shake") o.face=(s.ph==="shake"?s.face:-1);
+        for(const h of gspHopT(pl)) if(h<=t&&h>o.jp) o.jp=h; }
+      eq[pl.i]=s; });
+    // 排圖層（跟遊戲一樣照 y 排：y 小的先畫）
+    const [gx,gy]=P(GZ.x,GZ.yf); IT.push({y:GZ.yf-1.7,f:()=>drawGazeboBack(g,gx,gy)},{y:GZ.yf-1.5,f:()=>drawGazeboRoof(g,gx,gy)},{y:GZ.yf+.05,f:()=>drawGazeboFront(g,gx,gy)});
+    for(const w of [{x:11,y:-7,v:0},{x:14.15,y:-7.4,v:0}]){ const [x,y]=P(w.x,w.y); IT.push({y:w.y,f:()=>drawWhiteTree(g,x,y,w.v)}); }
+    { const [x,y]=P(SPD.barrel.x,SPD.barrel.y); IT.push({y:SPD.barrel.y,f:()=>drawBarrel(g,x,y)}); const [lx,ly]=P(18.0,-2.1); IT.push({y:-2.1,f:()=>drawSnowLamp(g,lx,ly)}); }
+    IT.push({y:-5,f:()=>drawLeanPine(g,19,-5,t)});
+    Q.forEach(o=>IT.push({y:o.y+.05+(o.gy||0),f:()=>drawSpOcc(g,o)}));
+    IT.push({y:-4.9,f:()=>drawSteam(g)},{y:Y0+.1,f:()=>drawPoolFx(g)});
+    // 吃東西的食物（跟著小精靈排圖層）
+    plans.forEach(pl=>{ const s=eq[pl.i]; if(s.ph==="eat"){ const u=Math.min(1,(t-pl.a6)/2.4), wx=s.x, wy=s.y; IT.push({y:pl.o.y+(pl.o.gy||0)+.08,f:()=>stIcon(g,pl.food,ri(wx+9),ri(wy-10),1.33*(1-.6*u))}); } });
+    IT.sort((a,b)=>a.y-b.y).forEach(it=>it.f());
+    // 樹上掉雪
+    { const per=7.5, k=Math.floor((t+1.2)/per), d0=(t+1.2)-k*per-2.0; if(d0>0&&d0<4.5){ const cx=594, gyy=-126, rr=(n)=>{ const v=Math.sin((k*31+n)*12.9898)*43758.5453; return v-Math.floor(v); };
+      for(let n=0;n<14;n++){ const px=cx+(rr(n)-.5)*34, py=-202+(rr(n+40)-.3)*14, dl=rr(n+80)*.35, sz=2+Math.floor(rr(n+120)*3), land=gyy+rr(n+160)*8, tt=d0-dl; if(tt<=0) continue; const y=py+.5*260*tt*tt; if(y>=land) continue; R(g,"#fff",px,y,sz,sz); R(g,"#c7d7ec",px,y+sz-1,sz,1); }
+      if(d0>.7){ const a=Math.max(0,1-(d0-.7)/3.6); g.save(); g.globalAlpha=a; E(g,"#c7d7ec",cx,gyy,12,4); E(g,"#f4f8fe",cx-1,gyy-1,11,3); g.restore(); } } }
+    // 小精靈的氣泡（要吃什麼）、食物飛過去、愛心、吃完的叫聲
+    plans.forEach(pl=>{ const s=eq[pl.i], o=pl.o; if(s.ph==="pool"||t<G.TS+1.0) return; const wx=s.x, wy=s.y;
+      if(s.ph==="ask"){ const age=t-pl.a4, sc=age<.18?.2+1.0*(age/.18):age<.3?1.2-.2*((age-.18)/.12):1, bob=Math.sin(t*3+pl.i)*1;
+        g.save(); g.translate(ri(wx),ri(wy-48+bob)); g.scale(sc,sc); g.fillStyle="#fff"; g.beginPath(); g.roundRect(-14,-29,28,25,9); g.fill(); g.beginPath(); g.moveTo(-3,-4.5); g.lineTo(3,-4.5); g.lineTo(0,0); g.closePath(); g.fill(); stIcon(g,pl.food,0,-16.5,1.33); g.restore(); }
+      if(s.ph==="take"){ const u=Math.min(1,(t-pl.a5)/.4), x0=GZ.x*32+16, y0=GZ.yf*32-4, x=x0+(wx+4-x0)*u, y=y0+(wy-12-y0)*u-Math.sin(u*Math.PI)*14; stIcon(g,pl.food,ri(x),ri(y),1.33); }
+      if((s.ph==="eat"&&t-pl.a6<2.0)){ const im=emoSheet("heart",false); if(im&&(im.getContext||(im.complete&&im.naturalWidth))){ const age=t-pl.a6, sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fade=age>1.6?Math.max(0,(2.0-age)/.4):1, fr=Math.floor(age*5)%4; g.save(); g.globalAlpha=fade; g.translate(ri(wx)+31,ri(wy)-50); g.scale(sc*2/3,sc*2/3); g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); g.restore(); } }
+      if(s.ph==="done"&&t-pl.a7<1.3) galSay(g,o.kind==="n2"?"みー♡":"ちー♡",ri(wx),ri(wy)-58,8.6,t-pl.a7,1.3); });
+    g.restore();
+    // 空中飄的小雪花
+    for(let i=0;i<34;i++){ const sp=7+(i*13)%9, x=((i*61)%GSPW.W+Math.sin(t*.9+i)*5+GSPW.W*10)%GSPW.W, y=((t*sp+i*47)%(GSPW.H+10))-5; g.fillStyle="rgba(255,255,255,"+(.55+(i%3)*.15)+")"; g.fillRect(Math.round(x),Math.round(y),i%4===0?2:1,i%4===0?2:1); }
+  } finally { time=_tm; try{ g.restore(); }catch(_){ } }
+}
 const GALS=[
- {title:"滑雪橇",sub:"ち！み！一起用力拉～",draw(g){
-   galBg(g,610,40,.5);
-   g.fillStyle="rgba(255,255,255,.7)"; for(const [x,y] of [[20,98],[40,104],[62,100],[150,106],[170,96],[124,110]]) g.fillRect(x,y,10,1);
-   const s3=galSp("雪地小精靈 3"), s4=galSp("雪地小精靈 4"), me=galSp("ちびちみゆ（32）");
-   for(let i=0;i<4;i++){ g.fillStyle="#e8f0fa"; g.fillRect(18+i*12,92+i%2,8,2); }      // 雪橇滑過的痕跡
-   drawSled(g,122,92); galDS(g,me,"down",122,92,1);
-   g.fillStyle="#e8d9a8"; g.fillRect(62,88,42,1);
-   galDS(g,s3,"side",70,96,-1); galDS(g,s4,"side",88,98,-1);
-   galSay(g,"ち！",70,60); galSay(g,"み！",90,64); galSay(g,"わーい♪",126,52);
-   for(const [x,y] of [[30,30],[100,22],[160,40],[140,70],[12,60]]) galSpark(g,x,y,"#ffffff");
- }},
- {title:"泡溫泉",sub:"ふぅ〜♡ ぽかぽか……",draw(g){
-   galBg(g,392,128,.18);
-   const a=galSp("ちびちみご（32）"), b=galSp("ちびちみゆ（32）"), c=galSp("ちびめかくし（32）");
-   const sit=(e,x,fy,ora)=>{ galDS(g,e,"down",x,fy,1); if(ora) drawOrangeOnHead(g,x,fy,-13);
-     E(g,"rgba(110,195,200,.85)",x,fy-2,19,7); E(g,"rgba(110,195,200,.85)",x,fy+4,16,6); g.fillStyle="rgba(255,255,255,.6)"; g.fillRect(x-14,fy-8,28,1); g.fillRect(x-10,fy-3,20,1); g.fillRect(x-7,fy+3,14,1); };
-   sit(a,62,86,true); sit(b,102,94,false); sit(c,140,86,true);
-   g.fillStyle="rgba(255,255,255,.75)"; for(const [x,y,r] of [[46,42,4],[54,30,3],[116,34,5],[126,20,3],[154,40,4],[84,44,3]]){ g.beginPath(); g.arc(x,y,r,0,6.3); g.fill(); }
-   galSay(g,"ふぅ〜♡",62,22); galSay(g,"ぽかぽか…",142,22);
-   galSpark(g,12,16,"#fff"); galSpark(g,178,26,"#fff"); galSpark(g,96,12,"#fff");
- }},
- {title:"桌邊乾杯",sub:"みー！！ 今天也要乾杯～",draw(g){
-   galBg(g,560,760,.32);
-   const sp=[galSp("ちみご（48）"),galSp("ちみゆ（48）"),galSp("めかくし（48）")];
-   const tx=34, ty=40;
-   [0,1,2].forEach(i=>galDS(g,sp[i],"down",tx+30+i*32,ty+14,1));
-   g.save(); g.translate(tx-2,ty-3); drawTable32(g,{x:0,y:0,i:0}); g.restore();
-   [0,2].forEach(i=>galDS(g,sp[(i+1)%3],"down",tx+14+i*46,ty+86,1,true));
-   for(let i=0;i<3;i++){ const x=tx+30+i*32-(i-1)*20; R(g,"#fff",x-3,ty-2+Math.abs(i-1)*4,7,6); R(g,"#9ad0a0",x-2,ty-1+Math.abs(i-1)*4,5,3); R(g,"#d9b88f",x-3,ty+4+Math.abs(i-1)*4,7,1); }
-   galSpark(g,tx+62,ty-8,"#fff3b0"); galSay(g,"みー！！",96,18);
-   for(const [x,y] of [[24,26],[168,30],[60,12],[140,10]]) galSpark(g,x,y,"#fff3b0");
- }}
+ {title:"雪地小精靈",sub:"烤棉花糖、躺出雪天使、堆好大的雪人……\n咦？雪橇來了！？",draw:galSnowDraw},
+ {title:"泡溫泉",sub:"ふぅ〜♡ ぽかぽか……\n泡完湯去攤位買點心，吃飽再泡～",draw:galSpringDraw,w:GSPW.W,h:GSPW.H,sc:GSPW.SC,ts:GSPL.TS,loop:GSPL.LOOP}
 ];
+function galBarSet(c,t){ if(!c||!c.bar) return; c.bar.value=t; c.tm.textContent=galFmt(t)+" / "+galFmt(c.loop); }
+function galFmt(t){ t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
+function galStop(){ if(GRAF) cancelAnimationFrame(GRAF); GRAF=0; const i=GPLAY; GPLAY=-1; GALT=0; if(i>=0&&GCARDS[i]){ GCARDS[i].redraw(); GCARDS[i].bt.textContent="▶ 點一下播放"; GCARDS[i].scr=0; galBarSet(GCARDS[i],GCARDS[i].ts); } }
+function galLoop(ts){ GRAF=0; if(GPLAY<0||$("gal").hidden){ return; } if(!GL0){ GL0=ts-(GCARDS[GPLAY].scr||0)*1000; GCARDS[GPLAY].scr=0; } if(ts-GLAST>=33){ GLAST=ts; GALT=Math.max(.001,(ts-GL0)/1000); GCARDS[GPLAY].redraw(); galBarSet(GCARDS[GPLAY],(GALT+GCARDS[GPLAY].ts)%GCARDS[GPLAY].loop); } GRAF=requestAnimationFrame(galLoop); }
+function galPlay(i){ const sc=GCARDS[i].scr||0; galStop(); GCARDS[i].scr=sc; GPLAY=i; GCARDS[i].bt.textContent="❚❚ 暫停"; GL0=0; GLAST=0; GRAF=requestAnimationFrame(galLoop); }
 function galBuild(){
-  const box=$("galList"); box.innerHTML="";
-  for(const S of GALS){ const d=document.createElement("div"); d.className="galCard"; const cv=document.createElement("canvas"); cv.width=GW*GSC; cv.height=GH*GSC; d.append(cv);
+  galStop(); const box=$("galList"); box.innerHTML=""; GCARDS=[];
+  GALS.forEach((S,idx)=>{ const d=document.createElement("div"); d.className="galCard"; const cv=document.createElement("canvas"); cv.width=(S.w||GW)*(S.sc||GSC); cv.height=(S.h||GH)*(S.sc||GSC); d.append(cv);
+    const bt=document.createElement("button"); bt.type="button"; bt.className="galPlay"; bt.textContent="▶ 點一下播放"; d.append(bt);
     const h=document.createElement("h3"); h.textContent=S.title; d.append(h); const p=document.createElement("p"); p.textContent=S.sub; d.append(p); box.append(d);
-    let tries=0; const go=()=>{ const g=cv.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.imageSmoothingEnabled=false; g.scale(GSC,GSC); try{ S.draw(g); }catch(e){ if(++tries<20) setTimeout(go,300); } }; go(); }
+    let tries=0; const redraw=()=>{ const g=cv.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.imageSmoothingEnabled=false; g.scale(S.sc||GSC,S.sc||GSC); try{ S.draw(g); }catch(e){ if(GPLAY<0&&++tries<20) setTimeout(redraw,300); } };
+    const bw=document.createElement("div"); bw.className="galBarW"; const bar=document.createElement("input"); bar.type="range"; bar.className="galBar"; bar.min=0; bar.max=S.loop||GSNL.LOOP; bar.step=.05; bar.value=S.ts||GSNL.TS; bar.setAttribute("aria-label","播放進度"); const tm=document.createElement("span"); tm.className="galTm"; bw.append(bar,tm); d.insertBefore(bw,bt);
+    const card={cv,bt,redraw,bar,tm,scr:0,loop:S.loop||GSNL.LOOP,ts:S.ts||GSNL.TS}; GCARDS.push(card); galBarSet(card,card.ts);
+    bar.addEventListener("input",()=>{ const v=parseFloat(bar.value), a=Math.max(.001,(v-card.ts+card.loop)%card.loop);      // 拖進度條：播放中就從那裡接著播；沒在播就先停在那一格，按播放從那裡開始
+      if(GPLAY!==idx&&GPLAY>=0) galStop(); tm.textContent=galFmt(v)+" / "+galFmt(card.loop);
+      if(GPLAY===idx){ GALT=a; GL0=performance.now()-a*1000; redraw(); } else { card.scr=a; GALT=a; redraw(); GALT=0; } });
+    const tog=()=>{ if(GPLAY===idx) galStop(); else galPlay(idx); }; cv.addEventListener("click",tog); bt.addEventListener("click",tog);
+    redraw(); });
   $("galSum").textContent="共 "+GALS.length+" 張";
 }
 
@@ -8086,7 +8609,7 @@ function galBuild(){
    存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
    不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
    之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
-const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v412";
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v483";
 let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
 function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
 function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
@@ -8165,8 +8688,112 @@ function tuneClose(){ TUNE_ON=false; tuneStop(); hideOv($("tune")); paused=!$("a
 $("tuneBtn").addEventListener("click",tuneOpen); $("tuneClose").addEventListener("click",tuneClose); $("tune").addEventListener("pointerdown",ev=>{ if(ev.target===$("tune")) tuneClose(); });
 $("tuneCopy").addEventListener("click",()=>{ const t=tuneText(), ta=$("tuneOut"); ta.value=t; ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){ } try{ if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{},()=>{}); }catch(_){ } $("tuneMsg").textContent=ok?"已複製，貼給我就好":"請長按下面的文字框全選複製"; });
 $("tuneReset").addEventListener("click",()=>{ for(const [m] of TUNE) if(FBASE0[m]!=null) FBASE[m]=FBASE0[m]; else delete FBASE[m]; tuneSave(); const was=TUNE_CUR; tuneStop(); tuneBuild(); });
-function galOpen(){ paused=true; clearKeys(); galBuild(); showOv($("gal")); $("gal").querySelector(".dlg-body").scrollTop=0; try{ if(!MINI.want&&!(FCH.gallery&&FCH.gallery.bad)) miniMusic("gallery"); }catch(_){ } }
-function galClose(){ hideOv($("gal")); paused=!$("ach").hidden; try{ if(MINI.want==="gallery") miniMusic(null); }catch(_){ } }
+function tipsBuild(){
+  const box=$("tipList"); box.innerHTML=""; const base=new URLSearchParams(location.search).get("stat")||STAT_URL;
+  const card=(t,p)=>{ const d=document.createElement("div"); d.className="tipC"; const h=document.createElement("h3"); h.textContent=t; d.append(h); const q=document.createElement("p"); q.innerHTML=p; d.append(q); box.append(d); return d; };
+  const row=(d)=>{ const r=document.createElement("div"); r.className="tipR"; d.append(r); return r; };
+  const btn=(r,t,f)=>{ const b=document.createElement("button"); b.type="button"; b.className="tipB"; b.textContent=t; b.addEventListener("click",f); r.append(b); return b; };
+  // 1. 統計頁
+  let d=card("統計頁（?key=密碼）","看有多少人玩、成就各有多少人拿到、捧花結束後有沒有繼續去探索。\n統計頁網址＝統計網址＋ <code>?key=你的密碼</code>。密碼是你貼進統計腳本的 KEY，只存在這個瀏覽器。");
+  let r=row(d); const inp=document.createElement("input"); inp.type="text"; inp.placeholder="輸入統計密碼（KEY）"; inp.autocomplete="off"; try{ inp.value=localStorage.getItem("wg_statkey")||""; }catch(_){ } inp.addEventListener("input",()=>{ try{ localStorage.setItem("wg_statkey",inp.value.trim()); }catch(_){ } }); r.append(inp);
+  btn(r,"開啟統計頁",()=>{ const k=inp.value.trim(); if(!base){ m.textContent="還沒有設定統計網址"; return; } if(!k){ m.textContent="請先輸入密碼"; return; } m.textContent=""; window.open(base+"?key="+encodeURIComponent(k),"_blank"); });
+  const m=document.createElement("div"); m.className="tipM"; m.style.marginTop="6px"; d.append(m);
+  // 2. 關閉統計
+  d=card("自己玩不要被統計（?nostat）","自己測試時，網址後面加 <code>?nostat</code>，那一次就不會送出任何統計。\n也可以在這裡讓「這個瀏覽器」一直不送（之後想開回來再按一次）。");
+  r=row(d); const nb=btn(r,"",()=>{ try{ localStorage.setItem("wg_nostat",statOff()?"0":"1"); }catch(_){ } sync(); }); const sync=()=>{ nb.textContent=statOff()?"這個瀏覽器：不送統計（點一下改回送）":"這個瀏覽器：會送統計（點一下改成不送）"; nb.classList.toggle("on",statOff()); }; sync();
+  const nm=document.createElement("div"); nm.className="tipM"; nm.style.marginTop="6px"; nm.textContent="目前這次開啟："+((/[?&]nostat\b/.test(location.search)||statOff())?"不送":"會送")+"　匿名代號："+statUid(); d.append(nm);
+  // 3. 文案預覽
+  d=card("文案預覽／編輯（?preview）",PVMODE?"目前就在預覽模式。打開圖鑑 → 「彈窗文字」，每一則都有「預覽」（跳出真正的彈窗）和「編輯」；改的字只存在這個瀏覽器，不會改到遊戲，定稿後按「複製全部修改」貼給我。":"網址後面加 <code>?preview</code>，打開圖鑑 → 「彈窗文字」，每一則都會多出「預覽」（跳出真正的彈窗）和「編輯」；改的字只存在這個瀏覽器，不會改到遊戲，定稿後按「複製全部修改」貼給我。\n（按下面的按鈕會重新載入遊戲，進度有自動存檔。）");
+  r=row(d); btn(r,PVMODE?"回到一般模式":"用預覽模式重新開啟",()=>{ const u=new URL(location.href); if(PVMODE) u.searchParams.delete("preview"); else u.searchParams.set("preview","1"); location.href=u.toString(); });
+  // 4. 其他網址參數
+  card("其他網址小工具","<code>?sheet=網址</code>　換一份試算表資料（CSV）\n<code>?board=網址</code>　換一個排行榜網址\n<code>?stat=網址</code>　換一個統計網址（測試用）\n<code>?resetach</code>　進遊戲時清掉成就重來（會清掉這個瀏覽器的成就，小心）");
+}
+function tipsOpen(){ paused=true; clearKeys(); tipsBuild(); showOv($("tips")); $("tips").querySelector(".dlg-body").scrollTop=0; }
+function tipsClose(){ hideOv($("tips")); paused=!$("ach").hidden; }
+function galOpen(){ stat("gallery"); paused=true; clearKeys(); galBuild(); showOv($("gal")); $("gal").querySelector(".dlg-body").scrollTop=0; try{ if(!MINI.want&&!(FCH.gallery&&FCH.gallery.bad)) miniMusic("gallery"); }catch(_){ } }
+function galClose(){ try{ galStop(); }catch(_){ } hideOv($("gal")); paused=!$("ach").hidden; try{ if(MINI.want==="gallery") miniMusic(null); }catch(_){ } }
+
+/* ───── 劇情時間面板（成就面板裡，跟調音一樣做完四下手勢才出現）：即時預覽捧花台詞間隔 ───── */
+const GP={pv:false,sec:"count",on:false,t:0,seq:[],i:0,bub:{},fx:[],hp:{},raf:0,last:0};
+const GP_SEC=[["count","倒數"],["win","接到捧花"],["lose","被接走"],["bye","結束"]];
+const GP_ACT=[["happy","悠仁開心跳跳",1.8],["fake","假裝要丟（跳）",1.2],["shyhop","害羞跳",1.2],["cough","咳嗽跳",.9],["sweat","汗氣泡秒數",2.6],["awk","尷尬氣泡秒數",2.8],["heart","愛心氣泡最短秒數",2.6]];
+function gapSave(){ try{ localStorage.setItem("wg_gaps",JSON.stringify(GAPS)); }catch(_){ } }
+function gapText(){ let o="劇情時間（間隔＝這句出現後，下一句出現的秒數；停留＝這句氣泡顯示多久；停留比間隔長＝兩個人的氣泡同時存在）\n"; for(const [k,n] of GP_SEC){ const L=DLG[k], FX=gFxAll(k,L), FD=gFxDef(k,L); o+="【"+n+"】\n"; L.forEach(([w,tx],i)=>{ const c=gGapCur(L,k,i), lf=GAPS.lf&&GAPS.lf[k]&&GAPS.lf[k][i], ld=gLifeDef(L,k,i), fx=FX[i], ov=GAPS.fx&&GAPS.fx[k]&&GAPS.fx[k][i];
+    const ek=e=>e?((GEMO.find(x=>x[0]===e.k)||[0,e.k==="clr"?"清掉":e.k])[1]+"→"+(GTG.find(x=>x[0]===e.w)||[0,"?"])[1]):"無", hk=x=>x?(GHOP.find(y=>y[0]===x)||[0,x])[1]:"無";
+    o+=(i+1)+"."+(w==="go"?"五條":"悠仁")+"「"+tx.replace(/\n/g,"／")+"」"+((GAPS.tx&&GAPS.tx[k]&&GAPS.tx[k][i]!=null)?"（改過，原「"+DLG0[k][i][1].replace(/\n/g,"／")+"」）":"")+" 間隔 "+c.toFixed(1)+(GAPS[k]&&GAPS[k][i]!=null?"（改過，原 "+gGapDef(L,i).toFixed(1)+"）":"")+" 停留 "+(lf!=null?lf:ld).toFixed(1)+(lf!=null?"（改過，原 "+ld.toFixed(1)+"）":"")+" 表情 "+ek(fx.emo)+" 跳 "+hk(fx.hop)+(ov?"（表情／跳跳有改過，原 表情 "+ek(FD[i].emo)+" 跳 "+hk(FD[i].hop)+"）":"")+"\n"; }); } o+="【氣泡表情位置（螢幕像素：左右／上下）】\n"; for(const [wk,wn] of [["go","五條"],["hu","悠仁"]]){ const e=EOw(wk); o+=wn+" "+e.x+" , "+e.y+"\n"; } o+="【動作時間】\n"; for(const [k,n,d] of GP_ACT) o+=n+" "+GA(k,d)+(GAPS.act&&GAPS.act[k]!=null?"（改過，原 "+d+"）":"")+"\n"; return o; }
+function gapEff(q,st){      // 預覽用：每句的氣泡表情與跳跳（跟遊戲裡同一份 gFxAll）
+  const fx=gFxAll(GP.sec,DLG[GP.sec])[q.i];
+  if(fx.emo){ const e=fx.emo, tg=e.w==="s"?[q.w]:e.w==="o"?[q.w==="go"?"hu":"go"]:["go","hu"]; for(const w of tg){ if(e.k==="clr") GP.fx=GP.fx.filter(x=>x.who!==w); else GP.fx.push({who:w,k:e.k,until:GP.t+gEmoDur(e.k,q.life)}); } }
+  if(fx.hop){ const P=GHOPP[fx.hop]; GP.hp[q.w]={t0:GP.t,d:GA(fx.hop,P[0]),a:P[1],f:P[2]}; }
+}
+function gapStart(i0){
+  const L=DLG[GP.sec]; GP.seq=gSeq(L,0,GP.sec); GP.i=Math.max(0,i0||0); GP.t=GP.seq[GP.i].t-.15; GP.on=true; GP.bub={}; GP.fx=[]; GP.hp={};
+  gapRows(); cancelAnimationFrame(GP.raf); GP.last=performance.now(); GP.raf=requestAnimationFrame(gapFrame);
+}
+function gapStop(){ GP.on=false; GP.bub={}; GP.fx=[]; GP.hp={}; gapRows(); }
+function gapFrame(now){
+  if($("gapP").hidden){ return; }
+  const dt=Math.min(.1,(now-GP.last)/1000); GP.last=now;
+  if(GP.on){ GP.t+=dt; while(GP.i<GP.seq.length&&GP.t>=GP.seq[GP.i].t){ const q=GP.seq[GP.i]; GP.bub[q.w]={w:q.w,tx:q.tx,until:q.t+q.life}; gapEff(q,GP); GP.i++; gapRows(); }
+    if(GP.i>=GP.seq.length&&!Object.values(GP.bub).some(b=>GP.t<b.until+1)) gapStop(); }
+  gapDraw(); GP.raf=requestAnimationFrame(gapFrame);
+}
+function gapDraw(){
+  const c=$("gapCv"), g=c.getContext("2d"); g.imageSmoothingEnabled=false; g.clearRect(0,0,300,190);
+  g.fillStyle="#e9d3ac"; g.fillRect(0,0,300,190); g.fillStyle="#dcc194"; for(let y=120;y<190;y+=14) g.fillRect(0,y,300,2);
+  const go=NPCART.go, ky=NPCART.ky; if(!go||!ky||!go[1].naturalWidth){ g.fillStyle="#7a6a55"; g.font="13px sans-serif"; g.fillText("（角色圖還沒載入）",90,100); return; }
+  const sc=1.6, fy=178, gx=112, kx=186, hp=w=>{ const x=GP.hp[w]; return x&&GP.t-x.t0<x.d?Math.abs(Math.sin((GP.t-x.t0)*x.f))*x.a:0; }, hopG=hp("go"), hop=hp("hu"), sg=GP.bub.go&&GP.t<GP.bub.go.until?GP.bub.go:null, sh=GP.bub.hu&&GP.t<GP.bub.hu.until?GP.bub.hu:null;
+  g.save(); g.scale(sc,sc);
+  npcArtDraw(g,go,Math.round(gx/sc-go[1].width/2)+1,Math.round((fy-hopG*sc)/sc)-go[1].height,"go",0,!!sg);
+  npcArtDraw(g,ky,Math.round(kx/sc-ky[1].width/2)-1,Math.round((fy-hop*sc)/sc)-ky[1].height,"ky",0,!!sh);
+  g.restore();
+  GP.fx=GP.fx.filter(e=>GP.t<e.until);
+  const EL=GP.fx.map(e=>({who:e.who,k:e.k})); if(GP.pv){ EL.length=0; EL.push({who:"go",k:"heart"},{who:"hu",k:"shy"}); }
+  for(const e of EL){ const im=emoSheet(e.k,e.who==="go"); if(im&&(im.getContext||(im.complete&&im.naturalWidth))){ const fr=Math.floor(performance.now()/200)%4, o=EOw(e.who), hb=(e.who==="go"?go:ky)[1].height-2, k=sc/1.5;      // 位置公式跟遊戲裡一樣：頭頂 hb+3，往上 hb-1 再右 30（shy 再 +24），再加她調的偏移
+      const cx=(e.who==="go"?gx:kx)+(e.who==="go"?-1:1)*(30+(e.k==="shy"?24:0)+o.x)*k, cy=fy-(hb-1)*sc+((e.k==="shy"?3:0)+o.y)*k-(e.who==="hu"?hop*sc:hopG*sc); g.drawImage(im,fr*56,0,56,36,Math.round(cx-28),Math.round(cy-18),56,36); } }
+  const both=sg&&sh;
+  for(const say of [sg,sh]){ if(!say) continue; const lines=say.tx.split("\n"), who=say.w==="go"?gx:kx; g.font="bold 13px sans-serif"; g.textAlign="center"; const w=Math.max(...lines.map(l=>g.measureText(l).width))+16, h=lines.length*16+10; let bx=Math.max(4,Math.min(296-w,who-w/2)); if(both) bx=say.w==="go"?Math.max(4,Math.min(bx,148-w)):Math.max(bx,152); const by=44-(lines.length-1)*8;
+    g.fillStyle="#fff"; g.beginPath(); g.roundRect?g.roundRect(bx,by,w,h,10):g.rect(bx,by,w,h); g.fill(); g.fillStyle=say.w==="go"?"#3a68b8":"#c4601f"; lines.forEach((l,i)=>g.fillText(l,bx+w/2,by+16+i*16)); g.textAlign="left"; }
+}
+function gapRows(){
+  const box=$("gapList"); box.innerHTML=""; const L=DLG[GP.sec], k=GP.sec;
+  const FX=gFxAll(k,L), FD=gFxDef(k,L);
+  const opt=(arr,v,first)=>'<option value="">'+first+'</option><option value="none"'+(v==="none"?" selected":"")+'>無</option>'+arr.map(([a,n])=>'<option value="'+a+'"'+(v===a?" selected":"")+'>'+n+'</option>').join("");
+  L.forEach(([w,tx],i)=>{ const r=document.createElement("div"); const ovf=GAPS.fx&&GAPS.fx[k]&&GAPS.fx[k][i]||null; r.className="gapRow"+(GP.on&&GP.i-1===i?" cur":"")+((GAPS[k]&&GAPS[k][i]!=null)||(GAPS.lf&&GAPS.lf[k]&&GAPS.lf[k][i]!=null)||ovf?" ov":"")+((GAPS.tx&&GAPS.tx[k]&&GAPS.tx[k][i]!=null)?" tov":"");
+    const dn=FD[i], den=dn.emo?((GEMO.find(x=>x[0]===dn.emo.k)||[0,"清掉"])[1]):"無", dhn=dn.hop?(GHOP.find(x=>x[0]===dn.hop)||[0,""])[1]:"無", etg=(FX[i].emo&&FX[i].emo.w)||"s";
+    r.innerHTML='<span class="gw" style="color:'+(w==="go"?"#3a68b8":"#c4601f")+'">'+(i+1)+(w==="go"?"悟":"悠")+'</span><textarea class="gtx" rows="1" spellcheck="false"></textarea><label class="gn">隔<input class="gi" type="number" min="0.3" max="30" step="0.1"></label><label class="gn">留<input class="gl" type="number" min="0.3" max="30" step="0.1"></label><button type="button" class="btn">▶</button>'
+      +'<div class="gfx"><select class="ge" title="氣泡表情">'+opt(GEMO,ovf&&ovf.e!=null?ovf.e:"","表情：預設（"+den+"）")+'</select><select class="gt2" title="表情冒在誰頭上">'+GTG.map(([a,n])=>'<option value="'+a+'"'+(etg===a?" selected":"")+'>'+n+'</option>').join("")+'</select><select class="gj" title="跳跳">'+opt(GHOP,ovf&&ovf.j!=null?ovf.j:"","跳：預設（"+dhn+"）")+'</select></div>';
+    const ta=r.querySelector("textarea"); ta.value=tx; ta.rows=Math.max(1,tx.split("\n").length); ta.style.cssText="flex:1;min-width:0;font:inherit;font-size:13px;line-height:1.35;resize:none;border:1px solid var(--line-2);border-radius:8px;padding:3px 6px;background:#fff";
+    ta.addEventListener("change",()=>{ const v=ta.value.replace(/\r/g,""); const d=DLG0[k][i][1]; GAPS.tx=GAPS.tx||{}; if(v===d){ if(GAPS.tx[k]) delete GAPS.tx[k][i]; } else { (GAPS.tx[k]=GAPS.tx[k]||{})[i]=v; } dlgApply(); gapSave(); gapRows(); });
+    const inp=r.querySelector(".gi"); inp.value=gGapCur(L,k,i).toFixed(1);
+    inp.addEventListener("change",()=>{ let v=Math.max(.3,Math.min(30,+inp.value||0)); if(Math.abs(v-gGapDef(L,i))<.001){ if(GAPS[k]){ delete GAPS[k][i]; } } else { (GAPS[k]=GAPS[k]||{})[i]=Math.round(v*10)/10; } gapSave(); gapRows(); });
+    const lin=r.querySelector(".gl"); lin.value=(GAPS.lf&&GAPS.lf[k]&&GAPS.lf[k][i]!=null?GAPS.lf[k][i]:gLifeDef(L,k,i)).toFixed(1);
+    lin.addEventListener("change",()=>{ let v=Math.max(.3,Math.min(30,+lin.value||0)); v=Math.round(v*10)/10; GAPS.lf=GAPS.lf||{}; const base=gLifeDef(L,k,i); if(GAPS.lf[k]) delete GAPS.lf[k][i]; const base0=gLifeDef(L,k,i); if(Math.abs(v-base0)>.04){ (GAPS.lf[k]=GAPS.lf[k]||{})[i]=v; } gapSave(); gapRows(); });
+    const setFx=(f)=>{ GAPS.fx=GAPS.fx||{}; const o=(GAPS.fx[k]=GAPS.fx[k]||{}); const c=o[i]={...(o[i]||{})}; f(c); if(c.e==null&&c.t==null&&c.j==null) delete o[i]; gapSave(); gapRows(); };
+    r.querySelector(".ge").addEventListener("change",ev=>{ const v=ev.target.value; setFx(c=>{ if(v==="") delete c.e; else c.e=v; }); });
+    r.querySelector(".gt2").addEventListener("change",ev=>{ const v=ev.target.value, dv=(FD[i].emo&&FD[i].emo.w)||"s"; setFx(c=>{ if(v===dv) delete c.t; else c.t=v; }); });
+    r.querySelector(".gj").addEventListener("change",ev=>{ const v=ev.target.value; setFx(c=>{ if(v==="") delete c.j; else c.j=v; }); });
+    r.querySelector("button").addEventListener("click",()=>gapStart(i)); box.append(r); });
+  const h=document.createElement("div"); h.style.cssText="margin:10px 0 2px;font-weight:700;font-size:13px"; h.textContent="動作時間（秒）"; box.append(h);
+  for(const [a,n,d] of GP_ACT){ const r=document.createElement("div"); r.className="gapRow"+((GAPS.act&&GAPS.act[a]!=null)?" ov":""); r.innerHTML='<span class="gt" style="flex:1">'+n+'</span><input type="number" min="0.2" max="10" step="0.1"><span style="font-size:11px;color:var(--ink-2)">原 '+d+'</span>'; const inp=r.querySelector("input"); inp.value=GA(a,d);
+    inp.addEventListener("change",()=>{ const v=Math.max(.2,Math.min(10,+inp.value||d)); GAPS.act=GAPS.act||{}; if(Math.abs(v-d)<.001) delete GAPS.act[a]; else GAPS.act[a]=Math.round(v*10)/10; gapSave(); gapRows(); $("gapOut").value=gapText(); }); box.append(r); }
+  const h2=document.createElement("div"); h2.style.cssText="margin:12px 0 2px;font-weight:700;font-size:13px"; h2.textContent="氣泡表情位置（頭上，單位＝螢幕像素）"; box.append(h2);
+  const pv=document.createElement("div"); pv.className="gapRow"; pv.innerHTML='<label style="flex:1"><input type="checkbox" style="width:auto"> 在上面的舞台一直顯示氣泡（五條＝愛心、悠仁＝害羞）來對位置</label>'; const cb=pv.querySelector("input"); cb.checked=GP.pv; cb.addEventListener("change",()=>{ GP.pv=cb.checked; }); box.append(pv);
+  for(const [wk,wn] of [["go","五條"],["hu","悠仁"]]){ const o=EOw(wk); const r=document.createElement("div"); r.className="gapRow"+((GAPS.eo&&GAPS.eo[wk])?" ov":""); r.innerHTML='<span class="gt" style="flex:0 0 40px">'+wn+'</span>左右 <input data-a="x" type="number" step="2"> 上下 <input data-a="y" type="number" step="2"><span style="font-size:11px;color:var(--ink-2)">＋右／下</span>';
+    r.querySelectorAll("input").forEach(inp=>{ inp.value=o[inp.dataset.a]||0; inp.addEventListener("change",()=>{ GAPS.eo=GAPS.eo||{}; const c=GAPS.eo[wk]=GAPS.eo[wk]||{x:0,y:0}; if(!GAPS.eo[wk].set){ const d=EO0[wk]; c.x=d.x; c.y=d.y; c.set=1; } c[inp.dataset.a]=Math.round(+inp.value||0); gapSave(); r.classList.add("ov"); $("gapOut").value=gapText(); }); }); box.append(r); }
+  $("gapOut").value=gapText();
+}
+function gapTabs(){ const b=$("gapTabs"); b.innerHTML=""; for(const [k,n] of GP_SEC){ const x=document.createElement("button"); x.type="button"; x.className="btn"+(GP.sec===k?" btn-primary":""); x.textContent=n; x.addEventListener("click",()=>{ gapStop(); GP.sec=k; gapTabs(); gapRows(); }); b.append(x); } }
+function gapOpen(){ paused=true; clearKeys(); gapTabs(); gapRows(); showOv($("gapP")); $("gapP").querySelector(".dlg-body").scrollTop=0; gapStop(); cancelAnimationFrame(GP.raf); GP.last=performance.now(); GP.raf=requestAnimationFrame(gapFrame); }
+function gapClose(){ gapStop(); cancelAnimationFrame(GP.raf); hideOv($("gapP")); paused=!$("ach").hidden; }
+$("gapBtn").addEventListener("click",gapOpen); $("gapClose").addEventListener("click",gapClose); $("gapP").addEventListener("pointerdown",ev=>{ if(ev.target===$("gapP")) gapClose(); });
+$("gapPlay").addEventListener("click",()=>gapStart(0)); $("gapStop").addEventListener("click",gapStop);
+$("gapCopy").addEventListener("click",()=>{ const ta=$("gapOut"), t=ta.value, bt=$("gapCopy"); const done=ok=>{ bt.textContent=ok?"已複製 ✓":"複製失敗，請長按文字框全選複製"; setTimeout(()=>{ bt.textContent="複製數字"; },1800); };
+  let ok=false; try{ ta.focus(); ta.select(); ta.setSelectionRange(0,t.length); ok=document.execCommand&&document.execCommand("copy"); }catch(_){ ok=false; }
+  if(ok){ done(true); return; }
+  try{ navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false)); }catch(_){ done(false); } });
+$("gapReset").addEventListener("click",()=>{ GAPS=JSON.parse(JSON.stringify(GAPS_DEF)); dlgApply(); gapSave(); gapRows(); });
+$("tipBtn").addEventListener("click",tipsOpen); $("tipClose").addEventListener("click",tipsClose); $("tips").addEventListener("pointerdown",ev=>{ if(ev.target===$("tips")) tipsClose(); });
 $("galBtn").addEventListener("click",galOpen); $("galClose").addEventListener("click",galClose); $("gal").addEventListener("pointerdown",ev=>{ if(ev.target===$("gal")) galClose(); });
 /* ---------- 小地圖 ---------- */
 let MAPRAF=0;
@@ -8271,6 +8898,8 @@ addEventListener("resize",resize); addEventListener("orientationchange",()=>setT
 /* ---------- 彈窗文字太長要捲動時，底部顯示小箭頭 ---------- */
 setInterval(()=>{ try{ document.querySelectorAll(".overlay:not([hidden]) .dlg-body").forEach(b=>{ if(b.closest("#sStory")) return; let a=b.querySelector(":scope>.moreArrow"); if(!a){ a=document.createElement("div"); a.className="moreArrow"; a.setAttribute("aria-hidden","true"); b.appendChild(a); }
   const more=b.scrollHeight>b.clientHeight+4&&b.scrollTop+b.clientHeight<b.scrollHeight-6; a.classList.toggle("show",more); }); }catch(_){ } },250);
+
+;(function(){ const d=()=>{ const e=document.getElementById("ldr"); if(!e) return; e.classList.add("out"); setTimeout(()=>{ try{ e.remove(); }catch(_){ } },500); }; if(document.readyState==="complete") setTimeout(d,150); else window.addEventListener("load",()=>setTimeout(d,150)); setTimeout(d,20000); })();
 </script>
 </body>
 </html>
