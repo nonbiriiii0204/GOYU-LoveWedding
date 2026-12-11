@@ -237,7 +237,9 @@
   #sGate .decl p.fine{font-size:13px;color:#6b6d8a;line-height:1.7}
   #sGate .decl p.fine b{color:#4a5a8f}
   #sGate .blk h3{color:#4a5a8f;letter-spacing:.2em}
-  #sGate .rb{background:linear-gradient(160deg,#eaeffc,#f3f0fb);border-radius:20px;padding:14px 20px;box-shadow:0 4px 14px rgba(128,148,219,.2);gap:8px}
+  #sGate .rb{background:linear-gradient(160deg,#eaeffc,#f3f0fb);border-radius:20px;padding:14px 20px;box-shadow:none;gap:8px}
+  #sGate .rb.aib{background:linear-gradient(160deg,#fff2ea,#ffe8e4)}      /* AI 協作聲明：粉橘淺色底 */
+  #sGate .rb.aib h3{color:#d9756f}
   #sGate .rb .rules{border:0;background:none;padding:0;border-radius:0}
   #sGate .rules li{color:#4b4d6e}
   #sGate .rules li::before{background:#8094db}
@@ -635,6 +637,8 @@
   #sGate .orn i,#sGate .orn i:last-child,#sPw .orn i,#sPw .orn i:last-child{width:50px;height:1px}
   #sPw .orn i:last-child{background:#f29a78}#sPw .orn i{flex:none;background:#8094db}
 
+  .dlg-foot.sv{display:flex;flex-direction:column;gap:8px}
+  .svnote{margin:14px 0 0;text-align:center;font-size:12.5px;line-height:1.7;color:#7b83a6;letter-spacing:.04em}
   .dlg-foot .row.stack{flex-direction:column-reverse}
   .dlg-foot .row.stack .btn{flex:none;width:100%;height:auto;min-height:44px;padding:10px 14px;line-height:1.5;letter-spacing:.08em;white-space:normal}
   /* ===== v344 文字太長要捲動時的小箭頭 ===== */
@@ -731,10 +735,10 @@
           <p>本作品為非官方粉絲創作，角色年齡皆已成年<br>與原作者、出版社及動畫製作公司無關</p>
           <section class="blk rb"><h3>使用規範</h3>
             <ul class="rules"><li>請勿未經授權修改或轉載本作品</li><li>請勿作商業用途</li><li>音樂與素材出處請見「感謝」頁</li></ul></section>
-          <section class="blk rb"><h3>AI 協作聲明</h3>
-            <p class="ai">本作品的開發過程中使用了 AI 協作工具 Claude，協助編寫遊戲程式碼，部分場景及音效素材亦由 AI 輔助生成，並經本人校正、調整與整合。</p>
-            <p class="ai">若您對 AI 協作或相關素材有所疑慮，還請見諒。<br>感謝您的理解與包容。</p></section>
-          <p class="fine">原作角色及相關著作權利仍歸其原權利人所有。<br>作者 <b>@nonbiriiii0204</b></p>
+          <section class="blk rb aib"><h3>AI 協作聲明</h3>
+            <p class="ai">本作品的開發過程中使用了 AI 協作工具 Claude，協助編寫遊戲程式碼，部分場景及音效素材亦由 AI 生成</p>
+            <p class="ai">若您對 AI 協作或相關素材有所疑慮，還請見諒，感謝您的理解與包容</p></section>
+          <p class="fine">作者 <b>@nonbiriiii0204</b></p>
         </div>
         <label id="musicRow" class="panel mrow"><span class="mt">開啟遊戲音樂<small>包含背景音樂與遊戲音效</small></span><input id="musicChk" type="checkbox" checked><span class="sw" aria-hidden="true"></span></label>
       </div>
@@ -750,8 +754,9 @@
         </header>
         <div class="orn" aria-hidden="true"><i></i><b>✦</b><i></i></div>
         <p id="sSaveInfo" class="rich center"></p>
+        <p class="svnote">小提醒｜無論選擇哪種重新開始方式，已收集的成就都會保留</p>
       </div>
-      <div class="dlg-foot"><button id="sCer" class="btn btn-secondary btn-block" type="button" hidden style="margin-bottom:8px">重新開始並轉到捧花流程</button><div class="row"><button id="sNew" class="btn btn-secondary" type="button">重新開始</button><button id="sCont" class="btn btn-primary" type="button">繼續上次</button></div></div>
+      <div class="dlg-foot sv"><button id="sNew" class="btn btn-secondary btn-block" type="button">重新開始</button><button id="sCer" class="btn btn-secondary btn-block" type="button">從接捧花劇情開始</button><button id="sCont" class="btn btn-primary btn-block" type="button">繼續上次進度</button></div>
     </div>
     <div id="sStory" class="view" hidden>
       <div class="dlg-body story">
@@ -2982,6 +2987,7 @@ const npcArt=s=>{ const L=/五條|五条/.test(s.name)?NPCART.go:/虎杖|悠仁/
    眨眼＝每 3.5～5.5 秒換閉眼圖 0.14 秒；說話時微笑；儀式後每 9 秒兩人一起大笑 1.7 秒 */
 const NPCSEQ={go:{},ky:{0:[[0,.45],[15,.45]],15:[[21,1]],16:[[7,.5],[11,1.0]],17:[[12,.35],[13,.35]],18:[[16,1]],19:[[19,1]],20:[[20,1]]}};      // 連續動作圖：[[第幾張(從0算),秒數],…]，一直循環到下一句指定別的（只是多的選項，沒有取代原本的單張）
 function npcSeqFrame(who,i,tt){ const q=NPCSEQ[who]&&NPCSEQ[who][i]; if(!q) return i; let T=0; for(const f of q) T+=f[1]; let t=((tt||0)%T+T)%T; for(const f of q){ if(t<f[1]) return f[0]; t-=f[1]; } return q[0][0]; }
+const NPCMDY={ky:{8:-1}};      // 閉嘴（扁嘴）位置微調：悠仁 9（皺眉張嘴）的閉嘴往上 1px
 function npcMouthMake(kind,L,f){      // 自動做「閉嘴（扁嘴）」版：找出這張圖嘴巴的像素（張開的紅色嘴＋牙齒，或微笑的深色線），換成臉的底色，再在嘴的中心畫一條 2 格的平嘴。只動嘴，眼睛、腮紅都不碰。回傳 {v:畫布, open:原圖嘴巴是否張開}；找不到嘴就 null
   L.mv=L.mv||{}; if(f in L.mv) return L.mv[f]; const A=L[f]; if(!A||!A.naturalWidth) return null; L.mv[f]=null;
   const c=document.createElement("canvas"), W=c.width=A.naturalWidth, H=c.height=A.naturalHeight, g=c.getContext("2d"); g.drawImage(A,0,0);
@@ -3000,7 +3006,7 @@ function npcMouthMake(kind,L,f){      // 自動做「閉嘴（扁嘴）」版：
   M.forEach(([a,b])=>{ for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const nx=a+dx, ny=b+dy; if(inM.has(ny*W+nx)||!ok(nx,ny)||isRed(nx,ny)||isDk(nx,ny)) continue; const [r,gg,bb]=col(nx,ny); if(r===255&&gg===255&&bb===255) continue; const kk=r+","+gg+","+bb; cnt[kk]=(cnt[kk]||0)+1; } });
   const sk=(Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0]||["236,200,185"])[0].split(",").map(Number);
   M.forEach(([a,b])=>{ const i=ix(a,b); D[i]=sk[0]; D[i+1]=sk[1]; D[i+2]=sk[2]; D[i+3]=255; });
-  let mx=0,my=0; M.forEach(([a,b])=>{ mx+=a; my+=b; }); mx/=M.length; my=Math.round(my/M.length); const lx=Math.floor(mx);
+  let mx=0,my=0; M.forEach(([a,b])=>{ mx+=a; my+=b; }); mx/=M.length; my=Math.round(my/M.length)+((NPCMDY[kind]||{})[f]||0); const lx=Math.floor(mx);
   [lx,lx+1].forEach(x=>{ const i=ix(x,my); D[i]=67; D[i+1]=40; D[i+2]=40; D[i+3]=255; });
   g.putImageData(im,0,0); c.ox=A.ox; c.oy=A.oy; return L.mv[f]={v:c,open};
 }
@@ -6711,7 +6717,7 @@ function updateGather(dt){
     if(G.tour0!=null){ const tt=G.t-G.tour0, ORDER=[1,2,0], k=Math.floor(tt/4.2);
       if(tt>=0&&k<3){ G.slow=true; const ti=ORDER[k], T0=TABLES[ti];
         if(G.tourK!==k){ G.tourK=k; G.cam2={x:T0.x+2,y:T0.y+.6}; later(1.4,()=>{ tableCheers(ti); }); later(2.6,()=>{ for(const q of tableSp(ti)) if(!q.gone) burst(q.x,q.y-.8,2,1); }); } }
-      else if(tt>=12.6){ if(G.tourK!==9){ G.tourK=9; G.cam2={x:(G.go.x+G.hu.x)/2,y:(G.go.y+G.hu.y)/2+.4}; G.bye=0; G.byeT=tt; }
+      else if(tt>=12.6){ if(G.tourK!==9){ G.tourK=9; G.hu.pose={i:14,until:Infinity,t0:time}; G.cam2={x:(G.go.x+G.hu.x)/2,y:(G.go.y+G.hu.y)/2+.4}; G.bye=0; G.byeT=tt; }
         const bt=tt-G.byeT; if(!G.bseq){ G.bseq=gSeq(DLG.bye,1.4,"bye"); const L=G.bseq[G.bseq.length-1]; G.bend=L.t+L.life+1.4; G.bi=0; }
         while(G.bi<G.bseq.length&&bt>=G.bseq[G.bi].t){ const q=G.bseq[G.bi]; gSay(q.w==="go"?G.go:G.hu,q.tx,q.life); gApplyFx(gFxAll("bye",DLG.bye)[G.bi],q); G.bi++; } gHopTick();
         if(bt>=G.bend){ G.bseq=null;
@@ -6738,6 +6744,7 @@ function drawGatherGround(){
   }
 }
 /* 捧花本體（排進依 y 排序的物件裡） */
+let BQX=9,BQY=12;      // 悠仁手持捧花的位置（右手＝畫面左側，往下靠近手，不擋臉）
 function bouquet32(g,cx,cy){      // 放大兩倍的捧花（錨點＝底部中央）
   const k=2, r=(c,x,y,w,h)=>R(g,c,cx+x*k,cy+y*k,w*k,h*k);
   r("#eef0f6",-1,-1,3,1); r("#eef0f6",-2,-2,5,1); r("#e3e6f0",-3,-3,7,1); r("#eef0f6",-4,-4,9,2);
@@ -6750,6 +6757,7 @@ function bouquet32(g,cx,cy){      // 放大兩倍的捧花（錨點＝底部中�
 function gBouquetItems(){
   const G=GATH, out=[];
   if(G.ph==="hint"){ const cx=ri(G.sp.x*32+16), cy=ri(G.sp.y*32+16), b=Math.round(Math.abs(Math.sin(time*4))*3); out.push({y:99,f:()=>{ const g=ctx, y0=cy-36+b; for(let j=0;j<5;j++) R(g,"#f6b73c",cx-4+j,y0+4+j,9-2*j,1); R(g,"#f6b73c",cx-1,y0,3,4); R(g,"#ffe9a0",cx-1,y0,1,4); }}); }
+  if((G.ph==="prep"||G.ph==="count")&&G.hu){ const hu=G.hu; out.push({y:hu.y+.05,f:()=>bouquet32(ctx,ri(hu.x*32+16+BQX),ri(hu.y*32+28-BQY-ri(hu.hop||0)))}); }      // 捧花劇情一開始悠仁手上就拿著捧花（丟出去時從同一個位置飛出）
   if(G.ph==="throw"&&G.L&&G.hu){
     const u=G.u, x=G.hu.x+(G.L.x-G.hu.x)*u, y=G.hu.y+(G.L.y-G.hu.y)*u, z=26*(1-u)+100*4*u*(1-u);
     out.push({y:99,f:()=>bouquet32(ctx,ri(x*32+16),ri(y*32+28-z))});
@@ -8593,14 +8601,16 @@ const GSNGL={      // 手寫圓體：用圓頭的線條自己寫每個字母（�
   M:[[[0,1],[0,0],[.5,.62],[1,0],[1,1]]], E:[[[.92,.04],[.05,0],[0,1],[.92,.96]],[[.02,.5],[.7,.5]]], R:[[[0,1],[0,0],[.6,.02],[.8,.28],[.6,.55],[0,.56]],[[.4,.57],[.9,1]]],
   Y:[[[0,0],[.5,.55],[1,0]],[[.5,.55],[.5,1]]], C:[[[.95,.17],[.6,0],[.15,.12],[0,.5],[.15,.88],[.6,1],[.95,.83]]], H:[[[0,0],[0,1]],[[1,0],[1,1]],[[0,.5],[1,.5]]], I:[[[.5,0],[.5,1]]],
   S:[[[.92,.15],[.6,0],[.15,.1],[.1,.32],[.5,.5],[.9,.68],[.85,.9],[.4,1],[.02,.85]]], T:[[[0,.02],[1,0]],[[.5,0],[.5,1]]], A:[[[0,1],[.5,0],[1,1]],[[.2,.66],[.8,.66]]] };
-const GEND=(()=>{ const SEQ=[[0],[1],[2],[3],[0,1],[2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]], WK0=.3, SP0=5.1, SP1=6.0, CH0=SP1+.1, NC=0, HL=.3, TS0=CH0+NC*HL+1.0, SL=.42, IC0=TS0+SEQ.length*SL+.6, ICN=7, EX0=IC0+ICN*HL+.8, XN=6, XH=.42;
+const GEND=(()=>{ const SEQ=[[0],[1],[2],[3],[0,1],[0,1],[2,3],[2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]], WK0=.3, SP0=5.1, SP1=6.0, CH0=SP1+.1, NC=0, HL=.3, TS0=CH0+NC*HL+1.0, SL=.42, IC0=TS0+SEQ.length*SL+.6, ICN=7, EX0=IC0+ICN*HL+.8, XN=6, XH=.42;
   // 結尾亂跳／離開時的叫聲氣泡：[誰(0ち 1み 2藍 3紅), 字, 開始(結尾起算秒), 多久]
-  const BUB=[[0,"ち♪",IC0+.05,1.1],[1,"み♪",IC0+.25,1.1],[2,"ち！",IC0+.45,1.1],[3,"み！",IC0+.65,1.1],
+  const SAY=[["ち♪"],["み♪"],["ち！"],["み！"],["ち♪","み♪"],["ち！","み！"],["ちー♪","みー♪"],["ちっ！","みっ！"],["ち！","み！","ち♪","み♪"],["ちっ！","みっ！","ちー！","みー！"],["ち♡","み♡","ち♡","み♡"]];      // 輪流跳時每隻跳的叫聲氣泡（單獨、兩隻、一起都有；連續跳的前一個氣泡只留到下一跳）
+  const HB=[]; SEQ.forEach((w,k)=>w.length>1||w.forEach((j,n)=>{ const nx=SEQ[k+1]; HB.push([j,SAY[k][n],TS0+k*SL+.04*n,(nx&&nx.includes(j))?SL-.03:1.1]); }));
+  const BUB=[...HB,[0,"ち♪",IC0+.05,1.1],[1,"み♪",IC0+.25,1.1],[2,"ち！",IC0+.45,1.1],[3,"み！",IC0+.65,1.1],
     [3,"みー♪",EX0+.15,1.3],[2,"ちー♪",EX0+.35,1.3],[1,"み♡",EX0+.6,1.3],[0,"ち♡",EX0+.85,1.3],[3,"みっ！",EX0+1.7,1.1],[1,"ちみ♪",EX0+1.95,1.1]];
   return {SEQ,WK0,SP0,SP1,CH0,NC,HL,TS0,SL,IC0,ICN,EX0,XN,XH,BUB}; })();
 const PKD=(()=>{ const P0=GEND.EX0+3*.15+GEND.XN*GEND.XH+.5, IN=.4, GAP=.8, HT=P0+3*GAP+1.6, R0=HT+2.2, OUT=.35, RG=.2;      // 後續劇情：四隻離開畫面後 1 秒，從右側一隻一隻探出頭（右下往上疊羅漢、微微傾斜、各叫一聲），停一下再縮回去
   return {P0,IN,GAP,HT,R0,OUT,RG,END:R0+3*RG+OUT, Y:[215,190,165,140], HB:[[0,"ち♡"],[1,"み♡"],[2,"ち♡"],[3,"み♡"]], TILT:[-.2,-.11,-.24,-.15], BUB:[[0,"ち♪",.25],[1,"み♪",.25],[2,"ち！",.25],[3,"み♡",.25]]}; })();
-GSNL.LOOP=Math.round((GSNL.END+PKD.END+2.2)*10)/10;      // 整圈拉長到探頭劇情結束後（結尾淡成雪白再接開頭）
+GSNL.LOOP=Math.round((GSNL.END+PKD.END+2.2+5)*10)/10;      // 整圈拉長到探頭劇情結束後（結尾淡成雪白再接開頭）
 function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；四隻小精靈原地跳跳（陰影），頭上是紅藍漸層圓體 MERRY CHRISTMAS
   g.save(); g.globalAlpha=al; g.fillStyle="#fff"; g.fillRect(0,0,GW,GH+GSNWM);
   const pop=k=>gcl((e-.3-k*.15)/.4,0,1);
@@ -8742,7 +8752,7 @@ function galSpringDraw(g){
   } finally { time=_tm; try{ g.restore(); }catch(_){ } }
 }
 const GALS=[
- {title:"雪地小精靈",sub:"烤棉花糖、躺出雪天使、堆好大的雪人……\n咦？雪橇來了！？",draw:galSnowDraw,h:GH+GSNWM,end:Math.round((GSNL.END-GSNL.TS+PKD.END+.7)*10)/10,bgm:"gallery",bgmK:gsnBgmK,snd:gsnSnd},
+ {title:"雪地小精靈",sub:"烤棉花糖、躺出雪天使、堆好大的雪人……\n咦？雪橇來了！？",draw:galSnowDraw,h:GH+GSNWM,end:Math.round((GSNL.END-GSNL.TS+PKD.END+.7+5)*10)/10,bgm:"gallery",bgmK:gsnBgmK,snd:gsnSnd},
  {title:"泡溫泉",sub:"ふぅ〜♡ ぽかぽか……\n泡完湯去攤位買點心，吃飽再泡～",draw:galSpringDraw,w:GSPW.W,h:GSPW.H,sc:GSPW.SC,ts:GSPL.TS,loop:GSPL.LOOP,bgm:"snow",snd:gspSnd}
 ];
 /* 第 1 幅 BGM 切換：A＝gallery1（音量 ×1.6）、B＝gallery2（×1.0）；選擇記在 localStorage wg_galtrk */
@@ -8839,7 +8849,7 @@ function galBuild(){
    存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
    不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
    之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
-const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v537";
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v541";
 let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
 function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
 function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
@@ -8858,7 +8868,7 @@ function saveGame(){ if(!SAVE_ON) return; const old=saveRaw(); if(old&&typeof ol
   try{ localStorage.setItem(SAVE_KEY,JSON.stringify(saveBuild())); }catch(_){ } }
 function saveClear(){ try{ localStorage.removeItem(SAVE_KEY); }catch(_){ } }      // 只清存檔，不碰成就
 function saveInfoSync(){
-  const sv=saveRead(), info=$("sSaveInfo"), cb=$("sCer"); if(cb) cb.hidden=!(sv&&sv.cer); if(!sv){ info.textContent=""; return; }
+  const sv=saveRead(), info=$("sSaveInfo"), cb=$("sCer"); if(cb) cb.hidden=false; if(!sv){ info.textContent=""; return; }
   const d=new Date(sv.t||0); info.textContent="找到上次的遊戲進度\n上次存檔："+(isFinite(d)?(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"):"—")+"（"+(sv.char||"？")+"）";
   info.style.whiteSpace="pre-line";
 }
