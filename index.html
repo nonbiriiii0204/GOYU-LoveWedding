@@ -214,6 +214,7 @@
   #sGate .blk{display:flex;flex-direction:column;gap:6px;text-align:left}
   #sGate .blk h3{margin:0;font-size:13px;letter-spacing:.18em;color:#d9756f;font-weight:700;text-align:center}
   #sGate .blk p{text-align:center;font-size:15px}
+  #sGate .blk p.ai{font-size:13.5px;line-height:1.75;color:#4b5078;margin:0;padding:0 4px}      /* AI 協作聲明：比使用規範小一點、置中 */
   #sGate .decl p.fine{font-size:13px;color:#7b83a6;line-height:1.7}
   #sGate .decl p.by{font-size:13.5px;color:#7b83a6;letter-spacing:.08em}
   /* ---- 聲明頁 v333：極簡留白（光影背景、置中、圓潤） ---- */
@@ -730,6 +731,9 @@
           <p>本作品為非官方粉絲創作，角色年齡皆已成年<br>與原作者、出版社及動畫製作公司無關</p>
           <section class="blk rb"><h3>使用規範</h3>
             <ul class="rules"><li>請勿未經授權修改或轉載本作品</li><li>請勿作商業用途</li><li>音樂與素材出處請見「感謝」頁</li></ul></section>
+          <section class="blk rb"><h3>AI 協作聲明</h3>
+            <p class="ai">本作品的開發過程中使用了 AI 協作工具 Claude，協助編寫遊戲程式碼，部分場景及音效素材亦由 AI 輔助生成，並經本人校正、調整與整合。</p>
+            <p class="ai">若您對 AI 協作或相關素材有所疑慮，還請見諒。<br>感謝您的理解與包容。</p></section>
           <p class="fine">原作角色及相關著作權利仍歸其原權利人所有。<br>作者 <b>@nonbiriiii0204</b></p>
         </div>
         <label id="musicRow" class="panel mrow"><span class="mt">開啟遊戲音樂<small>包含背景音樂與遊戲音效</small></span><input id="musicChk" type="checkbox" checked><span class="sw" aria-hidden="true"></span></label>
@@ -8246,7 +8250,7 @@ $("achEye").addEventListener("click",()=>{ ACHV.peek=!ACHV.peek; const sc=$("ach
 /* ───── 畫廊：一張一張慢慢做。每張都是「點一下才動」的小動畫（沒點時是靜態圖）；畫廊自己畫自己的，完全不碰遊戲裡的東西（只讀、只借用畫圖的函式）。
    第 1 張：雪地小精靈（烤棉花糖→雪天使→堆雪人→雪橇不小心撞壞→再來一輪）。
    舊的三張（滑雪橇／泡溫泉／桌邊乾杯）先收起來，之後一張一張重做。 ───── */
-const GW=200, GH=220, GSC=3;      // 畫面＝200×220（鏡頭拉遠） 個遊戲像素（直的，手機比較合），放大 4 倍（整數倍，像素才不會歪；比原本 6 倍輕）
+const GW=200, GH=232, GSC=3;      // 畫面＝200×232＋浮水印 18＝200×250（4:5；原 220）（鏡頭拉遠） 個遊戲像素（直的，手機比較合），放大 4 倍（整數倍，像素才不會歪；比原本 6 倍輕）
 let GALT=0, GPLAY=-1, GRAF=0, GL0=0, GLAST=0, GCARDS=[];      // GALT＝動畫時間（秒）；0＝靜態圖
 function galSpark(g,x,y,c,a){ g.save(); g.globalAlpha=a==null?1:a; g.fillStyle=c||"#fff"; g.fillRect(ri(x),ri(y)-2,1,5); g.fillRect(ri(x)-2,ri(y),5,1); g.restore(); }
 function galSay(g,txt,x,y,sz,age,dur,edge){      // 跟遊戲一樣的白色圓角氣泡＋小尖角：彈出變大、結尾淡出、字用遊戲像素字體，愛心粉色
@@ -8589,18 +8593,18 @@ const GSNGL={      // 手寫圓體：用圓頭的線條自己寫每個字母（�
   M:[[[0,1],[0,0],[.5,.62],[1,0],[1,1]]], E:[[[.92,.04],[.05,0],[0,1],[.92,.96]],[[.02,.5],[.7,.5]]], R:[[[0,1],[0,0],[.6,.02],[.8,.28],[.6,.55],[0,.56]],[[.4,.57],[.9,1]]],
   Y:[[[0,0],[.5,.55],[1,0]],[[.5,.55],[.5,1]]], C:[[[.95,.17],[.6,0],[.15,.12],[0,.5],[.15,.88],[.6,1],[.95,.83]]], H:[[[0,0],[0,1]],[[1,0],[1,1]],[[0,.5],[1,.5]]], I:[[[.5,0],[.5,1]]],
   S:[[[.92,.15],[.6,0],[.15,.1],[.1,.32],[.5,.5],[.9,.68],[.85,.9],[.4,1],[.02,.85]]], T:[[[0,.02],[1,0]],[[.5,0],[.5,1]]], A:[[[0,1],[.5,0],[1,1]],[[.2,.66],[.8,.66]]] };
-const GEND=(()=>{ const SEQ=[[0],[1],[2],[3],[0,1],[2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]], WK0=.3, SP0=5.1, SP1=6.0, CH0=SP1+.1, NC=0, HL=.4, TS0=CH0+NC*HL+1.0, SL=.42, IC0=TS0+SEQ.length*SL+.6, ICN=9, EX0=IC0+ICN*HL, XN=6, XH=.42;
+const GEND=(()=>{ const SEQ=[[0],[1],[2],[3],[0,1],[2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]], WK0=.3, SP0=5.1, SP1=6.0, CH0=SP1+.1, NC=0, HL=.3, TS0=CH0+NC*HL+1.0, SL=.42, IC0=TS0+SEQ.length*SL+.6, ICN=7, EX0=IC0+ICN*HL+.8, XN=6, XH=.42;
   // 結尾亂跳／離開時的叫聲氣泡：[誰(0ち 1み 2藍 3紅), 字, 開始(結尾起算秒), 多久]
   const BUB=[[0,"ち♪",IC0+.05,1.1],[1,"み♪",IC0+.25,1.1],[2,"ち！",IC0+.45,1.1],[3,"み！",IC0+.65,1.1],
     [3,"みー♪",EX0+.15,1.3],[2,"ちー♪",EX0+.35,1.3],[1,"み♡",EX0+.6,1.3],[0,"ち♡",EX0+.85,1.3],[3,"みっ！",EX0+1.7,1.1],[1,"ちみ♪",EX0+1.95,1.1]];
   return {SEQ,WK0,SP0,SP1,CH0,NC,HL,TS0,SL,IC0,ICN,EX0,XN,XH,BUB}; })();
-const PKD=(()=>{ const P0=GEND.EX0+3*.15+GEND.XN*GEND.XH+1.0, IN=.4, GAP=.8, R0=P0+3*GAP+IN+1.6, OUT=.35, RG=.2;      // 後續劇情：四隻離開畫面後 1 秒，從右側一隻一隻探出頭（右下往上疊羅漢、微微傾斜、各叫一聲），停一下再縮回去
-  return {P0,IN,GAP,R0,OUT,RG,END:R0+3*RG+OUT, Y:[203,182,161,140], TILT:[-.2,-.11,-.24,-.15], BUB:[[0,"ち♪",.25],[1,"み♪",.25],[2,"ち！",.25],[3,"み♡",.25]]}; })();
+const PKD=(()=>{ const P0=GEND.EX0+3*.15+GEND.XN*GEND.XH+.5, IN=.4, GAP=.8, HT=P0+3*GAP+1.6, R0=HT+2.2, OUT=.35, RG=.2;      // 後續劇情：四隻離開畫面後 1 秒，從右側一隻一隻探出頭（右下往上疊羅漢、微微傾斜、各叫一聲），停一下再縮回去
+  return {P0,IN,GAP,HT,R0,OUT,RG,END:R0+3*RG+OUT, Y:[215,190,165,140], HB:[[0,"ち♡"],[1,"み♡"],[2,"ち♡"],[3,"み♡"]], TILT:[-.2,-.11,-.24,-.15], BUB:[[0,"ち♪",.25],[1,"み♪",.25],[2,"ち！",.25],[3,"み♡",.25]]}; })();
 GSNL.LOOP=Math.round((GSNL.END+PKD.END+2.2)*10)/10;      // 整圈拉長到探頭劇情結束後（結尾淡成雪白再接開頭）
 function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；四隻小精靈原地跳跳（陰影），頭上是紅藍漸層圓體 MERRY CHRISTMAS
   g.save(); g.globalAlpha=al; g.fillStyle="#fff"; g.fillRect(0,0,GW,GH+GSNWM);
   const pop=k=>gcl((e-.3-k*.15)/.4,0,1);
-  for(let i=0;i<90;i++){ const cxI=i%9, cyI=(i/9)|0, rr=(a,b)=>{ const v=Math.sin(i*a+b)*43758.5; return v-Math.floor(v); };      // 格子＋小抖動＝平均分布（滿版置中，不避開文字）
+  for(let i=0;i<99;i++){ const cxI=i%9, cyI=(i/9)|0, rr=(a,b)=>{ const v=Math.sin(i*a+b)*43758.5; return v-Math.floor(v); };      // 格子＋小抖動＝平均分布（滿版置中，不避開文字）
     const x=cxI*22.2+11.2+(rr(78.2,1.3)-.5)*8, y=cyI*22+11+(rr(39.3,2.7)-.5)*8;
     const r=.9, u=pop(i*.06%1); g.globalAlpha=al*u*(.8+.2*Math.sin(e*2+i)); g.fillStyle=i%2?"#5590E2":"#F46A4F"; g.beginPath(); g.arc(x,y+Math.sin(e*1.3+i)*1.2,r,0,7); g.fill(); }
   g.globalAlpha=al; g.lineCap="round"; g.lineJoin="round";
@@ -8643,6 +8647,7 @@ function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；�
   { const P=PKD, ez=u=>{ u=gcl(u,0,1); return u*u*(3-2*u); }, pk=[];      // 探頭：離畫面右緣 9px 的位置，身體大半在畫面外，傾斜；下面的蓋在上面的前面
     for(let i=3;i>=0;i--){ const ti=P.P0+i*P.GAP; if(e<ti) continue; const off=(1-ez((e-ti)/P.IN))+ez((e-(P.R0+(3-i)*P.RG))/P.OUT); if(off>=1) continue;
       const px=GW-9+off*30, py=P.Y[i]+Math.sin(e*4+i*1.3)*.6; g.save(); g.translate(Math.round(px),Math.round(py)); g.rotate(P.TILT[i]); gsnSp(g,SH[i],0,0,1,e,i*1.7,{hop:0,walk:0,endShd:1}); g.restore(); pk.push([i,px,py]); }
+    for(const [i] of P.HB){ const ts=P.HT+i*.07, a=pk.find(q=>q[0]===i); if(e<ts||e>=ts+1.6||!a) continue; galSay(g,"♡",GW-34,ri(a[2])-30,8.6,e-ts,1.6); }      // 四隻一起冒愛心叫聲（氣泡裡是愛心）
     for(const [i,tx,t0] of P.BUB){ const ts=P.P0+i*P.GAP+t0, a=pk.find(q=>q[0]===i); if(e<ts||e>=ts+1.3||!a) continue; galSay(g,tx,GW-34,ri(a[2])-30,8.6,e-ts,1.3); } }
   for(const [i,tx,t0,du] of GEND.BUB){ if(e<t0||e>=t0+du) continue; const a=S4[i]; if(a.x<-10||a.x>228) continue; galSay(g,tx,ri(a.x),ri(a.y)-ri(a.hop||0)-46,8.6,e-t0,du); }      // 亂跳／離開時的叫聲氣泡
   g.restore();
@@ -8791,7 +8796,8 @@ function gsnSnd(ta,tb,dt,LP){
     for(let j=1;j<=ge.ICN;j++) if(ev(E0+ge.IC0+j*ge.HL)) playStep("snow");
     for(let i=0;i<4;i++) for(let k=1;k<=ge.XN;k++) if(ev(E0+ge.EX0+(3-i)*.15+k*ge.XH)) playStep("snow");
     for(const [i,tx,t0] of ge.BUB) if(ev(E0+t0)) galCry(tx,F4[i],1);
-    for(const [i,tx,t0] of PKD.BUB) if(ev(E0+PKD.P0+i*PKD.GAP+t0)) galCry(tx,F4[i],1); }      // 探頭的叫聲
+    for(const [i,tx,t0] of PKD.BUB) if(ev(E0+PKD.P0+i*PKD.GAP+t0)) galCry(tx,F4[i],1);
+    for(const [i,tx] of PKD.HB) if(ev(E0+PKD.HT+i*.07)) galCry(tx,F4[i],1); }      // 探頭的叫聲
 }
 function gspSnd(ta,tb,dt,LP){
   const ev=te=>gEv(ta,tb,te,LP), plans=[0,1,2].map(gspPlan), sp=GSPL.SP, F0=[840,900,780];
@@ -8833,7 +8839,7 @@ function galBuild(){
    存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
    不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
    之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
-const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v535";
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v537";
 let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
 function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
 function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
