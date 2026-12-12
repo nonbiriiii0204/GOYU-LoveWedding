@@ -637,10 +637,14 @@
   #sGate .orn i,#sGate .orn i:last-child,#sPw .orn i,#sPw .orn i:last-child{width:50px;height:1px}
   #sPw .orn i:last-child{background:#f29a78}#sPw .orn i{flex:none;background:#8094db}
 
-  .dlg-foot.sv{display:flex;flex-direction:column;gap:8px}
+  .dlg-foot.sv{display:flex;flex-direction:column;gap:18px}
+  #modal .dlg-foot{gap:18px}      /* 上下排的按鈕間距拉大，避免誤按（彈窗有 zoom .8，實際約 14px） */
+  .dlg-foot .row.stack{gap:18px}
   .svnote{margin:14px 0 0;text-align:center;font-size:12.5px;line-height:1.7;color:#7b83a6;letter-spacing:.04em}
+  .dlg-foot .row.eq .btn{flex:1 1 0;padding:0 var(--s3)}      /* 兩顆按鈕等寬（「從接捧花劇情開始」確認彈窗） */
   .dlg-foot .row.stack{flex-direction:column-reverse}
-  .dlg-foot .row.stack .btn{flex:none;width:100%;height:auto;min-height:44px;padding:10px 14px;line-height:1.5;letter-spacing:.08em;white-space:normal}
+  .dlg-foot .btn{height:48px}      /* 彈窗按鈕高度 44→48（zoom .8 後顯示約 38px） */
+  .dlg-foot .row.stack .btn{flex:none;width:100%;height:auto;min-height:48px;padding:10px 14px;line-height:1.5;letter-spacing:.08em;white-space:normal}
   /* ===== v344 文字太長要捲動時的小箭頭 ===== */
   .dlg-body{position:relative}
   .moreArrow{position:sticky;bottom:4px;height:0;margin-top:-16px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .25s;z-index:5}
@@ -754,7 +758,7 @@
         </header>
         <div class="orn" aria-hidden="true"><i></i><b>✦</b><i></i></div>
         <p id="sSaveInfo" class="rich center"></p>
-        <p class="svnote">小提醒｜無論選擇哪種重新開始方式，已收集的成就都會保留</p>
+        <p class="svnote">（小提醒：無論選擇哪種重新開始方式，已收集的成就都會保留）</p>
       </div>
       <div class="dlg-foot sv"><button id="sNew" class="btn btn-secondary btn-block" type="button">重新開始</button><button id="sCer" class="btn btn-secondary btn-block" type="button">從接捧花劇情開始</button><button id="sCont" class="btn btn-primary btn-block" type="button">繼續上次進度</button></div>
     </div>
@@ -6823,7 +6827,7 @@ function askYN(o,yes,no){
   paused=true; clearKeys();
   { const im=$("aImg"); if(im){ if(o.img){ im.src=o.img; im.hidden=false; } else { im.hidden=true; im.removeAttribute("src"); } } } $("aEye").textContent=o.eye||""; $("aTitle").textContent=o.title||""; { const at=$("aText"); at.textContent=""; QSTATE=false; String(o.text||"").split("\n").forEach((t,i)=>{ const sp=lnBlock(t,i,true); sp.classList.remove("now"); sp.style.cssText="display:block;opacity:1;animation:none"; at.append(sp); }); }
   $("aYes").textContent=o.yes||"好"; $("aNo").textContent=o.no||"不要"; $("aNo").hidden=!!o.single;
-  { const rw=$("aYes").parentNode, L=Math.max(String(o.yes||"").length,String(o.no||"").length); rw.classList.toggle("stack",L>7); }     // 按鈕文字太長就改上下排
+  { const rw=$("aYes").parentNode, L=Math.max(String(o.yes||"").length,String(o.no||"").length); rw.classList.toggle("stack",L>7); rw.classList.toggle("eq",!!o.eq); }     // 按鈕文字太長就改上下排
   const done=f=>{ $("aYes").onclick=$("aNo").onclick=null; hideOv($("ask")); paused=!$("dex").hidden; f&&f(); };
   $("aYes").onclick=()=>done(yes); $("aNo").onclick=()=>done(no);
   showOv($("ask")); $("aYes").focus();
@@ -8852,7 +8856,7 @@ function galBuild(){
    存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
    不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
    之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
-const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v542";
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v548";
 let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
 function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
 function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
@@ -8898,7 +8902,7 @@ function qpRestore(){      // 池塘（小精靈要等池塘初始化後才有�
 }
 $("sCont").addEventListener("click",saveContinue);
 let CER_NOW=false;
-$("sCer").addEventListener("click",()=>{ askYN({eye:"重新開始",title:"重新開始並轉到捧花流程？",text:"目前的遊戲進度會被清掉（已獲得的成就不會消失）\n進遊戲後，虎杖會馬上叫大家過來\n走到他們旁邊就會開始捧花劇情",yes:"先不要",no:"重新開始"},()=>{ paused=true; },()=>{
+$("sCer").addEventListener("click",()=>{ askYN({eye:"從捧花劇情開始",title:"要直接前往接捧花劇情嗎？",eq:1,text:"目前的遊戲進度會被清掉\n進遊戲後，悠仁會馬上叫大家過來\n走到他們旁邊就會開始捧花劇情\n（已獲得的遊戲成就不會消失）",yes:"先不要",no:"開始"},()=>{ paused=true; },()=>{
   const sv=saveRead(); if(sv){ const ci=players.findIndex(p=>p.name===sv.char); chosen=ci>=0?ci:0; for(const k of ["eye","neck","cloth"]){ const i=accs[k].findIndex(a=>a.name===(sv.acc||{})[k]); chosenAcc[k]=(sv.acc&&sv.acc[k]&&i>=0)?i:-1; } }
   saveClear(); SAVE_PEND=null; CER_NOW=true; enterGame(); }); });
 $("sNew").addEventListener("click",()=>{ askYN({eye:"重新開始",title:"要重新開始嗎？",text:"目前的遊戲進度會被清掉\n（已獲得的成就不會消失）",yes:"先不要",no:"重新開始"},()=>{ paused=true; },()=>{ saveClear(); paused=true; sGoto("story"); }); });
