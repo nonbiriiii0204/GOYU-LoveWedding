@@ -1292,7 +1292,7 @@ const Y0=-9, NR=ROWS-Y0;      // 地圖往上擴了 3 格：新增的列用負�
 const POOLC={d:"#5fb39f",m:"#86cdb4",l:"#b6e8d4",rim:"#4a9a89"};
 const SPDEP=[[0,"#8fd3ba"],[9,"#86cdb4"],[18,"#7bc5b0"],[27,"#6ab6a6"],[36,"#5aa89c"],[44,"#4d9a92"]];      // 溫泉水深階層：[離岸距離px, 顏色]
 const SPG={cx:480,cy:-104,A:118,B:50,gap:[-999,-998]};      // 露天溫泉：池子中心（像素）、半徑、南邊入口的角度範圍
-const SPD={barrel:{x:16.3,y:-1.6}, lant:[{x:10.9,y:-5.0},{x:19,y:-3.5},{x:5.0,y:2.3},{x:22.0,y:2.3}], bunny:[], snowman:[{x:19.9,y:-7.4}], mound:{x:22.7,y:-7.4}, angel:[], deco:[{k:"log",x:4.9,y:-4.6},{k:"lamp",x:5.6,y:-3.6},{k:"lamp",x:18.0,y:-2.1}], wtree:[{x:11,y:-7,v:0},{x:4.5,y:-6.3,v:1},{x:6.2,y:-7.0,v:0},{x:4.1,y:-3.0,v:1},{x:1.5,y:2.2,v:0},{x:6.0,y:2.2,v:1},{x:21.0,y:2.2,v:1},{x:25.5,y:2.2,v:0},{x:14.15,y:-7.4,v:0}]};      // 溫泉周邊的擺設
+const SPD={barrel:{x:16.3,y:-1.6}, lant:[{x:10.9,y:-5.0},{x:19,y:-3.5},{x:5.0,y:2.3},{x:22.0,y:2.3}], bunny:[], snowman:[{x:19.9,y:-7.4}], mound:{x:22.7,y:-7.4}, angel:[], deco:[{k:"log",x:4.9,y:-4.6},{k:"lamp",x:5.6,y:-3.6},{k:"lamp",x:18.0,y:-2.1}], wtree:[{x:11,y:-7,v:0,c:"wtA"},{x:4.5,y:-6.3,v:1,c:"wtL"},{x:6.2,y:-7.0,v:0,c:"wtO"},{x:4.1,y:-3.0,v:1,c:"wtB"},{x:1.5,y:2.2,v:0,c:"wtO"},{x:6.0,y:2.2,v:1,c:"wtA"},{x:21.0,y:2.2,v:1,c:"wtL"},{x:25.5,y:2.2,v:0,c:"wtB"},{x:14.15,y:-7.4,v:0,c:"wtO"}]};      // 溫泉周邊的擺設
 function SPD_SOL(x,y){ const yy=y+.2; if(SPD.wtree.some(t=>Math.hypot(x-(t.x+.0),yy-(t.y+.35))<.4)) return true; if(Math.hypot(x-(GZ.x-1.44),yy-(GZ.yf+.3))<.4||Math.hypot(x-(GZ.x+1.44),yy-(GZ.yf+.3))<.4) return true; if(Math.abs(x-GZ.x)<1.9&&yy>GZ.yf-.55&&yy<GZ.yf+.25) return true; return SPD.lant.some(l=>Math.hypot(x-l.x,yy-(l.y+.75))<.45) || SPD.snowman.some(b=>Math.hypot(x-b.x,yy-b.y)<.3); }      // 橘子木桶、柴堆可以穿過去
 const GZ={x:16.8,yf:-7.4,a:1};      // 右上角的木頭涼亭（腳底＝前排柱子）
 const POOLBLK=new Set(); const STAIRBLK=new Set(); for(const x of [1,2,5,6,21,22,25,26]) for(let y=4;y<=5;y++) STAIRBLK.add(x+","+y);      // 池邊石圈（擋路），南邊留一個入口
@@ -4969,13 +4969,13 @@ function drawSpOcc(g,o){      // 泡湯的人：若在松樹影子裡，身體�
 }
 function drawSpOcc0(g,o){
   const cx=o.px+ri((o.gx||0)*32)+ckJit(o)+((time>=(o.shs||0)&&time<(o.shv||0))?((Math.floor(time*30)%2)?1:-1):0), bob=reduceMotion()?0:Math.round(Math.sin(time*1.4+o.ph)), fy=o.fy+ri((o.gy||0)*32)-ri(jumpH(o))+bob-3, tk=o.kind==="tiger"?"tigerPool":o.kind==="leo"?"leoPool":null, tg=!!tk&&!o.sh&&art(tk).complete&&art(tk).naturalWidth>0, wl=tg?fy-25:fy-6, rx=o.sh?13:15;      // 身體抬高一點：水只淹到腰
-  if(!tg) ringArc(g,cx,wl,rx,o.ring,false);
+  if(!tg&&o.ring!=="rgba(0,0,0,0)") ringArc(g,cx,wl,rx,o.ring,false);
   if(o.sh){ if(o.gx||o.gy){ shadowAt32(g,cx,fy+2,10,3,o.sh); g.save(); g.globalCompositeOperation="multiply"; E(g,snowAt(cx,fy+1)?SHD_SNOW:SHD,cx+2,fy+1,13,4); g.restore(); FORCE_FRAME=(o.moving||o.gmv||o.kind==="n3")?null:0; drawSheet(g,o.sh,"down",(o.moving||o.gmv)?Math.floor(time*6)%2:0,cx,fy+1,1,null,time,o.face||1); FORCE_FRAME=null; } else { FORCE_FRAME=o.awk?0:2; drawSheet(g,o.sh,"down",0,cx,fy+1,1,null,time); FORCE_FRAME=null; }
     towelR(g,cx-7,fy-28,14);      // 頭上的毛巾
     if(o.orange) drawOrangeOnHead(g,cx-2,fy,-3); }
   else if(tg){ g.save(); g.imageSmoothingEnabled=false; g.translate(ri(cx),0); if(o.kind==="tiger") g.scale(-1,1); g.drawImage(art(tk),-30,ri(fy-55),60,64); g.restore(); { const tx=o.kind==="leo"?cx-3:cx+2; drawTowel(g,tx,fy-49,14); if(o.orange) drawOrangeOnHead(g,tx,fy-20,-2); } }      // 老虎：妳畫的圖放大到 54×58，左右翻面（面朝右）
   else { drawBeast(g,o,cx,fy); drawTowel(g,cx-2,fy-29,14); if(o.orange) drawOrangeOnHead(g,cx-3,fy,-2); }
-  if(!tg) ringArc(g,cx,wl,rx,o.ring,true);
+  if(!tg&&o.ring!=="rgba(0,0,0,0)") ringArc(g,cx,wl,rx,o.ring,true);
   waterBandIn(g,cx,wl+1,tg?fy+10:fy+6,o.sh?16:(tg?34:18));
 }
 function drawPoolFx(g){      // 池面偶爾閃一下小亮點（跟池塘一樣）
@@ -5124,7 +5124,7 @@ function decorItems(){
   SPD.lant.forEach(l=>L.push({y:l.y+.1,f:()=>{ NOGND=true; try{ lantern32(ctx,l.x-0,l.y,l.x*32,l.y*32,time); }finally{ NOGND=false; } }}));
   SPD.bunny.forEach(b=>{ const [x,y]=P(b.x,b.y); L.push({y:b.y,f:()=>drawSnowBunny(ctx,x,y,b.f)}); });
   SPD.snowman.forEach(b=>{ const [x,y]=P(b.x,b.y); L.push({y:b.y,f:()=>drawMiniSnowman(ctx,x,y)}); });
-  SPD.wtree.forEach(t=>{ const [x,y]=P(t.x,t.y); L.push({y:t.y,f:()=>drawWhiteTree(ctx,x,y,t.v)}); });
+  SPD.wtree.forEach(t=>{ const [x,y]=P(t.x,t.y); L.push({y:t.y,f:()=>drawWhiteTreeArt(ctx,x,y,t.v,t.c)}); });
   { const [gx,gy]=P(GZ.x,GZ.yf); L.push({y:GZ.yf-1.7,f:()=>drawGazeboBack(ctx,gx,gy)}); L.push({y:GZ.yf-1.5,f:()=>drawGazeboRoof(ctx,gx,gy)}); L.push({y:GZ.yf+.05,f:()=>drawGazeboFront(ctx,gx,gy)}); }
   { const [x,y]=P(SPD.mound.x,SPD.mound.y); L.push({y:SPD.mound.y,f:()=>drawPeekMound(ctx,x,y)}); }
   for(const c of CRT){ if(c.k==="bird"){ L.push({y:c.y,f:()=>drawBirdShadow(ctx,c)}); L.push({y:99,f:()=>drawBird(ctx,c)}); } else L.push({y:c.y,f:()=>drawSquirrel(ctx,c)}); }
@@ -5228,6 +5228,11 @@ function drawWhiteTree(g,px,py,v){      // 白色的樹：滿滿白雪花的樹
   for(let i=0;i<9;i++){ const a=ph(i,v,7)*6.28, r=ph(i,v,8)*14; R(g,"#fff",px+ri(Math.cos(a)*r),py-40+ri(Math.sin(a)*r*1.1),2,2); }
   for(let i=0;i<5;i++) R(g,"#f6c4d0",px+ri((ph(i,v,3)-.5)*30),py-40+ri((ph(i,v,4)-.5)*30),1,1);
 }
+function drawWhiteTreeArt(g,px,py,v,k){      // 遊戲用：她畫的白樹（四種蝴蝶結顏色，v=1 左右翻轉；不加燈）；圖還沒載入就畫原本的程式白樹。畫廊另用 gsnWTree，不受影響
+  if(!(typeof gsaOk==="function"&&k&&gsaOk(k))) return drawWhiteTree(g,px,py,v);
+  ESH(g,px+1,py+1,16,4); g.save(); g.imageSmoothingEnabled=false;
+  if(v){ g.translate(px,0); g.scale(-1,1); g.drawImage(GSA.img[k],-25,py-63); } else g.drawImage(GSA.img[k],px-25,py-63);
+  g.restore(); }
 function drawSignpost(g,px,py){
   ESH(g,px+1,py+1,8,2); R(g,N.woodDk,px-1,py-22,3,23); R(g,N.wood,px-1,py-22,1,23);
   R(g,N.woodDk,px-18,py-30,37,13); R(g,N.wood,px-17,py-29,35,11); R(g,N.woodLt,px-17,py-29,35,1);
@@ -5422,7 +5427,8 @@ function snowItems(){
   L.push({y:-99,f:()=>{ for(const q of SN.trail){ const age=time-q.t0, al=1*(age>.3?Math.max(0,1-(age-.3)/.9):1); if(al<=0) continue; g.save(); g.globalAlpha=al; E(g,SHD_SNOW,q.x,q.y-1,Math.max(2,Math.round(q.r*.95)),Math.max(1,Math.round(q.r*.4))); g.restore(); }      // 滾雪球留下的深色痕跡（慢慢淡掉）
     for(const d of SN.deb){ const al=d.fade?Math.max(0,1-(time-d.fade)/3):1, k=1-d.n/3; const px=ri(d.x*32+16), gy=ri(d.y*32+28); g.save(); g.globalAlpha=al; for(const [dx,dy,r] of [[-10,0,5],[8,2,4],[0,4,6],[-3,-3,3],[13,-2,3]]) drawBigBall(g,px+ri(dx*k),gy+ri(dy*k),Math.max(1,Math.round(r*k))); g.restore(); }      // 撞碎的雪塊
     for(const an of SN.angels){ const age=time-an.t0, f=an.life*.45, al=age<f?1:Math.max(0,1-(age-f)/(an.life-f)); g.save(); g.globalAlpha=.85*al; g.drawImage(an.img.cv,ri(an.x*32+16)-an.img.ox,ri(an.y*32+28)-an.img.oy); g.restore(); } }});      // 雪天使：慢慢淡掉
-  if(SN.sm) L.push({y:S.y,f:()=>{ const px=ri(S.x*32+16), gy=ri(S.y*32+28); if(!SN.img){ SN.img=new Image(); SN.img.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABYCAYAAABWO7HcAAAFFElEQVR4AeyZMasdRRTHJ2mMaGMUrEVQLKxFGz+BIGIa5UUhoLY2tnYW9oIKAc1Dm1gIfgIbtdYiICT5AiFVQl4g5IXf5v3h3H07e2Z3z+xbLnPhnzM758yZc347m3vvu+dTe40SaIBG8aTUADVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNzTT5CTcN/cDZBzRxugBsgh4LjbCWqAHAKOu52gBsgh4LjbCWqAHAKOu52gBsgh4LjbCdoCoHtHj4+lv2/cOUZOXVk3eVgvZQODHNVP0L2jx8e21jdfudhd0mA3KPwHMIhw5WBMHsS4hqoCUkO5wksb8/Lk8kfMVwWUK7B/AnJxU+ZLYU/JSWw1QN5dL4WUy2PX00gtVQNUq2Cbdw1IZwrINsgjMiQLxBuz3ouZ6q8CKPdYTC3OApy6Niq+CqApxQEhpyl5asWeOSDb2HPPnEvIznlj4HoxS/yrAwKA1ZLi11gbDmjo/59SIPcfHie0RuOle4QDKt04Ms4+ZtHvZKGAhk4PIPqngmsJf4RqQQoFNNaogGDH4rbmCwOUOz1jDR98emXYfTLr+U/CBk3UoxYGaLDKlSftYxa1dQgg7/RwEiRb+OFPV+3lqXHfrxyypxZUmAgB5NVFo5IXO+ZXDtmxWHwRj9kqgHTHsRQ+V6y3mptnyrpVAOmOY4eKo2nm+5Y5K9ZbWV+t8SqAvOJpGjjWemvW8m8CEM0Cx1rGW9BmAEXA+O/23Yg0OzlCAD1/4fy5nax7dBECCB417h55SzW0/9tvvLT4xoUBohGKRIzXEvuhWvuFAbJ3i4LXUg6MrScXUzIfBojNXv/my9TXv49e7OZk/7/yRVoqcnk5UtArDNDdg4PuN/gX3vpgp7RL315O17+6lrA43nv12YSOfrjeWcZTxDpyYbUupUTqKgoDRHWCg7X67M/fk67/uPmgA3bh80ud5TqdvBhLQNXYWq3Dav5k+Y75+Z0Puxu2MznjIhSQ9v/x3fc1PGUvf/RxojlOAJaAfqPyYfH3pXV2vh/bv7axU8ZhgGiSjYHDicFyPSQgEYMdEgBoEDu0vj+nWKx8pWsVn7NhgNjg2q+/dKcDOABgbo6ANqVBYoGDnbPf2JpQQNqIQoG1RMpVatnTxn7y12+LPySSLwxQVEEUtUR6Z9O76pJcrA0DRDIgvXb1+3QWYn8r3gUjIIUC8v42bRuIHnNTlBM4fFbCam6uDQVEEfyyYMXc2hIc7NJTFAYod3osrNKxBTq2xsb1x8DR3BJIYYBUTIS1UMbyEWf9PGb6PGbn+RQ/F9ImAdnmvHEfkhc/1R8CKPd4TS0mIj76FIUAimhsSY6xU2TfyXjUbnz93dMvsYUb7gWgXK/A4SsPX30U8/KtfzQssnsDyJ4iPWaCg4UGX30uHh5O+gqyN4AAYAUkgFg4fNK3MSXjvQWk5oGE5sAhRwgg/kBPsq0JKNLc2kIA8fyfNaRa+4cA4pfVLUCyp2RzP/voDsraYmuPa+4ZcoIAYO9YzYLZS2IfpGtZW4vm5towQP0Chgrvxyy5rp1ftYUC6t85mpC0YYQlZy5Pv4ZcXOl8KKCxTWlKGosb8y1dP5Y75wsHVHIH1ahsrjj5ZXNxmi/ZW7GlNhwQG1MoYlwiAejbkrXEsBdiHC0DKDp1SrWKtpXW3qMqIBqhAYnrCCkfNiLfWI7qgOzmNCTZ+ZKx1mFL4qNingAAAP//qvICnwAAAAZJREFUAwCB6iZKEiXE7AAAAABJRU5ErkJggg=="; } if(SN.img.complete&&SN.img.naturalWidth){ ESH(g,px+5,gy-2,27,6); g.drawImage(SN.img,px-39,gy-88); } else drawSnowmanN(g,px,gy,0,SN.pulse); }});
+  if(SN.sm) L.push({y:S.y,f:()=>{ const px=ri(S.x*32+16), gy=ri(S.y*32+28); if(!SN.img){ SN.img=new Image(); SN.img.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABYCAYAAABWO7HcAAAFFElEQVR4AeyZMasdRRTHJ2mMaGMUrEVQLKxFGz+BIGIa5UUhoLY2tnYW9oIKAc1Dm1gIfgIbtdYiICT5AiFVQl4g5IXf5v3h3H07e2Z3z+xbLnPhnzM758yZc347m3vvu+dTe40SaIBG8aTUADVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNztBDVADgHH3U5QA+QQcNzTT5CTcN/cDZBzRxugBsgh4LjbCWqAHAKOu52gBsgh4LjbCWqAHAKOu52gBsgh4LjbCdoCoHtHj4+lv2/cOUZOXVk3eVgvZQODHNVP0L2jx8e21jdfudhd0mA3KPwHMIhw5WBMHsS4hqoCUkO5wksb8/Lk8kfMVwWUK7B/AnJxU+ZLYU/JSWw1QN5dL4WUy2PX00gtVQNUq2Cbdw1IZwrINsgjMiQLxBuz3ouZ6q8CKPdYTC3OApy6Niq+CqApxQEhpyl5asWeOSDb2HPPnEvIznlj4HoxS/yrAwKA1ZLi11gbDmjo/59SIPcfHie0RuOle4QDKt04Ms4+ZtHvZKGAhk4PIPqngmsJf4RqQQoFNNaogGDH4rbmCwOUOz1jDR98emXYfTLr+U/CBk3UoxYGaLDKlSftYxa1dQgg7/RwEiRb+OFPV+3lqXHfrxyypxZUmAgB5NVFo5IXO+ZXDtmxWHwRj9kqgHTHsRQ+V6y3mptnyrpVAOmOY4eKo2nm+5Y5K9ZbWV+t8SqAvOJpGjjWemvW8m8CEM0Cx1rGW9BmAEXA+O/23Yg0OzlCAD1/4fy5nax7dBECCB417h55SzW0/9tvvLT4xoUBohGKRIzXEvuhWvuFAbJ3i4LXUg6MrScXUzIfBojNXv/my9TXv49e7OZk/7/yRVoqcnk5UtArDNDdg4PuN/gX3vpgp7RL315O17+6lrA43nv12YSOfrjeWcZTxDpyYbUupUTqKgoDRHWCg7X67M/fk67/uPmgA3bh80ud5TqdvBhLQNXYWq3Dav5k+Y75+Z0Puxu2MznjIhSQ9v/x3fc1PGUvf/RxojlOAJaAfqPyYfH3pXV2vh/bv7axU8ZhgGiSjYHDicFyPSQgEYMdEgBoEDu0vj+nWKx8pWsVn7NhgNjg2q+/dKcDOABgbo6ANqVBYoGDnbPf2JpQQNqIQoG1RMpVatnTxn7y12+LPySSLwxQVEEUtUR6Z9O76pJcrA0DRDIgvXb1+3QWYn8r3gUjIIUC8v42bRuIHnNTlBM4fFbCam6uDQVEEfyyYMXc2hIc7NJTFAYod3osrNKxBTq2xsb1x8DR3BJIYYBUTIS1UMbyEWf9PGb6PGbn+RQ/F9ImAdnmvHEfkhc/1R8CKPd4TS0mIj76FIUAimhsSY6xU2TfyXjUbnz93dMvsYUb7gWgXK/A4SsPX30U8/KtfzQssnsDyJ4iPWaCg4UGX30uHh5O+gqyN4AAYAUkgFg4fNK3MSXjvQWk5oGE5sAhRwgg/kBPsq0JKNLc2kIA8fyfNaRa+4cA4pfVLUCyp2RzP/voDsraYmuPa+4ZcoIAYO9YzYLZS2IfpGtZW4vm5towQP0Chgrvxyy5rp1ftYUC6t85mpC0YYQlZy5Pv4ZcXOl8KKCxTWlKGosb8y1dP5Y75wsHVHIH1ahsrjj5ZXNxmi/ZW7GlNhwQG1MoYlwiAejbkrXEsBdiHC0DKDp1SrWKtpXW3qMqIBqhAYnrCCkfNiLfWI7qgOzmNCTZ+ZKx1mFL4qNingAAAP//qvICnwAAAAZJREFUAwCB6iZKEiXE7AAAAABJRU5ErkJggg=="; } if(typeof GSNART!=="undefined"&&GSNART.snow&&GSNART.snow.complete&&GSNART.snow.naturalWidth){ ESH(g,px+5,gy-2,27,6); g.save(); g.imageSmoothingEnabled=false; g.drawImage(GSNART.snow,px-24,gy-68); g.restore(); }      /* 她畫的雪人完成圖（48×70，跟畫廊一同一張；遊戲裡不動）；沒載入才退回舊圖 */
+    else if(SN.img.complete&&SN.img.naturalWidth){ ESH(g,px+5,gy-2,27,6); g.drawImage(SN.img,px-39,gy-88); } else drawSnowmanN(g,px,gy,0,SN.pulse); }});
   if(SN.rb){ const rb=SN.rb; L.push({y:rb.a.y+.02,f:()=>drawBigBall(g,ri(rb.a.x*32+16),ri(rb.a.y*32+28),Math.round(rb.a.r))}); L.push({y:rb.b.y+.02+(rb.b.lift?.5:0),f:()=>drawBigBall(g,ri(rb.b.x*32+16),ri(rb.b.y*32+28)-ri(rb.b.lift||0),Math.round(rb.b.r))}); }
   for(const it of stEatL(o=>o.px==null)) L.push(it);
   L.push({y:SN.FIRE.y,f:()=>drawFire(g,ri(SN.FIRE.x*32+16),ri(SN.FIRE.y*32+22))});
@@ -7497,7 +7503,7 @@ function fch(m){
   el.onerror=()=>{ c.bad=1; if(m==="dive"||m==="gallery"){ if(MINI.want===m) try{ miniMusic(null); }catch(_){ } } else if(MINI.want===m&&m!=="snow"&&m!=="sled"){ try{ miniMusicSynth(m); }catch(_){ } } };
   return c;
 }
-const GALBG={on:false,m:"",k:1};      // 畫廊播放時的 BGM 音量倍率（第 1 幅雪橇來時降到 0）
+const GALBG={on:false,m:"",k:1,seg:""};      // 畫廊播放時的 BGM 音量倍率（第 1 幅雪橇來時降到 0）
 function fSetVol(c,v){ v*=((FMUL[c.m]||[])[c.i]||1); if(GALBG.on&&c.m===GALBG.m) v*=GALBG.k; v=Math.max(0,Math.min(c.g?3:1,v)); try{ if(c.g) c.g.gain.value=v; else c.el.volume=Math.min(1,v*VOL.bgm*c.sc); }catch(_){ } }
 function fileTick(){
   const dt=.05; let any=false;
@@ -8322,6 +8328,7 @@ function gsnChar(t,i){      // i＝0 ち／1 み：這一刻在哪、在做什�
   else if(t<wk){ q.lift=0; q.face=i?-1:-1; }
   else if(t<ta){ q.face=-1; go(C[0],C[1],AP[0],AP[1],(t-wk)/(ta-wk)); }
   else if(t<L.FRONT0[i]){ q.lift=0; q.x=AP[0]; q.y=AP[1]; q.face=1;
+    if(T<L.UP[i]+.35) q.back=1;      // 躺下去印雪天使的時候用背面圖（走過去不用）
     if(T<L.UP[i]+.35){ if(T<.35) q.hop=7*Math.sin(T/.35*Math.PI);
       const f0=i?.5:.25, f=T<f0?0:Math.min(1,(T-f0)/.5), ph=i?2.2:0, ws=f<1?0:(T>1.1?.16*Math.sin((T-1.1)*2.6+ph)*Math.min(1,(T-1.1)/.6):0);
       q.lieK=f+ws; if(T>=L.UP[i]) q.lieK=Math.max(0,1-(T-L.UP[i])/.35); }
@@ -8360,7 +8367,7 @@ function gsnPose(t){
     o.man=true; const SA=[S[0]-40,S[1]+3.2], SB=[S[0]+32,PB[1]+.64];
     for(const [q,i,P0] of [[A,0,SA],[B,1,SB]]){ q.face=i?1:-1; q.lift=0;
       if(t<L.CU0[i]){ q.x=P0[0]; q.y=P0[1]; const s0=L.JOIN1+.6+i*.25; if(t>=s0&&t<L.CH1){ const u=(((t-s0)+i*.1)%.45)/.45; q.hop=u<.6?8*Math.sin(u/.6*Math.PI):0; } }
-      else if(t<L.CU1[i]) go(q,P0[0],P0[1],C[i][0],C[i][1],(t-L.CU0[i])/(L.CU1[i]-L.CU0[i]));
+      else if(t<L.CU1[i]){ go(q,P0[0],P0[1],C[i][0],C[i][1],(t-L.CU0[i])/(L.CU1[i]-L.CU0[i])); q.back=1; }      // 回坐墊：往上走，用背面圖
       else { q.x=C[i][0]; q.y=C[i][1]; q.lift=-3; q.walk=0; } }
   }
   if(t>=TH){ for(const [q,i] of [[A,0],[B,1]]){ q.x=C[i][0]; q.y=C[i][1]; q.lift=-3; q.face=i?1:-1; q.walk=0; } const e=t-TH; if(e<.4){ A.hop=B.hop=6*Math.sin(e/.4*Math.PI); } }
@@ -8372,22 +8379,37 @@ function gsnCam(t){      // 鏡頭 [左右, 上下]：烤棉花糖在上面→�
   for(let i=0;i<K.length-1;i++){ const p=K[i], q=K[i+1]; if(t>=p[0]&&t<q[0]){ const u=gsm((t-p[0])/(q[0]-p[0])); return [glp(p[1],q[1],u),glp(p[2],q[2],u)]; } }
   return [K[K.length-1][1],K[K.length-1][2]];
 }
+const GSNBK={A:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAAFXElEQVR4AeTZPYtdVRTG8TsDCoJgJ2phwCbqJ7AVwdbC1iaCdlrZCoKtVbRSMI1YWAhphWhrbWFSCbFQUbGKlcWY32GemzU7e59zT2buDaj4z1p7vT377DVKjMebhb++/ePOSWWhfEqvrZ+a/qe/zC7AQ1758OcN8j5i8Vsrhxp3Ro2t8fVWduldWz83s87iz9Umpy4kNrLDBVx698eTN975ftvHzyIM3yaKI6+uhDY5j3pqbevrMRPJicVvrRxq3Bk1tquvjzbSIxa/tXKocWfUWPW7C/D4tYj/yJPPbP75/Zfpn4Z6ITnUHvmgL0tQtyvm1b7qjz6IZq2jlfOoR02PQ+l3F+BCHtvj8Xu4YOLV16M3uViPE3/J1nmpNddjmoPEY2uPPOTSx9+VOis9mWMuEo+tPfKQSx+/x30LqIN6DYl5ZLXgJ97aa+8/24Z2Opvp8qNiuslVX49euTxC6zsvYYZZo7qqWX09evXton/fAjReBB4e9RK7zK0fM1fvI9WCP6p1h1GuFzevF29jNNWC3+ZzXtI/s4AMy0DN8Q2s262+XIuHR+LmmJ/zvq27o95h35p1Pm0s6W8XUB/ni49f2iDNHq8Ob/3RMvRBfWqqjnhFTj3EfUB858xofecWd0fi5pifc8/Kq4P8IfSnBRAmGFwczj6adSms8dWmnz9HvYPlI3eI7qifRq9GDPpSU3XEQ43TxiH0pwW4RHtRsYoPgBiLkV9zalrqx8q1Zx8OucxyP4ixWPLl08/f0jgPU//4gxsnJ1dee2G6EguHWP5a8jhmQH+1/Paj0+PB4usL4nBmMfJrTk1Lqy0fTb3xxYM4nFmM/JpT01L1jz+5+vXm2vWbUw0LB9ZDwZlF9d9+65WNGGqcL8d++tmNjQuZ58yCj4f9A/Cw9ad/BfU27nE8FEa+x5XHqEa8Quvv2zc3ENeLnm+xkGNRfUsWQ43z5Vh3nPsBoA21LOKbC2cW1achhhrny7FL+tMCFMLjID57Huqs+OY9+tgTzIRF1NwUPP3FY8CRRfV9nBhqvPWdAy2aEGPF+C3mQpxF9S9C/8wCDK+4GMRYrPHVrsF86InlPyiZwSJz6g9AYqwaxGfPQ50V37yqf/zn9dePLv/15SYo2BfRYOku6bg01LFY46s9D/RgBos1vtol7vsnwOPsi95lLKLq9WouKlZ16JrL1rjYvqg6dOlMC/jum8+PHA7FnF695EX7u3zfRWvWeT39aQG9xCFjcwvZxz1avfa8D806s+ptF/DT8+9tetTGtX5vntjaOf/l+mkBl+7+78fRR3qwB+XszHunnt6cxr3O3b2189bWL91k13nTAuaG+RPBufxF5HoLqXPnPmaUq/2t3+q157Z+pDEXb2fUc9WbFnD76otHeO7WRxv47RY05Q/F+A+COTAXdLDrrEP8AMzdZd/60wJc4OVX3zxhcfn0vws83HnJLHNRdZxhIbAgRFPuED8AtEEbh9TfLsDHtrSPV/PJLdnaM+fXxWRmHuI8NrOiXXUSY2s8PefRTW9m0UDVcZ5dgIK1/PrbnQ3W9vXq28vXmuSWbO1Z62d2ry+5JdvrrbHtAurvTWtBfEL8WH7w4CGxkR3pjOKjOaP40j1GOqP4SGcUX6u/XYCBLhGcQx69tUti6c9MNrGencu32rU/92BrvPXn5qudy+9L/8wCXCLMXSY1I/v0U49vU2vnqMd2wF2n/ficPTjulsz+bR5mi06T6nB6nEz0WksbU9HML+ahVzJcQK+4jXnoHm3doc/udGjNqrdGf3YBo61F7Lz5zOnZpdl6bv3w1ZGPbZELu8xJbbW79O2ivzTnXwAAAP//wFjPIQAAAAZJREFUAwBZERpaJhCgMAAAAABJRU5ErkJggg==",D:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAAEe0lEQVR4AezZrc9cRRQG8O0qvhIEApBYTAV/AQaNxyFJg8ShUFgCuIIiJGDQCBD4ChI+VDEk0DR1/ZBtfzc5N7Pnnbk7s3v73jRt06czc85znmdmzt19d/vud8//bHoDXQ14970PH/5y++6Ent3iQw/3WecsNsAlgkv67IOPd6AR1jXgwqfffbED8xpvJEYD+MJSLV6JJW5vLvR4w1JdcGNc4kZusQFBKkdNKNcxZxpzHIj1qWNN89gl8NJ8KOvFR1HWOw+s7d/dgFvvf7kLvP31/YcZkRs95CjfJdRqapdV450bW9u/2YA40OjFBt8T6LChYz6CXBe6xtx8a3HIHlkn51vrXEc7wC8jclkv6+R8swGl4Os/XduNgMm1H/fTzwE61qdCPfTW40I8AL11LR4taOVzHBd6/S80wHscEI5LNx9B1GmCOk+LcQQOAWpCr3dUw9slhIbYCNSBml7f4Knp9b/QAIXe54gROgc0gEZvEzQf1KgF8xGoAWdR1+uNyxvMaYD5CNRAj/9BA0Y2mjfkaYMct7YZY4++TW/5AFy2/0EDXFJclvma6NHtaVBrT5oPtXx4z/o10uPYsfxjSvMvb6gRlvynBnjJwQu//VWr74p5agG5tRH6Dgl4NcRma7lzYr26vbzRvbR0pwYQ89IzroFoRK+W5oMG9dZkHk8QH30AeMMW/nvGa16+C+hBfhWsuYdoRM8+grOV/35N4zjMyLj1A7C1//wWNHJpa3K3fgC29t+8AWs282nU2v/50UtXttj4Vr5bnHXJc3oFuAwfk16989US9+wcfT78QqycR+wyxvCN8TI8S4/wnRpQJraY24zGaNCT9KfPh1/pYy0uX8bXntPnwy+05wb8+vM3l/JW1PJpxWOja40tn1Z8Ld/QyT5zAxAkb169bro6bl69vqO/JCz/rPkfNCAux3/Dro3Q7hlr3j11wXma6g8a4EvJt5/c2/lK7r3KGIc6ZVQfOnTp9+jc++fFC7TapbZiubimlznlusZvedXipZZ5TU8c5ga4HF9KQAL80HCJAbFjCK5RffDpAp+I5VFOo17798b0GzgambO0zgdV7wGgR5f+Ur08Hr469Uv8nDvFf26Ay8mC1i4RzG0IzDPEQRwfzDNaPg4vB1FDg2Yg4q3x5bceTK/e4KsPLl3gE7FyFJeHiKsPLWPEW+Mp/nMDWqIRtxmwtpkMcfn7f3y+++//u5ZDKA9eFtIEsfA0zyhz+JA51i2fVpwOqC09rEuUOXwo8zHPPnMDys+mQa6NhDNcOvRcfK9P9g5P8ThsOYrj9O4DfwS0QU3pG3Nx+VH/uQEEXA7c+P6dru8ELhzULoEeXWjxlnJljUNmODT07KXl04qX3ubZ25o3nOJ/0AAGAZ/JYz46vvnGK3PJiI5LAA2bBRYmDgwLlClFjy5MgcY/8oDfoByEecNBsLKgRxdyutmATKytXXQNNe5obKRxWdueInaqzql1fEf8FxtwbBPn5m12Ccf0//79hysOmxGax+qD1xqP1ff4t7Qj/ggAAP//GHzY4QAAAAZJREFUAwCXMxuNiufdvQAAAABJRU5ErkJggg==",B:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAAFL0lEQVR4AeTYvY4dRRCG4dkNkJAdI5NZiGsgIQHxE1gIOSbkChAJgWMHJIgciQsgsixEgJAhcUJIRIAQGRZkaCFk7We0Na7t090zs+ec2cCI11Vdf19P1wLGp8PMX4/+PjvPzJSP6bX1Y9ML+kt3AR7y5t0PBsT7iIVfWjnkuDNybI2vN7Okd219b2aexe/VRk5dELGWbS7g5zffOn9y98Opjx+LMHxKJEdeXQoNcW715NrS12MmIicWfmnlkOPOyLGlvj7aiB6x8Esrhxx3Ro5lv7oAj5+L+K8P/w+/DafjPw35QnLIPfKBvliCuqWYl/v4/7308tje+iCa6saii1/i3Oq5KNsxW+lXF+A2Htvj8Wu4YMSzr0dv5MJ6nPDnbJ4Xteb+c+e9VT8AFqYvlhCz5uyW+jsLqInXLuyR1YJfqxE7e/AtsxozPV6rkW7ksq9Hr9wrd95hRtb8AGgwwyx+jayZfT169SzR31mAxkPg4bH2w/PH9O7hI9WC36p1h1auFjevFi9jNNWCX+bjPKd/aQExLAZqDt/AvN3sy5V4eETcHPPjfGzr7sh3OLZmnk8bc/rTAvLj3HrwcED8u9Pj5eGl31qGPqiPmqwjnpFTD3EfEL5zzCh95xIfjoibY36ca1ZeHeS30B8XQJhg4OLwwRB3Kazx1UY/v0e+g+Vjyx+A69IfF+Bh4nE9WPjigTicWbT8nFNTkj9WrjxbPsyBGnfCGl9t9PMnCuc69U//+u7h+e17n45XYuEQlr+WeCgzoD9bfvnR0ePBwtcXiMOZRcvPOTUlpbZ8aOoNXzwQhzOLlp9zakqy/ukP978c/rj/xVjDwoH1UHBmkf13730yiCHH+XKs+S5knjMLPq77B+C69cd/BdU27nE8FFq+x5VHq0Y8QysQ14uab7GQY5F9SxZDjvPlWHfs/QDQhloW4ZsLZxbZpyGGHOfLsXP64wIUIj8MX2wfYgaL2ixx1HIeA3Issu/jxJDjpe8c0ArEsu+cMRdiLLJ/CP1LCzA8ky93FT/PWuKXGkt6ejXmybPg91ADNWH5VyVmsKjNOf3o8aOTr27cHoJa0aFiocHSnZvr0lDHYo2vdh/owQwWa3y1c+z8E+BxjkXtMhaR9Wo1h4plHbrmsjkudiyyDl064wJ+/P7rE4et6OnlSx7aX/J9h9bM82r64wJqiS1jvYUc4x6lXnk+hmaemfWmBXz+7+9Di9y81G/NEl8640WoGxeQ/8+s9tEebS27c55Hanq9+c87l3tr562tn7vJ0nnjAnrD/IlgL3+IXG0heW7vY1q53F/6pV55LutbGr14OSOfs964gDce/3SCz268NsBvt6DJH4qxV8UcmAs6WDpvix+A3l2OrT8uwAXefv/jcxbxX24Pty8xy1xkHWdYCCwIoSm3xQ8AbdDGlvrTAnxsSfl4OR+5OZt7en5eTMyMh9jHxqzQzjoRY3M8evbRjd6YRQNZx7m7AAVr+fPJ2YC1fbX68vK5JnJzNves9WN2rS9yc7bWm2PTAvLvTXNB+IT4YfmBBw8i1rItnVa8NacVn7tHS6cVb+m04mv1pwUY6BKBcxCPXto5seiPmWzEaraXL7Vzf9yDzfHS781X28sfS//SAlwi6F0malr21Vs3p9TaOeoxDXjmlB8fZw+OZyXdv81Dt+giqQ4Xx9GEXmlpYyzq/GIeaiXNBdSKy5iHrlHWbX12p601s94a/e4CWlsLsX3zMadm52br+fWXb058bIlcsGRO1Ga7pG+J/tycpwAAAP//ljqdBAAAAAZJREFUAwCEy088ES0c7gAAAABJRU5ErkJggg==",C:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAAEjElEQVR4AezYL49kRRQF8LcTHKs3Q0AhEGg+ABjUWpJNMIBkEyQoFIa1JFgIAoNCrEKAZiUJHYIYQUIgIAjJrB7218ltqmuq6lV1v+6GzG72pKpunXtO1b2v/83Z9PTfSSvQ1YDXXn/n6ts/L9foOS0+9HBvOqfZAEUERfrozfcm0AjrEnDhwy8/mcC8xBuJ0QC+0MrFS9Hi9u6FHm9o5QU3xhY39poNCFI6akK6jjnTmONArHcdS5pzReCl+ZDmi48izXcfWNq/uwGfPv/HFFi9ffcqR+yNXnKUrwilnFKxSrx9Y0v7VxsQFxotbPA9gS4bOuYjyPNC15g331occo9cJ9+vrfM82gF+OWIv18t18v1qA1LB+7/emUbA5Pz9e+vPATrWu0I+9ObjQjwAvXk1Hi2o7edxXOj1v9YA73FAOIpuPoLI0wR5nhbjCFwC5IRe7yiHtyKEhtgI5IGcXt/gyen1v9YAid7niBHaBzSARm8TNB/kyAXzEcgBd5HX643LG8xpgPkI5ECP/1YDRg6aH8jTBnnc2mGMPfrn795bf92NHHm7ggbI7/HGU7RjPoBbDXCAOLD5kujRXb1x92pXT82HUn54b5pQIj2Jze0/oVT/84YSoeW/bgBjePT9qpTfFfPUAHLtIPS9vAGvhPt/3ymF945FEeaEenlzOvl+TXfdgJy87zoaUdLxEs/jmg+PfjzNA8AbPCD52XrX7gz4Iw/gGWNJx4QmtF4F+54lClHS4V2KLxkb8T/IK6DnMlGIUz8Ap/Y/WQN6mnRITjwAh/RoaYf/jW1AqzjH3Dt7+fOHt45pGF6n8g3//8q4fgUohq9JX7zw6kHPRZ8PvzBK5xE7xhi+MR7DM/UI33UD0o1TzB1GYzTokP70+fBLfazF7afxpef0+fAL7U0Dvvvms6O8FdV8avE46FJjzacWX8o3dHKfTQMQbD54fGG6OB48vpjot4Tt3zT/rQZEcfwZdkmMFrXkHWfrGf9P+VsN8Ov08uuHk5/k3qsuf77cum++3tosLEJn9dcvE136Bdq1UMmnVNRaLBcs6eWcdF3i17xK8VTLvKQnDpsGKI4fB2ADPnj2xXUzFBJuv3RbuAm8gA+dINMFPhHLR3sapWEeADopp3WRlBdz+XTo0aUfe6XRPh6+PPkp7xD+mwYoTmoWc0UEawcC8xziII4P5jlqPi5vDyKHBs3AIR+AU/lvGhCXro2KAfajIOkobv/jZ16Zfvt9+63L3hzSwqdcmiAWfuY50j18yDnWNZ9anA7ITT2sU6R7+JDuxzz32TQg/W4a5NJIOIeiQ0/he31y7/AUj8umozhO7znwR0Ab5KS+MRe3P+q/aQABxYG3VhddvwkUHOS2QI8u1HitvTTHJXO4NPScpeZTi6fe5rm3NW/YxX+rAQwCvpPHfHR87vzfD+sRHUUADevxdGGY49KjCy2ufcBv8WKPN8S6NtKjCzmn2oCcWFordAkl7mhspHG5tjNFbFedXfP4jvg3GzB3iH33HbaFOf2ffvjqlsvmCM25/ODVxrn8Hv+adsT/AQAA///TnjJeAAAABklEQVQDAEbbJo3ZFsrnAAAAAElFTkSuQmCC"}, GSNBKI={};      /* 她畫的背面圖（毛帽／耳罩，藍＝A／D、紅＝B／C；96×32＝3 格，第 2、3 格相同＝呼吸），畫廊專用 */
+for(const k of ["A","B","C","D"]){ const im=GSNBKI[k]=new Image(); im.src=GSNBK[k]; }
+function gsnBkImg(sh){ const k=sh===GSN.A?"A":sh===GSN.B?"B":sh===GSN.C?"C":sh===GSN.D?"D":null; if(!k) return null; const im=GSNBKI[k]; return im.complete&&im.naturalWidth?im:null; }
+function gsnBackDraw(g,sh,cx,fy,t,id,walk){ const im=gsnBkImg(sh); if(!im) return false; const fr=walk?(Math.floor((t+id)/.16)%2?1:0):(Math.floor((t+id)/.7)%2?1:0), bob=(walk&&fr)?-1:0; g.save(); g.imageSmoothingEnabled=false; g.drawImage(im,fr*32,0,32,32,cx-16,fy+1-32+bob,32,32); g.restore(); return true; }
 function gsnSp(g,sh,x,y,face,t,id,q){
   const cx=ri(x)+(q.shake?(Math.floor(t*30)%2?1:-1):0), gy=ri(y), lift=ri(q.lift||0), hop=ri(q.hop||0), lk=q.lieK||0;
   if(q.endShd){ }      // 結尾白底畫面：影子由 gsnEndCard 先畫（在腳印下面）
-  else if(lift<0){ g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,cx+1,gy+2,10,3); g.restore(); }
-  else { shadowAt32(g,cx,gy+1,10,3,sh); g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,cx+2,gy,13,4); g.restore(); }
+  else { g.save(); g.globalCompositeOperation="multiply"; const sd=(lift<0?2:0)+(q.shdDy||0), fl=q.shdFlat||0; E(g,SHD_SNOW,cx,gy+sd,10,3-fl); E(g,SHD_SNOW,cx+2,gy+sd,13,4-fl); g.restore(); }      // 影子一律用同一組「色彩增值」橢圓（坐墊上、雪地上都一樣），離開／回到坐墊時不會瞬間換色或換大小
   const fy=gy-lift-hop;
-  if(lk>0){ g.save(); g.translate(cx,gy-12); g.rotate(-lk*(q.lieA||SNLIE)); g.translate(0,12); drawSheet(g,sh,"down",0,0,0,1,null,t+id,q.lieF||face); g.restore(); }
-  else drawSheet(g,sh,"down",q.walk?1:0,cx,fy,1,null,t+id,face);
+  if(lk>0){ g.save(); g.translate(cx,gy-12); g.rotate(-lk*(q.lieA||SNLIE)); g.translate(0,12); if(!(q.back&&gsnBackDraw(g,sh,0,0,t,id,0))) drawSheet(g,sh,"down",0,0,0,1,null,t+id,q.lieF||face); g.restore(); }
+  else if(!(q.back&&gsnBackDraw(g,sh,cx,fy,t,id,q.walk))) drawSheet(g,sh,"down",q.walk?1:0,cx,fy,1,null,t+id,face);
   return fy;
 }
+function gsnFire(g,px,py,t){ t*=.5;      // 火的動畫速度（1＝原速）
+  for(const [dx,dy,lean] of [[-25,-6,-.2],[-14,-9,-.07],[14,-9,.07],[25,-6,.2]]){ g.save(); g.translate(px+dx,py+dy); g.rotate(lean); g.fillStyle="#7a4a2b"; g.fillRect(0,-9,2,10); g.restore(); const mx=px+dx+Math.round(Math.sin(lean)*9), my=py+dy-Math.round(Math.cos(lean)*9)-2; rr(g,"#c9b8c4",mx-4,my-4,8,8); rr(g,"#fffaf0",mx-3,my-3,6,6); R(g,"#fff",mx-2,my-2,3,1); R(g,"#f4c9cf",mx-2,my+1,4,1); }
+  ESH(g,px+1,py+3,17,6); E(g,"#8a7a6e",px,py+2,13,5); E(g,"#5a4a40",px,py+1,11,4);
+  for(let i=0;i<10;i++){ const a=i*Math.PI/5, sx=px+Math.cos(a)*14, sy=py+2+Math.sin(a)*6; ESH(g,sx+1,sy+2,4,1.5); E(g,"#9aa3b8",sx,sy,3,2); R(g,"#c9d1e2",sx-1,sy-2,2,1); }
+  R(g,"#6b4b34",px-9,py-2,18,3); R(g,"#8a6244",px-9,py-2,18,1); R(g,"#5a3d2a",px-7,py+1,14,3);
+  const f=reduceMotion()?0:1, w=Math.sin(t*11)*f, w2=Math.sin(t*9+1.7)*f, w3=Math.sin(t*16+.6)*f, sw=Math.round(Math.sin(t*5.3)*.7*f);      // 用畫廊自己的時間 t（遊戲時鐘在畫廊裡不走）
+  P(g,"#f26b3a",[[px-8,py-1],[px-6+sw,py-9-w3*.4],[px-5,py-12-w*.9],[px-2,py-4],[px+1+sw,py-16-w2*1.2],[px+4,py-4],[px+7,py-11+w*.9],[px+8-sw,py-7+w3*.4],[px+9,py-1]]);
+  P(g,"#f8a53a",[[px-5,py-1],[px-2,py-9-w2*.9],[px+1,py-3],[px+3+sw,py-12+w*.9],[px+6,py-1]]);
+  P(g,"#ffe27a",[[px-2,py-1],[px+(sw>0?1:0),py-7-w*.9],[px+3,py-1]]);
+  for(let i=0;i<3;i++){ const u=(t*.9+i*.33)%1; g.save(); g.globalAlpha=1-u; R(g,"#ffd27a",px-4+i*4+Math.round(Math.sin(t*4+i)*2),py-14-u*16,1,1); g.restore(); }
+  g.save(); g.globalAlpha=.14+Math.sin(t*7)*.03*f; const gr=g.createRadialGradient(px,py-6,2,px,py-6,46); gr.addColorStop(0,"#ffb35a"); gr.addColorStop(1,"rgba(255,179,90,0)"); g.fillStyle=gr; g.beginPath(); g.arc(px,py-6,46,0,7); g.fill(); g.restore();
+}      // 畫廊專用火堆：影子改成跟其他物件一樣的色彩增值影子，石頭每顆都有影子（遊戲的 drawFire 沒動）
 function gsnCush(g,px,py,col){ ESH(g,px+1,py+3,14,4); E(g,col[1],px,py+1,13,5); E(g,col[0],px,py,12,5); R(g,"#fff",px-1,py-1,2,1); R(g,col[1],px-1,py-4,2,2); }      // 畫廊的坐墊：比遊戲大約 1.1 倍
 function gsnSweat(g,x,y,t){ const b=Math.round(Math.sin(t*9)); R(g,"#7ec8ff",x,y+b,2,3); R(g,"#bfe6ff",x,y+b,1,1); R(g,"#7ec8ff",x+5,y-3-b,2,3); R(g,"#bfe6ff",x+5,y-3-b,1,1); }
 
-function gsnTree(g,x,y,H,t,sd){      // 聖誕樹：圓潤的三層（邊角都是圓的）、白雪蓬蓬的圓帽、圓圓的彩球與串燈、圓角星星、小花盆
-  E(g,"#c7d7ec",x+2,y+1,19,4);
+function gsnTree(g,x,y,H,t,sd){      // 聖誕樹：圓潤的三層（邊角都是圓的）、白雪蓬蓬的圓帽、圓圓的彩球與串燈、圓角星星、小花盆（影子改由 gsnBigTree 畫在主畫面上）
   R(g,"#c9694a",x-6,y-9,12,8); E(g,"#c9694a",x,y-9,6,2); E(g,"#e58a63",x,y-10,6,2); R(g,"#a8503a",x+2,y-8,4,7); R(g,"#e58a63",x-6,y-9,3,8);      // 圓圓的小花盆
+  g.save(); g.globalCompositeOperation="source-atop"; g.fillStyle="rgba(70,60,120,.34)"; g.fillRect(x-8,y-12,16,4); g.fillStyle="rgba(70,60,120,.18)"; g.fillRect(x-8,y-8,16,2); g.restore();      // 樹冠落在盆栽上的陰影（只蓋在盆栽已畫的像素上）
   R(g,"#7a4f33",x-2,y-13,4,5);
   const tiers=[[y-14,17,22,1],[y-30,14,20,2],[y-45,10,19,3]];      // [底部 y, 半寬, 高, 層]
   tiers.forEach(([by,hw,hh,k])=>{
@@ -8416,12 +8438,34 @@ function gsnHat(g,cx,cy,t){      // 雪人的小聖誕帽（再小一點）：�
   E(g,"#d6e2f3",cx,cy,6,2.1); E(g,"#fff",cx,cy-1,6,1.9); D(g,"#fff",cx-5,cy-1,1.3); D(g,"#fff",cx+5,cy-1,1.3);
 }
 const GSNART={};      // 她畫的薑餅人／薑餅屋／戴聖誕帽雪人（含影子；沒載入完就用程式畫的舊版）
-GSNART.house=new Image(); GSNART.house.src="data:image/png;base64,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";
+GSNART.house=new Image(); GSNART.house.src="data:image/png;base64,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";
 GSNART.m0=new Image(); GSNART.m0.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAeCAYAAADdGWXmAAADkklEQVR4AZSVW4hNfRjG3732mOnrU9P3zfc15HQh2ykNbSUhN64coqQGsaUGhaQoUe5ISQ6RjBtEzY0rca1MickhobHlYmQ35sJhlzB7aPn/3pl3WWvNWmuPaT/rPT3P++y1579anmT8rTz/ygcZlGAEDwSNhCTTDP7t3QVhCaCOgz6I95PqumarLpQDXWdpoR9HMBxDUteMHet6NgtYvmSuxEEfwKuHuma2CJPmCZPEwOJCxxU1JzceeRoyze7smZlDaEbkBkzLl7dpyZzE+ORJyDTj/8MiFieJw3148JN41ss0E983nqw/1BXklozqhfjGCcdsM2X6anTzRLtGbbkLRvS2n7nnKj6/vxhVEuqaFTquSveLN6pluSbuQl59X5HubUel4A5KwfFcO/OTaNa5tegDVZ68KuLQ2luQ1jXHtEXEqOBMtOHmcMjRAfI4RplBXLp4lhjkYEkUTjlw60hgiBGncWCWe+hHOKYhssdJIp+IGQSIYcbLi1uk3FkSXeoGGBpcKdX+is7hURsWFWcI+6wmBmYMzGj2ruvM3GHMSUPek+aJk7W2S2vXF0316OuTOMzz/ZygHar9lHGNeZk6uSViGJipeuTSc2qDIBiq/XAd3ebi8MeMLGpXKTmn+SHPzm2UwSF0IlOn/K9ju0TMuu/3ar+xocHdlaYiukiCv4H28Zpb1ILLCM/3Rcb/3URnFAKzHdceKR3Dxqa8VPo/KFBw8ogGM4r3Hzx5LQ8fvzaasMv20gzMKAyQKv0fpfL+k7UkvHj721KkDkjursjRAzPifQciZgzD8MWXu93PRX9T9/tU+98JRizcXztMCGY8Cq4Qd0bEdkDAhBcwecSMRgTOoNg2Xb5+Gwzap8cNP9inG4+73cO3wvzp2XZZOH+G9jAwILQXcKrZpVLRR8zRR8BCIlBD90XIrZ9zJynv5dRwbc8mRhHw+kk146dDjIJF4uX1DlkeBn3ge54AryGvd8fyMNiTbuamiA2uFJYC390FINd+7OL91Sy37/X5IDxKNWtZcVB6+6rKnb/3hka7lPs+SzllhqZp8T75VB1UhA1Tzb7/W5SheR1q2HVgtUYWgVrbLqm17dRefIbG+2+OfS81tCLV7J/mJkGEOA76IN6npm/LiewhglSzVcum5SC2TF8ggCUGhMDqcKSPzsAeeiDVjCFEg4nHEk1DZI8h08xIRIRjBfwkjNksSfynvV8AAAD//zZXEFAAAAAGSURBVAMAu8zRTAPtNDQAAAAASUVORK5CYII=";
 GSNART.m1=new Image(); GSNART.m1.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAeCAYAAADdGWXmAAADjUlEQVR4AbxVS0hUYRT+7h1DokCkQMlFC3OipHyCRUXUqrAHEkVBZBsfBNWmIGgdFNGmRaRtNIrc1CaiRVBBLhTLRQTZ2MbHmI9MByXzMd7+71zPzPV25+Gm8X73nPOdx/efuXfQxn/8rFmstb7a4fn8llwmrEnML6BxJhHNZyXGocTBfaUgGtp6xNKH+TBnTMYro5gO4uC8wiIQYy9vyuBwQ5uIMtA6+qmQVkwHqJB3iFeUeea0nn4Q0oqxgYM4mH46sC5dnrmMYiw6daMDBH0FY0LjbGxCTL8CtclmB89vnxUkOUhMPsnJLyIZBngipgJqWad+ePowCvrCKDh+i3QCjMmHpw8ZLimkfYb857KZ3L9nO7wgVztWCiLRcbddBEXECEceXUykeCAGWs9+xn7IZiR3ND+hEVBYHN+Nr7zC/9JsfGFJdTrBhNjXh+eleHEhLjZ2cknsyNt3IHC9HvEHUdlOrfJipRpgHw9bU7kN/g1FrLPrGwaHJgTzi0vQLadPuMIrczIa1rNXD8wGr6Dd2P7RIgajv5jDxEQMPfdOgw2LC0uYrQNCl4rAry/Ijhx1nx3rWP/5/jnwwBzG7WgVspkG8biD6OikCA6PTGIo+hOwsOrDF2QVoYGpswwY5q7Lwe4rz+iuQkKs0WwYHZ0ySZeiPzLO2DyH0ajh3Ysbup7Lb3ndBkI5tdywu/e7hmLdyeICFCRq77yxigrzYZm/lRRiK4K6mcaap+361E8jUKFGs4QQ5rZKzMSJi5s5cPC+8wvgmB+tQezHMPj78grxmREzM3Om10FXbz+ChEwSKcUcZxk1FSWoKivG77l51gr4b0Uc3swBZuscjB/5g1DIQnV5iRyM2xAs8SJQrOVCpVNTGUZ82UFOyC1RwUhrvQyUbc0k5fmVh2xXsKW+ynwVJum73Ek+UkM20+cg2CHZkMO9IE84tg3Czgm5h2GjD2nF2KyQPiMog2GZp2mBvvC+m70+D68+DDiENxUo1vS41+rujcBaXpba8stPxeotMjCNyEBMQn+uz/C5e69iKjYv8AoGinHKhjMd5q2KgM0d146JpU8slDVjoaxJOH9ucVcD7M07OUJAUXHMLaVYfl4uKMhmPziM8POMyZu5iYtzNLDV8dvaA1stFm4qrgDBIQqt1dhrmWOfgnPIESnFmGShQpuzsdpDyzmKtGJaRMvGbMH6IGQtFtS8Vu4vAAAA//+pGyHGAAAABklEQVQDAL3ezUzfU0GrAAAAAElFTkSuQmCC";
 GSNART.m2=new Image(); GSNART.m2.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAgCAYAAADjaQM7AAAD7ElEQVR4AbyUS2hcVRjH/3dq6IPKpK1l1AjSpsT6TEMUlVRESVe+QAkqSOOmsRsRwaIgiBtBETfu2pUTKhREQcVVSl1YV/URWpEy9BXMNIZqM6OQJpnq7fl9zTe5M733Jt30Mv/7nfO9fufce+4UdAOvZWFnBp6NXXG42tfmMbft8eQ8F0YDkksP9QnNvvm+3IefMX605ejXuFri5kjccmHk0Qg7fexXjAkIIuZ+FmLBnNuyMK9NNmaMH5CPmS+nFcOSjYAwT4Lchz9LubCtP34T0cRFk3Vv3yfUGN4g92OJIWqwacqFUXB423nRGADCh4q3dpmfGCIvD0RNLuzA8IPx4wP3isYvvHOI/Bbhdwd55Ps8zebCFMdpNeYDjpLAvHyK8mFRFHLSgV9++JJQ/c9qyOGXnkfElQrjG/KEntqTKp3s0dFX33NX0+LvqT0h1HTmDFpg+3f3218TL5vnP/Dw9qXSfcNL4zAqPfNBuF/7O7DYI7lgz2rCaB5FkeZeuVmDp27XzkfuUhQlHs3HZQFwTX/7rvdo2sHTXUL0QICRJxgMkPS/+h7YosbCfwZcc/Bfy/l9/WFVikc0vb0iAC6Clc7vQwwdUUe5ZnVAiNGnr3erlFiwwbR4xeH0zTcu6+69B60Q4E2rCiredsdiRqvp2fOZOkZngmpq7O4MhzGyWkD0oZ/iSL47g42UfwrHzoa6cKGuY58M2Q7/GVpnjWY/+q2VEmb42CUfNJKiUHNZxz99WYDoo3DtCE/Ld3eVEJz8xk+c0ebNRYZW8Ef1L9GIfw7eFQAXPkv0W1gu+ZPn/7YF02f8+FnRc6T8S4hKTdjI4u7GT5wLCeesRanUaZZv6ezO52zMzUH4mbumpmdUnbpoAoTfQYybMCYAXQ7tKId3EuQ7BOS7I0YdYsxJHBn9OUqKmKsF5k4sxx+NdVfFyw9vX/WpSbEbwIg8IOji82s01j2p/cP9ie+FjCVlwkgZ21ZVf2+3Zi/N20HpGK2FI351pwBYBCJ341dz2nU6nNpwotM+aHIyYYB2neoSTYpfXFJ9aK3tkOYuGrAQYpxcZEACKcqEkUuxS4VVtkOaJ4UfxYWCUP3F9fY4qW9XNiw8DopdVhiA1liR4iDG5m+7FdYW9d0PEzFKhjJhmwb36eRE3XJ3vP65Wb9VJmqqZMSoWf3oG5qpz5uSwEzY3MZ+Ne7fY8BDbz1tlkZooXevFnpfM197jJrCLff4ugzok0zYhuJqUURxu/Cjdj9z/N4cSx8syoQ99didEYmbuvuEaOKiEPk8afFT56IPPpQJI0iiy4tXYr0GSx9XLsyTsBSuVOSnacWwtOLr9V0BAAD//yLi0OEAAAAGSURBVAMA1q0wX0BvOY4AAAAASUVORK5CYII=";
-GSNART.snow=new Image(); GSNART.snow.src="data:image/png;base64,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";
-function gsnArtDraw(g,k,x,y,K,fl){ const im=GSNART[k]; if(!(im&&im.complete&&im.naturalWidth)) return false; K=K||1; const w=Math.round(im.naturalWidth*K), h=Math.round(im.naturalHeight*K); g.save(); g.imageSmoothingEnabled=false; if(fl){ g.translate(Math.round(x)+w,Math.round(y)); g.scale(-1,1); g.drawImage(im,0,0,w,h); } else g.drawImage(im,Math.round(x),Math.round(y),w,h); g.restore(); return true; }
+GSNART.snow=new Image(); GSNART.snow.src="data:image/png;base64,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";
+const GSNREC={};      // 薑餅人／薑餅屋圖裡畫好的影子：換成跟其他物件一樣的影子色（170,186,222，＝雪地上的色彩增值影子）
+const GSNSCARF={"161,58,84":[152,57,51],"238,93,93":[108,45,41],"255,148,175":[152,57,51],"153,211,255":[108,45,41],"184,58,82":[128,44,37],"236,91,115":[152,57,51],"255,138,160":[152,57,51],"236,106,129":[152,57,51],"189,77,99":[128,44,37],"215,127,149":[152,57,51]};      // 雪人圍巾換成大石雕像那條（暗紅針織：152,57,51／108,45,41）
+function gsnArtRec(k,im){ if(GSNREC[k]) return GSNREC[k]; if(!(k==="house"||/^m\d/.test(k))) return (GSNREC[k]=im);
+  const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const q=c.getContext("2d"); q.drawImage(im,0,0); const d=q.getImageData(0,0,c.width,c.height), a=d.data;
+  if(k==="snow"){ for(let i=0;i<a.length;i+=4){ if(a[i+3]<8||i/4/c.width<28) continue; const m=GSNSCARF[a[i]+","+a[i+1]+","+a[i+2]]; if(m){ a[i]=m[0]; a[i+1]=m[1]; a[i+2]=m[2]; } } q.putImageData(d,0,0); const TG=[[49,[[40,66,23,21],[41,66,23,21],[42,66,23,21],[43,66,23,21]]],[50,[[40,210,178,178],[41,220,222,225],[42,220,222,225],[43,210,178,178]]],[51,[[40,210,178,178],[41,210,178,178],[42,210,178,178],[43,210,178,178]]]]; for(const [y,row] of TG) for(const [x,r,gg,b] of row){ q.fillStyle="rgb("+r+","+gg+","+b+")"; q.fillRect(x,y,1,1); }      // 圍巾尾巴上的小吊牌（大石雕像那條也有）
+  return (GSNREC[k]=c); }
+  for(let y=Math.max(0,c.height-9);y<c.height;y++) for(let x=0;x<c.width;x++){ const i=(y*c.width+x)*4; if(a[i+3]<8) continue; const r=a[i],gg=a[i+1],b=a[i+2]; if((r===182&&gg===195&&b===226)||(r===164&&gg===180&&b===218)||(r===181&&gg===195&&b===225)){ a[i]=170; a[i+1]=186; a[i+2]=222; } }
+  q.putImageData(d,0,0); return (GSNREC[k]=c); }
+const GSNTL={};      // 雪人圍巾尾巴隨風飄動：把尾巴那幾列像素依「離打結處越遠、橫向位移越大」左右小幅位移（最多約 ±1.5px），慢慢來回
+function gsnSnowSway(im,t){
+  const W=im.naturalWidth, H=im.naturalHeight;
+  if(!GSNTL.m){ const c=document.createElement("canvas"); c.width=W; c.height=H; const q=c.getContext("2d"); q.drawImage(im,0,0); GSNTL.d=q.getImageData(0,0,W,H); const a=GSNTL.d.data, m=[];
+    for(let y=44;y<=57;y++) for(let x=31;x<W;x++){ const i=(y*W+x)*4; if(a[i+3]<8) continue; if((a[i]>120&&a[i+1]<100)||(y>=45&&y<=51&&x>=34&&x<=40)) m.push([x,y]); }
+    GSNTL.m=m; GSNTL.cache={}; GSNTL.W=W; GSNTL.H=H; }
+  const dxs=[]; for(let y=44;y<=57;y++){ const u=(y-44)/13; dxs.push(Math.round(1.5*u*Math.sin(t*1.7-(y-44)*.2))); }
+  const key=dxs.join(","); if(GSNTL.cache[key]) return GSNTL.cache[key];
+  if(dxs.every(v=>!v)) return im;
+  const src=GSNTL.d.data, out=new ImageData(new Uint8ClampedArray(src),W,H), o=out.data;
+  for(const [x,y] of GSNTL.m){ const i=(y*W+x)*4; const li=(y*W+x-1)*4; const bodyL=y>=52&&src[li+3]>8&&src[li]===199&&src[li+1]===215; if(bodyL){ o[i]=199; o[i+1]=215; o[i+2]=236; o[i+3]=255; } else { o[i+3]=0; } }
+  for(const [x,y] of GSNTL.m){ const si=(y*W+x)*4, nx=x+dxs[y-44]; if(nx<0||nx>=W) continue; const di=(y*W+nx)*4; o[di]=src[si]; o[di+1]=src[si+1]; o[di+2]=src[si+2]; o[di+3]=src[si+3]; }
+  const c=document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").putImageData(out,0,0); return (GSNTL.cache[key]=c);
+}
+function gsnArtDraw(g,k,x,y,K,fl,tt){ let im=GSNART[k]; if(!(im&&im.complete&&im.naturalWidth)) return false; const im0=im; im=gsnArtRec(k,im0); if(k==="snow"&&tt!=null) im=gsnSnowSway(im0,tt); const iw=im0.naturalWidth, ih=im0.naturalHeight; K=K||1; const w=Math.round(iw*K), h=Math.round(ih*K); g.save(); g.imageSmoothingEnabled=false; if(fl){ g.translate(Math.round(x)+w,Math.round(y)); g.scale(-1,1); g.drawImage(im,0,0,w,h); } else g.drawImage(im,Math.round(x),Math.round(y),w,h); g.restore(); return true; }
 function gsnGMan(g,x,y,v,fl){
   if(gsnArtDraw(g,"m"+(v||0),x-13,y-(v===2?26:24),1,fl)) return;      // 薑餅人：胖胖圓圓、白色糖霜笑臉與鈕扣
   const parts=[[0,-16,5],[0,-9,5],[-7,-12,2.6],[7,-12,2.6],[-3.5,-3,2.8],[3.5,-3,2.8],[-6,-13,2.6],[6,-13,2.6]];
@@ -8461,15 +8505,51 @@ function gsnPrints(g,t){      // 小精靈走過雪地留下的貓腳印（跟�
     const P=gsnPose(tk), P1=gsnPose(tk+.06), P0=gsnPose(tk-.06);
     [[P.A,P1.A,P0.A],[P.B,P1.B,P0.B]].forEach(([q,q1,q0],i)=>{ if(!q.walk||(q.lift||0)<0||q.lieK) return; const dx=q1.x-q0.x, dy=q1.y-q0.y; if(Math.hypot(dx,dy)<.2) return; const a=Math.atan2(dy,dx), side=((k+i)%2?1:-1)*2.3;
       drawPaw(g,q.x-Math.sin(a)*side,q.y+Math.cos(a)*side,a,Math.max(0,1-age/2.8),.66); }); }
+  { const L=GSNL;      /* 雪人完成後的原地開心跳：每次落地（跳的週期 .45 秒、u=.6 落地）留一個腳印，趾頭朝下、各自微歪 */
+    for(let i=0;i<2;i++){ const s0=L.JOIN1+.6+i*.25, end=Math.min(L.CH1,L.CU0[i]);
+      for(let n=0;n<40;n++){ const tl=s0-i*.1+n*.45+.27; if(tl>=end) break; const age=t-tl; if(tl<s0||age<0||age>2.8) continue;
+        const q=i?gsnPose(tl).B:gsnPose(tl).A, r=Math.sin((n*7+i*13+1)*127.1)*43758.5453, j=r-Math.floor(r);
+        drawPaw(g,q.x+(n%2?2.4:-2.4),q.y+1,Math.PI/2+(j-.5)*.75,Math.max(0,1-age/2.8),.66); } } }
 }
-function gsnBigTree(g,x,y,t){      // 先畫在小畫布上，再整張放大 1.3 倍（像素維持清楚）
+const GSA={"TB":[{"lit":[106,183,255],"p":[[19,22],[20,22],[21,22],[22,22],[23,22],[18,23],[19,23],[20,23],[21,23],[22,23],[23,23],[24,23],[17,24],[18,24],[21,24],[22,24],[23,24],[24,24],[25,24],[17,25],[18,25],[19,25],[20,25],[21,25],[22,25],[23,25],[24,25],[25,25],[17,26],[18,26],[19,26],[20,26],[21,26],[22,26],[23,26],[24,26],[25,26],[17,27],[18,27],[19,27],[20,27],[21,27],[22,27],[23,27],[24,27],[25,27],[18,28],[19,28],[20,28],[21,28],[22,28],[23,28],[24,28],[19,29],[20,29],[21,29],[22,29],[23,29]]},{"lit":[255,150,60],"p":[[33,29],[34,29],[35,29],[36,29],[37,29],[32,30],[33,30],[34,30],[35,30],[36,30],[37,30],[38,30],[31,31],[32,31],[33,31],[34,31],[35,31],[36,31],[37,31],[38,31],[39,31],[31,32],[32,32],[33,32],[34,32],[35,32],[36,32],[37,32],[38,32],[39,32],[31,33],[32,33],[33,33],[34,33],[35,33],[36,33],[37,33],[38,33],[39,33],[31,34],[32,34],[33,34],[34,34],[35,34],[36,34],[37,34],[38,34],[39,34],[32,35],[33,35],[34,35],[35,35],[36,35],[37,35],[38,35],[33,36],[34,36],[35,36],[36,36],[37,36]]},{"lit":[255,90,110],"p":[[11,37],[12,37],[13,37],[14,37],[10,38],[11,38],[12,38],[13,38],[14,38],[15,38],[16,38],[9,39],[10,39],[13,39],[14,39],[15,39],[16,39],[17,39],[9,40],[10,40],[13,40],[14,40],[15,40],[16,40],[17,40],[9,41],[10,41],[11,41],[12,41],[13,41],[14,41],[15,41],[16,41],[17,41],[9,42],[10,42],[11,42],[12,42],[13,42],[14,42],[15,42],[16,42],[17,42],[10,43],[11,43],[12,43],[13,43],[14,43],[15,43],[16,43],[11,44],[12,44],[13,44],[14,44],[15,44]]},{"lit":[155,224,122],"p":[[45,43],[46,43],[47,43],[48,43],[49,43],[44,44],[45,44],[46,44],[47,44],[48,44],[49,44],[50,44],[43,45],[44,45],[47,45],[48,45],[49,45],[50,45],[51,45],[43,46],[44,46],[45,46],[46,46],[47,46],[48,46],[49,46],[50,46],[51,46],[43,47],[44,47],[45,47],[46,47],[47,47],[48,47],[49,47],[50,47],[51,47],[43,48],[44,48],[45,48],[46,48],[47,48],[48,48],[49,48],[50,48],[51,48],[44,49],[45,49],[46,49],[47,49],[48,49],[49,49],[50,49],[45,50],[46,50],[47,50],[48,50],[49,50]]},{"lit":[106,183,255],"p":[[25,60],[26,60],[27,60],[28,60],[24,61],[25,61],[26,61],[27,61],[28,61],[29,61],[30,61],[23,62],[24,62],[25,62],[26,62],[27,62],[28,62],[29,62],[30,62],[31,62],[23,63],[24,63],[25,63],[26,63],[27,63],[28,63],[29,63],[30,63],[31,63],[23,64],[24,64],[25,64],[26,64],[27,64],[28,64],[29,64],[30,64],[31,64],[23,65],[24,65],[25,65],[26,65],[27,65],[28,65],[29,65],[30,65],[31,65],[24,66],[25,66],[26,66],[27,66],[28,66],[29,66],[30,66],[25,67],[26,67],[27,67],[28,67],[29,67]]},{"lit":[255,210,74],"p":[[41,62],[42,62],[43,62],[44,62],[45,62],[40,63],[41,63],[42,63],[43,63],[44,63],[45,63],[46,63],[39,64],[40,64],[41,64],[42,64],[43,64],[44,64],[45,64],[46,64],[47,64],[39,65],[40,65],[41,65],[42,65],[43,65],[44,65],[45,65],[46,65],[47,65],[39,66],[40,66],[41,66],[42,66],[43,66],[44,66],[45,66],[46,66],[47,66],[39,67],[40,67],[41,67],[42,67],[43,67],[44,67],[45,67],[46,67],[47,67],[40,68],[41,68],[42,68],[43,68],[44,68],[45,68],[46,68],[41,69],[42,69],[43,69],[44,69],[45,69]]},{"lit":[255,150,60],"p":[[11,67],[12,67],[13,67],[14,67],[10,68],[13,68],[14,68],[15,68],[16,68],[9,69],[10,69],[11,69],[12,69],[13,69],[14,69],[15,69],[16,69],[17,69],[9,70],[10,70],[11,70],[12,70],[13,70],[14,70],[15,70],[16,70],[17,70],[9,71],[10,71],[11,71],[12,71],[13,71],[14,71],[15,71],[16,71],[17,71],[9,72],[10,72],[11,72],[12,72],[13,72],[14,72],[15,72],[16,72],[17,72],[10,73],[11,73],[12,73],[13,73],[14,73],[15,73],[16,73],[11,74],[12,74],[13,74],[14,74],[15,74]]},{"lit":[255,159,224],"p":[[33,72],[34,72],[35,72],[36,72],[32,73],[33,73],[34,73],[35,73],[36,73],[37,73],[31,74],[32,74],[35,74],[36,74],[37,74],[38,74],[39,74],[31,75],[32,75],[35,75],[36,75],[37,75],[38,75],[39,75],[31,76],[32,76],[33,76],[34,76],[35,76],[36,76],[37,76],[38,76],[39,76],[31,77],[32,77],[33,77],[34,77],[35,77],[36,77],[37,77],[38,77],[39,77],[32,78],[33,78],[34,78],[35,78],[36,78],[37,78],[38,78],[33,79],[34,79],[35,79],[36,79],[37,79]]}],"TS":[[26,32],[27,32],[29,32],[40,32],[15,33],[23,33],[24,33],[26,33],[27,33],[41,33],[42,33],[16,34],[17,34],[18,34],[19,34],[20,34],[21,34],[22,34],[44,34],[45,34],[50,51],[45,52],[46,52],[16,53],[43,53],[45,53],[46,53],[10,54],[12,54],[13,54],[14,54],[15,54],[40,54],[41,54],[37,55],[38,55],[32,63],[33,64],[35,65],[36,65],[38,65],[23,66],[22,67],[49,67],[8,68],[21,68],[50,68],[51,68],[19,69],[20,69]],"IGL":[{"c":[238,144,93],"p":[[56,10],[57,10],[55,11],[57,11],[58,11],[55,12],[56,12],[57,12],[58,12],[56,13],[57,13]]},{"c":[128,165,229],"p":[[20,20],[21,20],[19,21],[21,21],[22,21],[19,22],[20,22],[21,22],[22,22],[20,23],[21,23]]},{"c":[255,138,152],"p":[[32,24],[33,24],[31,25],[33,25],[34,25],[31,26],[32,26],[33,26],[34,26],[32,27],[33,27]]},{"c":[56,195,255],"p":[[55,31],[56,31],[54,32],[56,32],[57,32],[54,33],[55,33],[56,33],[57,33],[55,34],[56,34]]},{"c":[255,138,152],"p":[[4,33],[5,33],[3,34],[5,34],[6,34],[3,35],[4,35],[5,35],[6,35],[4,36],[5,36]]},{"c":[108,207,249],"p":[[19,39],[20,39],[18,40],[20,40],[21,40],[18,41],[19,41],[20,41],[21,41],[19,42],[20,42]]},{"c":[70,122,210],"p":[[48,39],[49,39],[47,40],[49,40],[50,40],[47,41],[48,41],[49,41],[50,41],[48,42],[49,42]]},{"c":[255,189,153],"p":[[8,48],[9,48],[7,49],[9,49],[10,49],[7,50],[8,50],[9,50],[10,50],[8,51],[9,51]]},{"c":[56,195,255],"p":[[31,48],[32,48],[30,49],[32,49],[33,49],[30,50],[31,50],[32,50],[33,50],[31,51],[32,51]]},{"c":[238,144,93],"p":[[58,50],[59,50],[57,51],[59,51],[60,51],[57,52],[58,52],[59,52],[60,52],[58,53],[59,53]]},{"c":[245,117,132],"p":[[80,52],[81,52],[79,53],[81,53],[82,53],[79,54],[80,54],[81,54],[82,54],[80,55],[81,55]]}],"KN":[[43,44],[44,44],[45,44],[42,45],[43,45],[44,45],[45,45],[46,45],[41,46],[42,46],[43,46],[44,46],[45,46],[46,46],[47,46],[41,47],[42,47],[43,47],[44,47],[45,47],[46,47],[47,47],[41,48],[42,48],[43,48],[44,48],[45,48],[46,48],[47,48],[42,49],[43,49],[44,49],[45,49],[46,49],[43,50],[44,50],[45,50]]};
+GSA.img={};
+GSA.img.wtA=new Image(); GSA.img.wtA.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAA/CAYAAABNY/BRAAAEcElEQVR42u2Zy2oTYRSA/wljoF20RCeKAbuwLRS76NJVN0Jd5RX6Am669Bl8AV/BpQuzKV0WEVcyi0ogjUKFeMnNZJHACI6LcsKZk3P+y9xaIQdCksmfmfP95zpnlFrJSlZSiMyiOL7szWJ4v43Xq9gsgpM1grXEsaKguOvlAnPZm8X0pBQqbxDueh8ufse5WIYTG6BZFMfcjpssQiXsTNRwNDUCVbLsog0QPc6tA5dtBGuia927u6GGo6kqDEYCmkVxPIviuDeYLylLgUzxEXYm1rp4rv4rCShOFesN5ovva3euj83/JNfj/4WdiTrY3WRBwDLNwy1Wbz8PEGlnMQhASMD9caS1hsnFtDC2AgpLO227EbAW3iHobWIlNxisBHajrHKwu6nCjrIGsYbhdp3b/Twg8DXrtaqq1wLV7g4Wx6V40Wazncb64k/4ZOASujSap0As7W0HSimlWudXsbNlaD2QFHd1LZoUJA8ACIib1KkZQNrdgdrbDrQWABhbIFCYnhMnknZ3kADg4oZzNy+tRUzWoccoBI1DDq4/jrQJgAL5Lr2TJBhCUlrXrOoTy7WF6rVqInadYkaqHbbpWoJI2yr1x5Ha2w60QJ7OKq6K5AEg9Wf1WlX1x5Gq16psxtWmZpNCvcF8oTz+XAQICABBpqMGqGQtmlKDSRMEfmURsAwH5LvEABdHNpaABMGBSHWHXgdcDL+LMdM6v4qhykptvK7gpSmWpiYVbgcgZmhBxZbaaax7CRjcNmRJBLbuanNeiBkOBh9rdwfLboZTn6n6Z0m1tqJrZ2h2S6RmDPLs6aMbndPRGzQc+DR2oEvwaCeatzXSZD8uHXNBj39buBkXJ0WDcElBN7zgstdSO0PvD7JkKykTSvETdiZaJXE82MSMn/UexGUH4TdIt9hVJADJtbik5dtOWEzFjRtIgOL0/Lh+0N01bQo+PhxN1XAkdM1YYU5JlwkMhqDBTS3jGh/wHwCBCY7v0vlmzXIAoCuEOgBsRViPa5CfV3FLUzN0IDQ24DM+BiBQZ3x8r58m4F3nwtQa+DsGkCwldQTNwy3P45rMPPsnU4qVrCK1WRQEz599vJgDkqxEq7RrjaDjJFq8udtj08hJvAUwBaVpt11gpHGSTnm8HqY0PjUlAHH9kBS4pvRK+yt6XpdBnwSyNDej9zT0wrRztdlxCVSah9lASc9ploaAtIPWBSj4NcDT7y4QJiD6P6uJpmk4zSnKBStdZxrguTzHlJ4EaB8D6qCoPH71YvH5y8vXCyAJgltvEt3jDCOMDRRc4HOzya7BimIALE9aLU+6jgnAGcYkEsjZxVgd7dfE7xxQFvFVAXJ2MTb+JkHdOhhQlIMqAiJXN6OuRiGO9mvssTxdLFfLcFa4f3KsTt+dqk9zpfob12Pt59O/Rle8cZiTr++XdveNOk4khnoQqJPwrVeUm/mqBKk/fFDKKKuiSpSioUqB6X//mXj/b2HKcrHS3WwFs4IpQL79+lF40K8sk6pf+xiWCvMPidJ5upWf5tIAAAAASUVORK5CYII=";
+GSA.img.wtB=new Image(); GSA.img.wtB.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAA/CAYAAABNY/BRAAAEcklEQVR42u2ZPW/TYBCAX0cmqB2IAo4QkVqGtFKHSt1gKgNzf0E3GLryA5j7AxAL6gA/gi4dmDqgskUqKFKaoUUKH3ES0iGRzGCG6ML5cvd++CMUKSdVaZzX9j3vffqs1FKWspRCZBzF8UV3HMPnTbxfyWYRXKwerCSOFQXF3S8XmIvuOKYXpVB5g3D3+/j5V5yLZTixARpHccztuMkiVJrtkeoPro1ApSy7aANEj3PrwGXrwYroWvfu3lH9wbUqDEYCGkdxPI7iuBtO5pSlQKb4aLZH1rp4rv4rCShOFeuGk9n3lVvTY5PfyfX4vGZ7pHY2KywIWGZvd53V288DRNpZDAIQEnBvGGmtYXIxLYytgMLSTttuBKyFTwh6m1jJDQYrgd0oq+xsVlSzraxBrGG4Xed2Pw8IfM9ataxq1UC1OuHsuBQv2my2UV+dnYQvBi6hS6N5CsTSViNQSil1fHoVO1uG1gNJcVfXoklB8gCAgLhJnZoBpNUJ1VYj0FoAYGyBQGF6TZxIWp0wAcDFDeduXlqLmKxDj1EIGoccXG8YaRMABfJdeidJMISktK5Z1SeWqYVq1XIidp1iRqodtulagkjbKvWGkdpqBFogT2cVV0XyAJD6s1q1rHrDSNWqZTbjalOzSaFuOJkpj/8vAgQEgCDTUQOUshZNqcGkCQL/ZRGwDAfku8QAF0c2loAEwYFIdYfeB1wMf4oxc3x6FUOVldp4XcFLUyxNTSo8DkDM0IKKLbVRX/USMLhtyJIIbN3V5roQMxwMPtbqhPNuhlOfqfpnSbW2omtnaHZLpGYM8vTx2j+d09EHNBz4NHagS/BoJ5q3NdJkPy4dc0GPf5u5GRcnRYNwSUE3vOCy11w7Q58PsmQrKRNK8dNsj7RK4niwiRk/6zOIyw7Cb5BusatIAJJrcUnLt52wmIobN5AAxen1cf2gu2vaFHy8P7hW/YHQNWOFOSVdJjAYggY3tYxrfMA5AAITHN+l882a5QBAVwh1ANiKsB7XID+v4pamZuhAaGzA//gYgECd8fGzfpqAd50LU2vg7xhAspTUEeztrnse12Tm2T+ZUqxkFanNoiB4/uzjxRyQZCVapV1rBB0n0eLNPR6bRk7iI4ApKE277QIjjZN0yuP1MKXxqSkBiOuHpMA1pVfaX9Hrugz6JJC5uRl9pqE3pp2rzY5LoNI8zAZKek8zNwSkHbQuQMGvAZ5+d4EwAdHzrCaapuE0pygXrHSdaYDn8h5TehOgfQ2og6Ly4t3fpa+eeTMgCYJbbxLd6wwjjA0U3KDx/JJdgxXFAFg6bx960n1MAM4wJpFARudHqrJ9IH7ngLKIrwqQ0fmR8TcJ6sbBgKIcVBEQuboZdTUKUdk+YI/l6WK5wgSPXs7Fzev9NXXy/mRaY8JpVju7/WTu3PDToXej3IxVaP9NArAWBCr8cOgV5Wa+WoDUHtxfyCirpBYoRUMtBKb37Ufi87+FWZSLLdzNljBLmALk68/vhQf90jJp5MtZc6EwfwCxaHgQGGLKygAAAABJRU5ErkJggg==";
+GSA.img.igloo=new Image(); GSA.img.igloo.src="data:image/png;base64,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";
+GSA.img.tree=new Image(); GSA.img.tree.src="data:image/png;base64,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";
+
+GSA.img.wtO=new Image(); GSA.img.wtO.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAA/CAYAAABNY/BRAAAEcUlEQVR42u2ZTWsTYRCAZ8MaaA+WaBYxYC9toYhQaCmeevFqL/4K/4NHf4FXoXePHqyHnnsQKRZysATTIFaIH9kkpocE4mE9lAmzk5n3I7ubVshASLJ5szvPO587C7CQhSykEBmOk+S8PUzw/SZer+SyCE9Wqy6ljhUFJV0vF5jz9jDhJ+VQeYNI1/vw+U+Si2UkcQEajpNE2nGbRbjUmwPo9i6tQKUsu+gCxI9L69Bla9Ul1bXu3rkN3d4lFAajAQ3HSTIcJ0k7Hk0py4Fs8VFvDpx1CXz9VxNUnCvWjkeT70u3ro6N/qbX0//VmwPY2lgRQdAy+3urot5hHiDazlIQhNCAO/2x0Ro2FzPCuAoqrO2060bgWnzHoHeJldxgqBLUjbLK1sYK1JvgDOIMI+26tPt5QNBrRpUyRJUqNFrx5LgWL8Zstl5bnvyJngxdwpRG8xSMpc21KgAAHB5fJN6W4fVAU9zXtXhS0DwAITBuZk7NCNJoxbC5VjVaAGFcgVBhfk6aSBqtOAUgxY3kbsGsFrFZhx/jEDwOJbhOf2xMABwo9OmdNKEQmtKmZtWcWK4sFFXKqdj1ihmtdrimaw1i1lap0x/D5lrVCBSYrOKrSB4AWn8WVcrQ6Y8hqpTFjGtMzTaF2vFoojz9XAQICgJhpuMGKGUtmlqDyRMEfWURtIwEFPrEgBRHLpbABCGBaHWHXwddjL6rMXN4fJFgldXaeFPBm6VY2ppUvB3AmOEFlVpqvbYcpGBo25AlEbi6q8t5MWYkGHqs0Yqn3YymPlv1z5JqXcXUzvDslkrNFOTJ4wfXOqfjN2g08HnsYJcQ8E40b2vMkv2kdCwFPf1t4mZSnBQNIiUF0/BCyl5T7Qy/P8iSrbRMqMVPvTkwKknjwSVmwqz3ID47iL9huqWuogForiUlrdB1wmIrbtJAAhXn56f1g++ubVPo8W7vEro9pWumCktK+kxgKAQPbm4Z3/jA/yAITnBCn843a5ZDAFMhNAFQK+J6WoPCvIrbLDXDBMJjAz/TYwiCdSak9/qzBLzvXJhbg36nAJqltI5gf281CKQmM8/+yZZiNatobRYHofPnkC6WgDQr8SrtWyP4OIkXb+n22DZyUm8BbEFp220fGG2cZFKerscpTchNiUBSP6QFri298v6Kn9dn0KeBTM3N+D0NvzDvXF12XAPV5mEuUNpzmqkhIO+gTQGKfo3w/LsPhA2I/89pomkbTkuKSsHK19kGeD7PMbUnAcbHgCYoLk/Pnk0+v3/4dgKkQUjrbWJ6nGGFcYHCCySvd8Q1VFEKkFLi+adAu44NwBvGJhrI6UkHtncj9bsElEVCKEBOTzrW3zSoGweDikpQRUDk6mbc1TjE9m4kHsvTxXK1jGSFL49ewNG7I4CvAJ14GQAAXu5+s7ritcPsHFxM7e6bV5BKDFG1CjsHx0FRbhbCHCS6f28uo6wSzFGKhpoLTOfHr9T7fwszLxebu5stYBYwBcj33z8LD/qFZWaRs4/1ucL8A5U8eTcKI4zsAAAAAElFTkSuQmCC";
+GSA.img.wtL=new Image(); GSA.img.wtL.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAA/CAYAAABNY/BRAAAEdElEQVR42u2Zv2sTcRTAvxfPQDtYoneIAUuhLXQQOjp16dyh/4GDi7N/iWNHcXG00i4Z7NJBHAMqgTRQLERrLonpkMiJnkN48eXlve+P+5FWyIOS5vK9u/f5vp/3TqmFLGQhhcgwTpKz9jCBz5t4v5LNIrhYNViaOlYUFHe/XGDO2sOEXpRC5Q3C3e/9px9JLpbhxAZoGCcJt+Mmi1CpNweq27syApWy7KINED3OrQOXrQZLomvdu3tHdXtXqjAYCWgYJ8kwTpJ2NJpRlgKZ4qPeHFjr4rn6rySgOFWsHY0m35duj4+Nfk2vx+fVmwO1vbnCgoBl9nZWWb39PECkncUgACEBd/qx1homF9PC2AooLO207UbAWviEoLeJldxgsBLYjbLK9uaKqjeVNYg1DLfr3O7nAYHvGVbKKqwEqtGKJseleNFms43q8uQkfDFwCV0azVMglrbWA6WUUsenXxJny9B6ICnu6lo0KUgeABAQN6lTM4A0WpHaWg+0FgAYWyBQmF4TJ5JGK5oC4OKGczcvrUVM1qHHKASNQw6u04+1CYAC+S69kyQYQlJa16zqE8vYQmGlPBW7TjEj1Q7bdC1BpG2VOv1Yba0HWiBPZxVXRfIAkPqzsFJWnX6swkqZzbja1GxSqB2NJsrj/4sAAQEgyHTUAKWsRVNqMGmCwH9ZBCzDAfkuMcDFkY0lIEFwIFLdofcBF8OfYswcn35JoMpKbbyu4KUplqYmFR4HIGZoQcWW2qgue1MwuG3Ikghs3dXmuhAzHAw+1mhFs26GU5+p+mdJtbaia2dodptKzRhk9/HDa53T0Qc0HPg0dqBL8Ggnmrc10mQ/Lh1zQY9/m7gZFydFg3BJQTe84LLXTDtDnw+yZCspE0rxU28OtErieLCJGT/rM4jLDsJvkG6xq0gAkmtxScu3nbCYihs3kADF6fVx/aC7a9oUfLzbu1LdntA1Y4U5JV0mMBiCBje1jGt8wDkAAhMc36XzzZrlAEBXCHUA2IqwHtcgP6/ilqZm6EBobMD/+BiAQJ3x8bN+moB3nQtTa+DvGECylNQR7O2seh7XZObZP5lSrGQVqc2iIHj+7OPFHJBkJVqlXWsEHSfR4s09HptGTuIjgCkoTbvtAiONk3TK4/UwpfGpKQGI64ekwDWlV9pf0eu6DPokkJm5GX2moTemnavNjkug0jzMBkp6TzMzBKQdtC5Awa8Bnn53gTAB0fOsJpqm4TSnKBesdJ1pgOfyHlN6E6B9DaiDmllb+fcwt9e/mABJENx6k+heZxhhbKDgBs8+JuwarCgGwHLwyPOk+5gAnGFMIoGcnxyqtd198TsHlEV8VYCcnxwaf5OgbhwMKMpBFQGRq5tRV6MQa7v77LE8XSxXy3BWePLnUtWOaurn21fqVjTOar+fPje64rVbhpPXLw6S2lFtXDCjSIVBoF6+e1PYPX01Bwkf3J/LKKuk5ihFQ80FpvP1curzv4WZl4vN3c0WMAuYAuTi+7fCg35hmTTy+UN9rjB/AZTef3Zue8cxAAAAAElFTkSuQmCC";
+const GSAC={};      // 她畫的聖誕樹／白樹／雪屋（畫廊圖一用）；樹與雪屋上畫好的燈在這裡做閃爍動畫
+function gsaOk(k){ const im=GSA.img[k]; return !!(im&&im.complete&&im.naturalWidth); }
+function gsaBase(k){ if(GSAC[k]) return GSAC[k]; const im=GSA.img[k], c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const q=c.getContext("2d"); q.drawImage(im,0,0); return (GSAC[k]={d:q.getImageData(0,0,c.width,c.height),W:c.width,H:c.height}); }
+function gsaPaint(k,fn){ const b=gsaBase(k), o=new ImageData(new Uint8ClampedArray(b.d.data),b.W,b.H), a=o.data; fn(a,b.W,(x,y,c)=>{ const i=(y*b.W+x)*4; a[i]=c[0]; a[i+1]=c[1]; a[i+2]=c[2]; }); const cv=GSAC.cv||(GSAC.cv={}); const c=cv[k]||(cv[k]=document.createElement("canvas")); c.width=b.W; c.height=b.H; c.getContext("2d").putImageData(o,0,0); return c; }
+function gsaMix(a,b,u){ return [Math.round(a[0]+(b[0]-a[0])*u),Math.round(a[1]+(b[1]-a[1])*u),Math.round(a[2]+(b[2]-a[2])*u)]; }
+function gsnTreeArt(g,x,y,t){      // 聖誕樹：8 顆圓球各自一明一暗（暗的是棕色），串燈一格一格流動閃爍；星星加閃光
+  if(!gsaOk("tree")) return false; const BR=[138,106,74];
+  const c=gsaPaint("tree",(a,W,set)=>{
+    GSA.TB.forEach((b,i)=>{ const on=Math.sin(t*2.2+i*1.9+(i%3))>-.15; if(!b.hl){ const S=new Set(b.p.map(q=>q[0]+","+q[1])), x0=Math.min(...b.p.map(q=>q[0])), y0=Math.min(...b.p.map(q=>q[1])); b.hl=S.has((x0+2)+","+(y0+2))?[[x0+2,y0+2],[x0+3,y0+2]]:[]; }
+      for(const [px,py] of b.p){ set(px,py,on?b.lit:BR); } if(on) for(const [px,py] of b.hl) set(px,py,[255,255,255]); });
+    GSA.TS.forEach(([px,py],i)=>{ const on=Math.sin(t*5+px*.8+py*.6)>-.1; if(!on) set(px,py,[176,196,118]); });
+  });
+  g.save(); g.imageSmoothingEnabled=false; ESH(g,Math.round(x)+3,Math.round(y)-2,30,5); g.drawImage(c,Math.round(x)-29,Math.round(y)-95); g.restore();
+  galSpark(g,Math.round(x)-29+29,Math.round(y)-95+7,"#fff6b8",.6+.4*Math.sin(t*3)); return true; }
+function gsnIglooArt(g,px,gy,t){      // 雪屋：牆上 12 顆小彩燈輪流亮暗，門上的金色小圓球慢慢閃
+  if(!gsaOk("igloo")) return false; const WALL=[199,215,236];
+  const c=gsaPaint("igloo",(a,W,set)=>{
+    GSA.IGL.forEach((b,i)=>{ const on=Math.sin(t*3+i*1.7)>-.2; if(!on){ const d=gsaMix(b.c,WALL,.62); for(const [x,y] of b.p) set(x,y,d); } });
+    const f=(Math.sin(t*4)+1)/2*.45; for(const [x,y] of GSA.KN){ const i=(y*W+x)*4, cur=[a[i],a[i+1],a[i+2]]; set(x,y,gsaMix(cur,[255,240,200],f)); } });
+  ESH(g,px+6,gy-1,52,8); g.save(); g.imageSmoothingEnabled=false; g.drawImage(c,px-44,gy+2-60); g.restore(); return true; }
+function gsnWTreeArt(g,x,y,v,kk){ const k=kk||(v?"wtB":"wtA"); if(!gsaOk(k)) return false; ESH(g,x+1,y-2,16,4); g.save(); g.imageSmoothingEnabled=false; g.drawImage(GSA.img[k],x-25,y-63); g.restore(); return true; }
+function gsnWTree(g,x,y,v,kk){ if(gsnWTreeArt(g,x,y,v,kk)) return; const o=ESH; ESH=(gg,a,b,rx,ry)=>o(gg,a,b-3,rx,ry); try{ drawWhiteTree(g,x,y,v); } finally { ESH=o; } }      // 畫廊專用：白樹影子往上 3px（遊戲的 drawWhiteTree 不動）
+function gsnBigTree(g,x,y,t){ if(gsnTreeArt(g,x,y,t)) return;      // 先畫在小畫布上，再整張放大 1.3 倍（像素維持清楚）
   const c=GSN.tc||(GSN.tc=document.createElement("canvas")); if(c.width!==80){ c.width=80; c.height=100; } const q=c.getContext("2d"); q.clearRect(0,0,80,100); q.imageSmoothingEnabled=false; gsnTree(q,40,94,56,t,1);
-  const K=1.6, KY=1.3; g.save(); g.imageSmoothingEnabled=false; g.drawImage(c,Math.round(x-40*K),Math.round(y-94*KY),Math.round(80*K),Math.round(100*KY)); g.restore(); }      // 寬 1.6 倍、高 1.3 倍
+  const K=1.6, KY=1.3; ESH(g,Math.round(x)+3,Math.round(y)-2,30,5); g.save(); g.imageSmoothingEnabled=false; g.drawImage(c,Math.round(x-40*K),Math.round(y-94*KY),Math.round(80*K),Math.round(100*KY)); g.restore(); }      // 寬 1.6 倍、高 1.3 倍
 function gsnWLights(g,x,y,v,t){      // 白樹上的圓形裝飾燈：粉、藍、橘、白
   const f=v?-1:1, cols=["#ff8fc0","#6ab7ff","#ffa24a","#8fdcff"];
   [[-14,-31],[14,-33],[0,-42],[-7,-55],[9,-51]].forEach(([dx,dy],i)=>{ const on=Math.sin(t*3+i*1.9)>-.5; const c=cols[i%4]; D(g,"rgba(60,70,110,.35)",x+dx*f+1,y+dy+1,2.5); D(g,on?c:"#d5deef",x+dx*f,y+dy,2.5); if(on) R(g,"#fff",x+dx*f-1,y+dy-1,1,1); });
 }
-function gsnIgloo(g,px,gy,t){      // 畫廊專用的雪屋：胖胖圓圓的半球、圓圓的入口、有小花圈
+function gsnIgloo(g,px,gy,t){ if(gsnIglooArt(g,px,gy,t)) return;      // 畫廊專用的雪屋：胖胖圓圓的半球、圓圓的入口、有小花圈
   ESH(g,px+6,gy-1,52,8); const H=46, W=43;
   const wOf=r=>Math.round(W*Math.pow(1-Math.pow(r/(H+1),2.5),1/2.5));
   for(let r=-1;r<=H;r++){ const w=wOf(Math.max(0,r))+(r<2?-2+r+1:0), y=gy-2-r; R(g,"#a9bbdc",px-w-1,y,w*2+3,1); }      // 外框
@@ -8485,14 +8565,20 @@ function gsnIgloo(g,px,gy,t){      // 畫廊專用的雪屋：胖胖圓圓的半
   const wx=px+22, wy=gy-2-30; D(g,"#2f9a5f",wx,wy,7); D(g,"#e4edf9",wx,wy,3); for(let i=0;i<8;i++){ const a=i*Math.PI/4; D(g,"#47b873",wx+Math.cos(a)*5,wy+Math.sin(a)*5,1.5); }      // 圓圓的花圈
   D(g,"#ff5a6e",wx-3,wy+6,2); D(g,"#ff5a6e",wx+3,wy+6,2); R(g,"#ff5a6e",wx-1,wy+5,3,3); D(g,"#ff8a98",wx-3,wy+5,1);
 }
-function gsnCane(g,x,y,lean){      // 拐杖糖：胖胖的圓頭粗線，紅白斜紋，彎鉤是圓弧；lean＝-1 時鉤子朝左
+GSA.img.caneR=new Image(); GSA.img.caneR.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAZCAYAAAABmx/yAAACW0lEQVR4AYyTTUhUURTHf/c+HbWGxEgTDAmDiChE0fEDLaKNi1qmEiRoH9Qmyk1B4EJoGy1bhItWFu1SalFSkVg5NZAFraVPtCisGWfGN7d7rjMPnZSZx/zfvfec8zvvnXPeaPIuc/KiiY/c+E95YQTgTM8pkxkYNv5QL6FDkUB0tVB2eQhJthZ2oEBtNdWoW9fxxu4Ffl1XS0Vr4+r5bP86WAvUPnyO5d27MOevuSDPAiJVWw1lIXQ4THltDayBdWOkyQWXmwxUbcN4HkxHnU0gSktBKxi7S/nElLPP9AwYvdTZAkc6UN1tqKpK2F6JmXlLeuEH6eg7TCaDuT2Oin2A2Hsqrl5gz9YK9I6IraHEPuVoJ3S1uoyLO6tZeTzttPhiFt7MwZ84Kp7AnLlCZUkJmvuTkFiGFR+6I6jG/YRtoi2jw0oUfvYKE7d+STnYizrdh6eUBbHX+AP4+cvJfxlDAGt1P9m71g+egOYDTqm9DWgTta8hIQ+fgtXs/Gc5rVOioR7amyEUCuzas4Uy9xGn/uOBI39jWwSpFL7Ua52ag/vsAv7fBP6lUVrr69w5/yadzkHi037PYQT22psQpWTo4tlE3vwX53F1C5yTs+bdpEGp568RiUvOmoknsi8oCRapoV77GWHHIV0VOKvQt4WCSSTAvSoCZ7XROCQwX1oa4t0cCeybdTUIyG6033cM7JfjEtjOFupqlrM1/l5C4JxyjkLralctTE6FiKxfp+3fx41Eupo1FrPo78kkDpZoCxc9jq/JFAJ/mpxCVPQ4Oh7dUQLnJGd5eCH9AwAA//9bM5mHAAAABklEQVQDAC0z/XetZDwrAAAAAElFTkSuQmCC";      // 她畫的拐杖糖（紅白、藍白；14×25）
+GSA.img.caneB=new Image(); GSA.img.caneB.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAZCAYAAAABmx/yAAACTUlEQVR4AYySTWgTQRTH//PyWWwVrBZrJVa0kURK1ZPgQaitFwW9iCBR2lzFq6IWJaAXz95EQyqo4EnwJJaCUAQvRVAkWKtUS2qkwSakqc3H+N5sNl+1bJb97c68//u/mX2zhNYrrnX0xUZa0+rG20k99kzrN0PAxf11LvSX8HBkBVKs0WwZxRQKIn52DSMf6vLuHcCpA6sm8OBYqslMYNPrc0GQGxh/6TdJYhBCXVnA5wV1dsK/qweNZooOBk3ysg8o+4ExZnLBhIwJHg9ACtffuXBrvtcS7iQ1RXozGB0s48oeIMs5Yk4tAr//AG/n/NCVCq7NENJpIPMLeHR6DejmHZ4IuwG3C6NDFVztswomur4jkYRhZjaH9BIvWmRKgHrOW+rg8Y2PW4ECVymVcTJcRKAHiOb78fi8UkL8x3Yk8jBXJAxMHeWhAohfmJjlKhneG7OwqI1J4oKYx1mOhIDhvVlDdBsbU0tadEzM7zQ8+fTFzBsfir9meIB35fXWwrSlrLDMXRTuHmGxJjUPKuAF1tcx9Y0/jSXqDvCT77xL4/IrHy4dGuDZxns62VEziUqxfWmIOdCnIHiUkvimTBcsyTRHzDZWuPkpDXr6FRBEkTndnOP+y8wBSRbuHbe2RNJVMdsUNTfBoYjIZqtitvnfcUhiKyQNmTzztxbfrKu1hOqAYocL5s+RAoJTV6s+/uVWchCzjS04va2ushk2To6qTvc/A3ZHq7G2XoTcKsQs2VKg/ePI/YQxv+cCTNvHgdhBBWOWAozMZXkH/gEAAP//R+aQYAAAAAZJREFUAwAKVPU486OgAAAAAABJRU5ErkJggg==";
+function gsnCane(g,x,y,lean,blue){
+  const im=blue?GSA.img.caneB:GSA.img.caneR;
+  if(im&&im.complete&&im.naturalWidth&&lean>0){ ESH(g,x+2,y+3,6,2); g.drawImage(im,x-2,y-21); return; }
+  return gsnCaneOld(g,x,y,lean,blue); }
+function gsnCaneOld(g,x,y,lean,blue){      // 拐杖糖：胖胖的圓頭粗線，紅白斜紋，彎鉤是圓弧；lean＝-1 時鉤子朝左
   const f=lean<0?-1:1, pts=[];
   for(let i=0;i<=14;i++) pts.push([x,y-i]);
   for(let a=0;a<=10;a++){ const ang=Math.PI-a*Math.PI/10; pts.push([x+f*(4+Math.cos(ang)*4),y-14-Math.sin(ang)*4]); }
   for(let i=1;i<=3;i++) pts.push([x+f*8,y-14+i]);
-  ESH(g,x+2,y,6,2);
-  for(const [px,py] of pts) D(g,"#c8485f",px,py,2.5);      // 外框
-  pts.forEach(([px,py],i)=>D(g,((i/3)|0)%2?"#fff":"#ff5a6e",px,py,1.6));
+  ESH(g,x+2,y+3,6,2);
+  for(const [px,py] of pts) D(g,blue?"#3f66b8":"#c8485f",px,py,2.5);      // 外框
+  pts.forEach(([px,py],i)=>D(g,((i/3)|0)%2?"#fff":(blue?"#5aa0ff":"#ff5a6e"),px,py,1.6));
   pts.forEach(([px,py],i)=>{ if(i%6===2) R(g,"#fff",px-1,py-1,1,1); });
 }
 function gsnBauble(g,x,y,c,c2){      // 落在雪地上的圓球裝飾
@@ -8515,21 +8601,58 @@ function gsnSayDefs(){      // 小精靈的叫聲／台詞時間表（畫面與�
   return out;
 }
 const GSAYS=[];
+function gsnSnowTex(g,t){      // 雪地紋理（很淡）：像素雪紋短橫線＋風吹的雪波紋（微微飄）＋反光顆粒（微閃）；貼在世界座標上跟著鏡頭走，遠處（畫面上方）漸淡
+  const [cx,cy]=gsnCam(t), X0=Math.floor(cx-GW/2)-40, X1=cx+GW/2+40, Y0=cy-GH/2-20, Y1=cy+GH/2+GSNWM+20, CW=30, CH=19;
+  const hs=(a,b,k)=>{ const v=Math.sin(a*127.1+b*311.7+k*74.7)*43758.5453; return v-Math.floor(v); }, far=y=>gcl((y+178)/62,0,1);
+  g.save(); g.imageSmoothingEnabled=false;
+  for(let gx=Math.floor(X0/CW); gx*CW<X1; gx++) for(let gy=Math.floor(Y0/CH); gy*CH<Y1; gy++){
+    const h1=hs(gx,gy,1), h2=hs(gx,gy,2), h3=hs(gx,gy,3), h4=hs(gx,gy,4), h5=hs(gx,gy,5), x=gx*CW+h1*(CW-6), y=gy*CH+h2*(CH-4), f=far(y); if(f<=0) continue;
+    if(h3<.62){ const w=3+Math.floor(h4*4); g.globalAlpha=f*.2; g.fillStyle="#8fa4d0"; g.fillRect(Math.round(x),Math.round(y),w,1); }      // 像素雪紋：淡藍短橫線＋上緣白邊
+    if(h5<.22){ const ph=h3*6.28+h1*3, b=Math.max(0,Math.sin(t*1.1+ph)), cx2=Math.round(x+h4*8), cy2=Math.round(y+3);      // 反光顆粒：一閃一閃（亮度隨時間起伏），亮時變小十字、最亮時十字拉長
+      if(b>.08){ g.globalAlpha=f*Math.min(1,b*1.4); g.fillStyle="#fff"; g.fillRect(cx2,cy2,1,1);
+        if(b>.35){ g.globalAlpha=f*Math.min(1,(b-.2)*1.3); g.fillStyle="#a9bde6"; g.fillRect(cx2-1,cy2,1,1); g.fillRect(cx2+1,cy2,1,1); g.fillRect(cx2,cy2-1,1,1); g.fillRect(cx2,cy2+1,1,1); }
+        if(b>.8){ g.globalAlpha=f*(b-.6)*2; g.fillStyle="#fff"; g.fillRect(cx2-2,cy2,1,1); g.fillRect(cx2+2,cy2,1,1); g.fillRect(cx2,cy2-2,1,1); g.fillRect(cx2,cy2+2,1,1); } } }
+  }
+  g.restore();
+}
+function gspSnowTex(g,VX,VY,VW,VH,t){      // 雪地紋理（很淡）：像素雪紋短橫線＋風吹的雪波紋（微微飄）＋反光顆粒（微閃）；貼在世界座標上跟著鏡頭走，遠處（畫面上方）漸淡
+  const X0=Math.floor(VX)-40, X1=VX+VW+40, Y0=VY-20, Y1=VY+VH+20, CW=30, CH=19;
+  const hs=(a,b,k)=>{ const v=Math.sin(a*127.1+b*311.7+k*74.7)*43758.5453; return v-Math.floor(v); }, far=y=>1;
+  g.save(); g.imageSmoothingEnabled=false;
+  for(let gx=Math.floor(X0/CW); gx*CW<X1; gx++) for(let gy=Math.floor(Y0/CH); gy*CH<Y1; gy++){
+    const h1=hs(gx,gy,1), h2=hs(gx,gy,2), h3=hs(gx,gy,3), h4=hs(gx,gy,4), h5=hs(gx,gy,5), x=gx*CW+h1*(CW-6), y=gy*CH+h2*(CH-4), f=far(y); if(f<=0) continue;
+    if(h3<.62){ const w=3+Math.floor(h4*4); g.globalAlpha=f*.2; g.fillStyle="#8fa4d0"; g.fillRect(Math.round(x),Math.round(y),w,1); }      // 像素雪紋：淡藍短橫線＋上緣白邊
+    if(h5<.22){ const ph=h3*6.28+h1*3, b=Math.max(0,Math.sin(t*1.1+ph)), cx2=Math.round(x+h4*8), cy2=Math.round(y+3);      // 反光顆粒：一閃一閃（亮度隨時間起伏），亮時變小十字、最亮時十字拉長
+      if(b>.08){ g.globalAlpha=f*Math.min(1,b*1.4); g.fillStyle="#fff"; g.fillRect(cx2,cy2,1,1);
+        if(b>.35){ g.globalAlpha=f*Math.min(1,(b-.2)*1.3); g.fillStyle="#a9bde6"; g.fillRect(cx2-1,cy2,1,1); g.fillRect(cx2+1,cy2,1,1); g.fillRect(cx2,cy2-1,1,1); g.fillRect(cx2,cy2+1,1,1); }
+        if(b>.8){ g.globalAlpha=f*(b-.6)*2; g.fillStyle="#fff"; g.fillRect(cx2-2,cy2,1,1); g.fillRect(cx2+2,cy2,1,1); g.fillRect(cx2,cy2-2,1,1); g.fillRect(cx2,cy2+2,1,1); } } }
+  }
+  g.restore();
+}
+function gsnSledTrack(g,sx){      // 雪橇滑過留下兩道痕跡（淡藍凹線＋下緣白邊），從雪橇現在的位置往右一直拖到畫面外，之後一直留著
+  g.save(); g.imageSmoothingEnabled=false;
+  for(const yy of [-22,-17]) for(let x=Math.round(sx)-12; x<600; x+=1){ if(((x/11)|0)%5===4) continue; g.globalAlpha=.55; g.fillStyle="#98acd4"; g.fillRect(x,yy,1,1); g.globalAlpha=.9; g.fillStyle="#fff"; g.fillRect(x,yy+1,1,1); }
+  g.restore();
+}
 function gsnScene(g,t){
   gsnInit(); const P=gsnPose(t), A=P.A, B=P.B, TH=GSNL.TH, S=GSNS, L=[];
+  L.push({y:-1000,f:()=>gsnSnowTex(g,t)});      // 雪地紋理（最底層）
   /* 背景：雪屋（遊戲裡那一間，位置一樣）＋聖誕樹與禮物 */
   L.push({y:-999,f:()=>{
     for(const [x,y] of [[200,-120],[340,-150],[228,-58],[352,-92],[180,-84],[386,-18],[170,-8],[300,14]]) galSpark(g,x,y,"#fff",.55+.45*Math.abs(Math.sin(t*2+x)));
     const props=[      // 背景擺設：照 y（越下面越前面）排序，前面的東西不會被後面的蓋住
       {y:-141.6,f:()=>gsnIgloo(g,ri(7.3*32+16),ri(-5.3*32+28),t)},
-      {y:-184,f:()=>{ drawWhiteTree(g,340,-184,1); gsnWLights(g,340,-184,1,t); }},
-      {y:-128,f:()=>{ drawWhiteTree(g,346,-128,0); gsnWLights(g,346,-128,0,t); }},      // 遊戲裡雪地的白色樹（下面那棵在前面）
+      {y:-184,f:()=>{ gsnWTree(g,332,-184,1); gsnWLights(g,332,-181,1,t); }},
+      {y:-128,f:()=>{ gsnWTree(g,342,-128,0); gsnWLights(g,342,-125,0,t); }},
+      {y:-152,f:()=>{ gsnWTree(g,376,-152,0,"wtO"); gsnWLights(g,376,-149,0,t+1.3); }},      // 兩棵白樹之間右邊：橘色蝴蝶結
+      {y:-152,f:()=>{ gsnWTree(g,182,-152,1,"wtL"); gsnWLights(g,182,-149,1,t+2.1); }},      // 聖誕樹左後方：水藍色蝴蝶結
+      {y:-184,f:()=>{ gsnWTree(g,234,-184,0,"wtO"); gsnWLights(g,234,-181,0,t+.7); }},      // 雪屋後方：橘色蝴蝶結      // 遊戲裡雪地的白色樹（下面那棵在前面）
       {y:-122,f:()=>drawSnowLamp(g,334,-118)}, {y:-102,f:()=>drawSnowLamp(g,350,-100)},      // 雪燈（跟遊戲一樣）
       {y:-122,f:()=>gsnBigTree(g,206,-122,t)},      // 唯一的聖誕樹（放大 1.3 倍）
-      {y:-126,f:()=>gsnCane(g,298,-130,1)}, {y:-112,f:()=>gsnCane(g,314,-110,1)},
-      {y:-130,f:()=>gsnBauble(g,238,-130,"#ff5a6e","#ff8a98")}, {y:-127,f:()=>gsnBauble(g,256,-127,"#6ab7ff","#9fd0ff")},
-      {y:-168,f:()=>gsnBigHouse(g,293,-176,t)}, {y:-158,f:()=>gsnGMan(g,294,-165,1,true)}, {y:-90,f:()=>gsnGMan(g,332,-88,0)}, {y:-84,f:()=>gsnGMan(g,354,-80,2)},
-      {y:-110,f:()=>{ ESH(g,194,-109,11,3); qpPic(g,"gift",193,-110); }}, {y:-108,f:()=>{ ESH(g,220,-107,11,3); qpPic(g,"giftB",219,-108); }}];      // 樹下兩個她畫的禮物（一藍一粉）
+      {y:-126,f:()=>gsnCane(g,298,-130,1,1)}, {y:-112,f:()=>gsnCane(g,314,-110,1)},
+      {y:-130,f:()=>gsnBauble(g,238,-130,"#ff5a6e","#ff8a98")}, {y:-127,f:()=>gsnBauble(g,262,-127,"#6ab7ff","#9fd0ff")},
+      {y:-168,f:()=>gsnBigHouse(g,285,-176,t)}, {y:-158,f:()=>gsnGMan(g,298,-165,1,true)}, {y:-90,f:()=>gsnGMan(g,332,-88,0)}, {y:-84,f:()=>gsnGMan(g,354,-80,2)},
+      {y:-110,f:()=>{ ESH(g,194,-111,11,2); qpPic(g,"gift",193,-110); }}, {y:-108,f:()=>{ ESH(g,220,-109,11,2); qpPic(g,"giftB",219,-108); }}];      // 樹下兩個她畫的禮物（一藍一粉）
     props.sort((p,q)=>p.y-q.y); for(const o of props) o.f();
   } });
   /* 地上：滾雪球的痕跡、雪天使 */
@@ -8541,7 +8664,7 @@ function gsnScene(g,t){
       if(P.impH) g.drawImage(GSN.heart.cv,ri((GSNAP[0][0]+GSNAP[1][0])/2)-GSN.heart.ox,ri(GSNAP[0][1])-GSN.heart.oy); g.restore(); }
     if(t>=TH){ const e=gcl((t-TH)/.5,0,1), k=1-Math.pow(1-e,2), px=ri(S[0]), gy=ri(S[1]);      // 撞碎的雪塊
       for(const [dx,dy,r] of [[-10,0,5],[8,2,4],[0,4,6],[-3,-3,3],[13,-2,3]]) drawBigBall(g,px+ri(dx*(.4+k*1.3)),gy+ri(dy*k)-ri(Math.sin(k*Math.PI)*8),r); } }});
-  if(P.man){ const px=ri(S[0]), gy=ri(S[1]); L.push({y:S[1],f:()=>{ ESH(g,px+5,gy-2,27,6); if(!gsnArtDraw(g,"snow",px-24,gy-68)){ g.drawImage(GSN.img,px-39,gy-88); gsnHat(g,px-3,gy-88+33,t); } } }); }
+  if(P.man){ const px=ri(S[0]), gy=ri(S[1]); L.push({y:S[1],f:()=>{ ESH(g,px+5,gy-2,27,6); if(!gsnArtDraw(g,"snow",px-24,gy-68,1,0,t)){ g.drawImage(GSN.img,px-39,gy-88); gsnHat(g,px-3,gy-88+33,t); } } }); }
   if(P.ballA) L.push({y:P.ballA.y+.02,f:()=>drawBigBall(g,ri(P.ballA.x),ri(P.ballA.y),Math.round(P.ballA.r))});
   if(P.ballB&&P.ballB.lift>0) L.push({y:P.ballB.y-.6,f:()=>{ const q=P.ballB, lf=ri(q.lift), k=Math.max(.55,1-lf/70); ESH(g,ri(q.x)+15,ri(q.y)+3,Math.round((q.r+2)*k*.8),Math.max(2,Math.round(q.r*.35*k))); }});      // 舉起雪球：地上留一個小一點的影子（偏右、在小精靈底下，看得到）
   if(P.ballB) L.push({y:P.ballB.y+.02+(P.ballB.lift?.5:0),f:()=>{ const q=P.ballB, lf=ri(q.lift||0), px=ri(q.x), gy=ri(q.y)-lf, cl=(v)=>Math.max(0,Math.min(1,v));
@@ -8549,7 +8672,7 @@ function gsnScene(g,t){
       const ah=cl(1-Math.abs(px+5.76-B.x)/12); if(ah>0){ g.save(); g.globalCompositeOperation="multiply"; g.globalAlpha=ah; E(g,"#9aa6cc",ri(B.x),gy+2,8,3); g.restore(); }
       const A0=P.ballA, ab=cl(1-Math.hypot(px-A0.x,q.y-A0.y)/26); if(ab>0){ g.save(); g.beginPath(); g.arc(A0.x,A0.y-A0.r,A0.r,0,Math.PI*2); g.clip(); g.globalCompositeOperation="multiply"; g.globalAlpha=ab; E(g,"#8fa3d4",px,gy+2,10,4); g.restore(); } }
     drawBigBall(g,px,gy,Math.round(q.r),lf); }});
-  L.push({y:-106,f:()=>drawFire(g,ri(7.95*32+16),ri(-4*32+22))});
+  L.push({y:-106,f:()=>gsnFire(g,ri(7.95*32+16),ri(-4*32+22),t)});
   GSNC.forEach((c,i)=>L.push({y:c[1]-9.6,f:()=>gsnCush(g,ri(c[0]),ri(c[1]+3),i?["#8094db","#6577c2"]:["#cc7186","#b25a70"])}));
   /* 兩隻烤棉花糖／喝熱飲的 */
   const MA=[["#63c3ff","#8fd6ff","#5772ad","#5090cf"],["#ff9761","#ffb68f","#965040","#c2603a"]];
@@ -8563,14 +8686,15 @@ function gsnScene(g,t){
   /* 雪橇（撞雪人那一下） */
   const sx0=t<GSNL.SLED0?540:(t<TH?298+260*(TH-t):298+3*Math.sin(gcl((t-TH)/.35,0,1)*Math.PI)), py=-26;      // 雪橇快速滑進來（260px/秒），前面拉的那隻在 TH 那一刻碰到雪人
   const moving0=t<TH;
+  if(t>=GSNL.SLED0) L.push({y:-999.5,f:()=>gsnSledTrack(g,sx0)});      // 雪橇痕跡（在紋理上、其他東西下）
   if(t>=GSNL.SLED0){
     const moving=t<TH, SC=[GSN.C,GSN.D], PL=[{x:sx0-52,y:-26,id:3.3,sh:GSN.D}];      // 藍色那隻在前面拉
     const rd={x:sx0,y:-26,hop:moving?Math.abs(Math.sin(t*12))*1.6:0};      // 紅色那隻坐在雪橇上
-    L.push({y:-26,f:()=>{ const px=ri(sx0); g.save(); g.translate(px,0); g.scale(-1,1); drawSled(g,0,py); g.restore();
+    L.push({y:-26,f:()=>{ const px=ri(sx0); g.save(); g.translate(px,0); g.scale(-1,1); { const o=ESH; ESH=(gg,a,b,rx,ry)=>o(gg,a-6,b-1,rx+4,Math.max(1,ry-2)); try{ drawSled(g,0,py); } finally { ESH=o; } } g.restore();
       for(const pl of PL){ const hx=ri(pl.x)+8, hy=ri(pl.y)-9; g.strokeStyle="#e8d9a8"; g.lineWidth=1; g.beginPath(); g.moveTo(px-21,py-1); g.lineTo(hx,hy); g.stroke(); }
       if(moving){ for(let i=0;i<4;i++){ const ln=10+((t*40+i*13)%12)+4, yy=py-14+i*7+((i*5)%3), x0=px+26+((t*70+i*21)%18); R(g,i%2?"#4f86d6":"#6f9fe0",x0,yy,ln,1); } } }});
     PL.forEach(pl=>L.push({y:pl.y+.04,f:()=>{ const fy=gsnSp(g,pl.sh,pl.x,pl.y,1,t,pl.id,{walk:moving?1:0,hop:moving?Math.abs(Math.sin(t*14))*2:0,shake:t>=TH&&t<TH+.4});}}));
-    L.push({y:-25.9,f:()=>{ gsnSp(g,GSN.C,rd.x,-20,1,t,2.2,{walk:0,lift:8,hop:rd.hop-(t>=TH&&t<TH+.4&&Math.floor(t*30)%2?1:0),shake:t>=TH&&t<TH+.4}); }});
+    L.push({y:-25.9,f:()=>{ gsnSp(g,GSN.C,rd.x,-20,1,t,2.2,{shdFlat:2,walk:0,lift:8,hop:rd.hop-(t>=TH&&t<TH+.4&&Math.floor(t*30)%2?1:0),shake:t>=TH&&t<TH+.4}); }});
   }
   L.sort((p,q)=>p.y-q.y); for(const it of L) it.f();
   /* 汗滴、對話、小亮點 */
@@ -8615,16 +8739,17 @@ const GEND=(()=>{ const SEQ=[[0],[1],[2],[3],[0,1],[2,3],[0,1,2,3],[0,1,2,3],[0,
   const BUB=[...HB,[0,"ち♪",IC0+.05,1.1],[1,"み♪",IC0+.25,1.1],[2,"ち！",IC0+.45,1.1],[3,"み！",IC0+.65,1.1],
     [3,"みー♪",EX0+.15,1.3],[2,"ちー♪",EX0+.35,1.3],[1,"み♡",EX0+.6,1.3],[0,"ち♡",EX0+.85,1.3],[3,"みっ！",EX0+1.7,1.1],[1,"ちみ♪",EX0+1.95,1.1]];
   return {SEQ,WK0,SP0,SP1,CH0,NC,HL,TS0,SL,IC0,ICN,EX0,XN,XH,BUB}; })();
-const PKD=(()=>{ const P0=GEND.EX0+3*.15+GEND.XN*GEND.XH+.5, IN=.4, GAP=.8, HT=P0+3*GAP+1.6, R0=HT+2.2, OUT=.35, RG=.2;      // 後續劇情：四隻離開畫面後 1 秒，從右側一隻一隻探出頭（右下往上疊羅漢、微微傾斜、各叫一聲），停一下再縮回去
-  return {P0,IN,GAP,HT,R0,OUT,RG,END:R0+3*RG+OUT, Y:[215,190,165,140], HB:[[0,"ち♡"],[1,"み♡"],[2,"ち♡"],[3,"み♡"]], TILT:[-.2,-.11,-.24,-.15], BUB:[[0,"ち♪",.25],[1,"み♪",.25],[2,"ち！",.25],[3,"み♡",.25]]}; })();
-GSNL.LOOP=Math.round((GSNL.END+PKD.END+2.2+2)*10)/10;      // 整圈拉長到探頭劇情結束後（結尾淡成雪白再接開頭）
+const PKD=(()=>{ const P0=GEND.EX0+3*.15+GEND.XN*GEND.XH+.5, IN=.4, GAP=.8, HT=P0+3*GAP+2.5, R0=HT+2.2, OUT=.35, RG=.2;      // 後續劇情：四隻離開畫面後 1 秒，從右側一隻一隻探出頭（右下往上疊羅漢、微微傾斜、各叫一聲），停一下再縮回去
+  return {P0,IN,GAP,HT,R0,OUT,RG,END:R0+3*RG+OUT, Y:[215,190,165,140], HB:[[0,"ち♡"],[1,"み♡"],[2,"ち♡"],[3,"み♡"]], TILT:[-.2,-.11,-.24,-.15], BUB:[[0,"ち♪",.25],[1,"み♪",.25],[2,"ち！",.25],[3,"！",1.5]]}; })();
+GSNL.LOOP=Math.round((GSNL.END+PKD.END+2.2+4)*10)/10;      // 整圈拉長到探頭劇情結束後（結尾淡成雪白再接開頭）
 function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；四隻小精靈原地跳跳（陰影），頭上是紅藍漸層圓體 MERRY CHRISTMAS
   g.save(); g.globalAlpha=al; g.fillStyle="#fff"; g.fillRect(0,0,GW,GH+GSNWM);
   const pop=k=>gcl((e-.3-k*.15)/.4,0,1);
   for(let i=0;i<99;i++){ const cxI=i%9, cyI=(i/9)|0, rr=(a,b)=>{ const v=Math.sin(i*a+b)*43758.5; return v-Math.floor(v); };      // 格子＋小抖動＝平均分布（滿版置中，不避開文字）
-    const x=cxI*22.2+11.2+(rr(78.2,1.3)-.5)*8, y=cyI*22+11+(rr(39.3,2.7)-.5)*8;
-    const r=.9, u=pop(i*.06%1); g.globalAlpha=al*u*(.8+.2*Math.sin(e*2+i)); g.fillStyle=i%2?"#5590E2":"#F46A4F"; g.beginPath(); g.arc(x,y+Math.sin(e*1.3+i)*1.2,r,0,7); g.fill(); }
+    if((cyI&1)&&cxI===8) continue; const x=cxI*22.2+11.2+((cyI&1)?11.1:0), y=cyI*22+11;
+    const r=.9, u=pop(i*.06%1); g.globalAlpha=al*u*(.8+.2*Math.sin(e*2+i)); g.fillStyle=i%2?"#5590E2":"#F46A4F"; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
   g.globalAlpha=al; g.lineCap="round"; g.lineJoin="round";
+  { const sx=100, sgy=164; E(g,"#dfe5f2",sx+1,sgy,21,3); if(!gsnArtDraw(g,"snow",sx-24,sgy-68,1,0,e)){ } }      // 結尾加上雪人（在小精靈後面一點點；圍巾尾巴照樣飄）
   const word=(s,y,hgt,k,lw,gap)=>{ const wd0=hgt*.72, WM=c=>c==="I"?.35:1, tot=[...s].reduce((a,c)=>a+wd0*WM(c),0)+(s.length-1)*gap; let x=GW/2-tot/2;
     [...s].forEach((c,i)=>{ const wd=wd0*WM(c), u=pop(k+i*.06), cx=x+wd/2, cy=y+gsnWob(i,5)*1.6+(1-u)*5;
       g.save(); g.globalAlpha=al*u; g.translate(cx,cy); g.rotate(gsnWob(i,3)*.14);
@@ -8636,36 +8761,38 @@ function gsnEndCard(g,e,al){      // 結尾：白底＋紅藍交錯的圓點；�
   const word2=(s,y,px,k,gap)=>{ g.save(); g.font=px+"px "+NPF+",cursive"; g.textAlign="center"; g.textBaseline="middle"; const ws=[...s].map(c=>g.measureText(c).width), tot=ws.reduce((a,b)=>a+b,0)+(s.length-1)*gap; let x=GW/2-tot/2;
     [...s].forEach((c,i)=>{ const u=pop(k+i*.06), cx=x+ws[i]/2, cy=y+gsnWob(i,5)*1.2+(1-u)*5; g.save(); g.globalAlpha=al*u; g.translate(cx,cy); g.rotate(gsnWob(i,3)*.1); const gr=g.createLinearGradient(GW/2-tot/2-cx,0,GW/2+tot/2-cx,0); gr.addColorStop(0,"#5590E2"); gr.addColorStop(.5,"#a98ab8"); gr.addColorStop(1,"#F46A4F"); g.fillStyle=gr; g.fillText(c,0,0); g.strokeStyle=gr; g.lineWidth=1; g.lineJoin="round"; g.strokeText(c,0,0); g.restore(); x+=ws[i]+gap; }); g.restore(); };
   if(npOk){ g.save(); g.font="46px "+NPF+",cursive"; const w46=[..."CHRISTMAS"].reduce((a,c)=>a+g.measureText(c).width,0)+8*3; g.restore(); const px=Math.min(46,46*150/w46)*.85;      // 兩行同大小；最寬的 CHRISTMAS 不超過 150 寬
-    word2("MERRY",67,px,0,3); word2("CHRISTMAS",67+px,px,1,3); }      // 字體：Dokdo（Google Fonts）；兩行一樣大；沒載入時用下面的手寫線條版
+    word2("MERRY",61,px,0,3); word2("CHRISTMAS",61+px,px,1,3); }      // 字體：Dokdo（Google Fonts）；兩行一樣大；沒載入時用下面的手寫線條版
   else { word("MERRY",62,26,0,3.4,6); word("CHRISTMAS",98,16,1,2.6,4); }
   // 結尾流程：四隻手牽手從左邊慢慢走進來（貓腳印）→ 到中間分開走到各自定點 → 短短亂跳 → 停 1 秒 → 輪流跳 → 停一下 → 亂跳著往右離開（貓腳印）
-  const SH=[GSN.A,GSN.B,GSN.D,GSN.C], XS=[34,78,122,166], OFF=[-48,-16,16,48], {SEQ,WK0,SP0,SP1,CH0,NC,HL,TS0,SL,IC0,ICN,EX0,XN,XH}=GEND;
+  const EY=166, SH=[GSN.A,GSN.B,GSN.D,GSN.C], XS=[34,78,122,166], OFF=[-48,-16,16,48], {SEQ,WK0,SP0,SP1,CH0,NC,HL,TS0,SL,IC0,ICN,EX0,XN,XH}=GEND;
   const rnd=(i,k)=>{ const v=Math.sin(i*127.1+k*311.7)*43758.5453; return v-Math.floor(v); };
-  const chp=(i,j)=>j<=0||j>=NC?[XS[i],160]:[XS[i]+(rnd(i,j)-.5)*20,160+(rnd(i+9,j)-.5)*5];
-  const icp=(i,j)=>j<=0||j>=ICN?[XS[i],160]:[XS[i]+(rnd(i+5,j)-.5)*20,160+(rnd(i+14,j)-.5)*5];
-  const st=(i,e)=>{ let x=XS[i], y=160, hop=0, walk=0, face=1, hand=0;
+  const chp=(i,j)=>j<=0||j>=NC?[XS[i],EY]:[XS[i]+(rnd(i,j)-.5)*20,EY+(rnd(i+9,j)-.5)*5];
+  const icp=(i,j)=>j<=0||j>=ICN?[XS[i],EY]:[XS[i]+(rnd(i+5,j)-.5)*20,EY+(rnd(i+14,j)-.5)*5];
+  const st=(i,e)=>{ let x=XS[i], y=EY, hop=0, walk=0, face=1, hand=0;
     if(e<SP0){ const u=gcl((e-WK0)/(SP0-WK0),0,1); x=glp(-62,100,gsm(u))+OFF[i]; walk=u>0?1:0; face=-1; hand=1; }
     else if(e<SP1){ const u=gsm((e-SP0)/(SP1-SP0)); x=glp(100+OFF[i],XS[i],u); walk=u<1?1:0; face=XS[i]>100+OFF[i]?-1:1; hand=1-u; }
     else if(e<TS0-1.0){ const k=Math.floor((e-CH0)/HL), u=(e-CH0)/HL-k; if(k>=0&&k<NC){ const p0=chp(i,k), p1=chp(i,k+1), m=u; x=glp(p0[0],p1[0],m); y=glp(p0[1],p1[1],m); hop=gHop(u,10); face=p1[0]>p0[0]?-1:1; } }
     else if(e<IC0){ SEQ.forEach((grp,k)=>{ if(grp.includes(i)){ const u=(e-TS0-k*SL)/SL; if(u>0&&u<1) hop=Math.max(hop,gHop(u,14)); } }); }
     else if(e<EX0){ const k=Math.floor((e-IC0)/HL), u=(e-IC0)/HL-k; if(k>=0&&k<ICN){ const p0=icp(i,k), p1=icp(i,k+1); x=glp(p0[0],p1[0],u); y=glp(p0[1],p1[1],u); hop=gHop(u,10); face=p1[0]>p0[0]?-1:1; } }      // 離開前：原地亂跳 3 下
-    else { const d=(3-i)*.15, e2=e-EX0-d; if(e2>0){ const k=Math.floor(e2/XH), u=e2/XH-k, X1=250; if(k<XN){ const xa=glp(XS[i],X1,k/XN), xb=glp(XS[i],X1,(k+1)/XN), ya=160+(k?(rnd(i+3,k)-.5)*6:0), yb=160+((rnd(i+3,k+1)-.5)*6); x=glp(xa,xb,u); y=glp(ya,yb,u); hop=gHop(u,12); face=-1; } else { x=X1; } } }
-    return {x,y,hop,walk,face,hand}; };
+    else { const d=(3-i)*.15, e2=e-EX0-d; if(e2>0){ const k=Math.floor(e2/XH), u=e2/XH-k, X1=250; if(k<XN){ const xa=glp(XS[i],X1,k/XN), xb=glp(XS[i],X1,(k+1)/XN), ya=EY+(k?(rnd(i+3,k)-.5)*6:0), yb=EY+((rnd(i+3,k+1)-.5)*6); x=glp(xa,xb,u); y=glp(ya,yb,u); hop=gHop(u,12); face=-1; } else { x=X1; } } }
+    let back=0; if(e>=IC0&&e<EX0){ const k=Math.floor((e-IC0)/HL); if(k>=0&&k<ICN&&(k+i)%3===1) back=1; }      /* 原地亂跳：每隻有幾下背對（錯開） */
+    return {x,y,hop,walk,face,hand,back}; };
   const paws=[]; SH.forEach((sh,i)=>{ for(let tk=WK0+.1; tk<Math.min(e,SP1); tk+=.34){ const a=st(i,tk), b=st(i,tk+.05); if(!a.walk||a.x<-8) continue; paws.push([a.x,a.y+1+((Math.floor(tk/.34)+i)%2?2.2:-2.2),b.x>=a.x?0:Math.PI,tk]); }
-    for(let k=0;k<XN;k++){ const tl=EX0+(3-i)*.15+(k+1)*XH; if(tl<=e&&k<XN-1){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } } });
+    for(let k=0;k<XN;k++){ const tl=EX0+(3-i)*.15+(k+1)*XH; if(tl<=e&&k<XN-1){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+2+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } } });
   SH.forEach((sh,i)=>{ for(let k=0;k<NC;k++){ const tl=CH0+(k+1)*HL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } }
-    for(let k=0;k<ICN;k++){ const tl=IC0+(k+1)*HL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),a.face===-1?0:Math.PI,tl]); } }
-    SEQ.forEach((grp,k)=>{ if(grp.includes(i)){ const tl=TS0+(k+1)*SL; if(tl<=e){ const a=st(i,tl-.01); if(k%3!==2) paws.push([a.x,a.y+5+(k%2?2.5:-2.5),XS[i]>100+OFF[i]?0:Math.PI,tl]); } } }); });
+    const dn=(a,k,sd,tl)=>paws.push([a.x+(k%2?2.4:-2.4),a.y+0,(a.back?-Math.PI/2:Math.PI/2)+(rnd(i+20,k*3+sd)-.5)*.75,tl]);      // 輪流跳／亂跳：每跳一下落地就留一個腳印，趾頭朝下（±20° 內隨機歪一點）
+    for(let k=0;k<ICN;k++){ const tl=IC0+(k+1)*HL; if(tl<=e){ const a=st(i,tl-.01); dn(a,k,1,tl); } }
+    SEQ.forEach((grp,k)=>{ if(grp.includes(i)){ const tl=TS0+(k+1)*SL; if(tl<=e){ const a=st(i,tl-.01); dn(a,k,2,tl); } } }); });
   { g.globalAlpha=al; for(let i=0;i<4;i++){ const a=st(i,e); if(a.x<-30||a.x>235) continue; E(g,"#dfe5f2",ri(a.x)+1,ri(a.y)+2,11,3); } }      // 影子（淡藍灰，白底上不會變黃）先畫，腳印畫在影子上面，小精靈再蓋在最上面
   paws.forEach(([x,y,ang,tk])=>{ const ag=e-tk; if(ag>=0&&ag<2.8) drawPaw(g,x,y,ang,Math.max(0,1-ag/2.8)*al,.66); });
   g.globalAlpha=al;
   const S4=SH.map((sh,i)=>st(i,e));
-  S4.forEach((a,i)=>{ if(a.x<-30||a.x>235) return; gsnSp(g,SH[i],a.x,a.y,a.face,e,i*1.7,{hop:a.hop,walk:a.walk,endShd:1}); });
+  S4.forEach((a,i)=>{ if(a.x<-30||a.x>235) return; gsnSp(g,SH[i],a.x,a.y,a.face,e,i*1.7,{hop:a.hop,walk:a.walk,endShd:1,back:a.back}); });
   { const P=PKD, ez=u=>{ u=gcl(u,0,1); return u*u*(3-2*u); }, pk=[];      // 探頭：離畫面右緣 9px 的位置，身體大半在畫面外，傾斜；下面的蓋在上面的前面
     for(let i=3;i>=0;i--){ const ti=P.P0+i*P.GAP; if(e<ti) continue; const off=(1-ez((e-ti)/P.IN))+ez((e-(P.R0+(3-i)*P.RG))/P.OUT); if(off>=1) continue;
-      const px=GW-9+off*30, py=P.Y[i]+Math.sin(e*4+i*1.3)*.6; g.save(); g.translate(Math.round(px),Math.round(py)); g.rotate(P.TILT[i]); gsnSp(g,SH[i],0,0,1,e,i*1.7,{hop:0,walk:0,endShd:1}); g.restore(); pk.push([i,px,py]); }
+      const px=GW-9+off*30, py=P.Y[i]+Math.sin(e*4+i*1.3)*.6; g.save(); g.translate(Math.round(px),Math.round(py)); g.rotate(P.TILT[i]); let bk=0, hp=0; if(i===3){ const ea=e-ti; bk=ea<1.5?1:0; const uu=(ea-1.5)/.25; if(uu>0&&uu<1) hp=Math.round(4*Math.sin(uu*Math.PI)); }      /* 最上面那隻：先背對探頭，驚覺轉錯邊（小跳＋！），再轉回正面 */ gsnSp(g,SH[i],0,0,1,e,i*1.7,{hop:hp,walk:0,endShd:1,back:bk}); g.restore(); pk.push([i,px,py]); }
     for(const [i] of P.HB){ const ts=P.HT+i*.07, a=pk.find(q=>q[0]===i); if(e<ts||e>=ts+1.6||!a) continue; galSay(g,"♡",GW-34,ri(a[2])-30,8.6,e-ts,1.6); }      // 四隻一起冒愛心叫聲（氣泡裡是愛心）
-    for(const [i,tx,t0] of P.BUB){ const ts=P.P0+i*P.GAP+t0, a=pk.find(q=>q[0]===i); if(e<ts||e>=ts+1.3||!a) continue; galSay(g,tx,GW-34,ri(a[2])-30,8.6,e-ts,1.3); } }
+    for(const [i,tx,t0] of P.BUB){ const ts=P.P0+i*P.GAP+t0, a=pk.find(q=>q[0]===i); const du=tx==="！"?.6:1.3; if(e<ts||e>=ts+du||!a) continue; galSay(g,tx,GW-34,ri(a[2])-30,8.6,e-ts,du); } }
   for(const [i,tx,t0,du] of GEND.BUB){ if(e<t0||e>=t0+du) continue; const a=S4[i]; if(a.x<-10||a.x>228) continue; galSay(g,tx,ri(a.x),ri(a.y)-ri(a.hop||0)-46,8.6,e-t0,du); }      // 亂跳／離開時的叫聲氣泡
   g.restore();
 }
@@ -8684,83 +8811,340 @@ function galSnowDraw(g){
   g.save(); g.fillStyle="#9aa6bf"; g.font="7px 'Noto Sans TC',system-ui,sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("@nonbiriiii0204",GW/2,GH+GSNWM/2+.5); g.restore();
 }
 /* ───── 畫廊 第 2 張：泡溫泉（遊戲裡溫泉那一區：池子、老虎、三隻小精靈、旁邊落雪的松樹、背後的小攤位） ───── */
-const GSPW={W:264,H:276,SC:2,VX:396,VY:-266}, GSPL={TS:1.0,LOOP:32.0,SP:64,OUT:[3.0,9.0,15.0],MEM:[2,3,1],SLOT:[2,1,0],FOOD:["man","straw","orange"],      // 順序：先泡著 → 一隻一隻上岸去攤位吃 → 走去橘子木桶把橘子放頭上 → 走回溫泉泡
-  BYP:[[604,-170],[622,-100],[612,-48]],IORD:[1,2,3],S0:[[480,-22],[506,-10],[570,-20]],F0:[-1,-1,1],PK:[1.8,3.1,4.4],EN:[5.4,6.6,7.8]};      // IORD＝GSPQ 的哪一隻（照順序）、S0＝站位、PK＝放橘子的時間、EN＝開始走進溫泉的時間      // MEM＝GSPQ 的哪一隻；SLOT＝排在攤位前的第幾格（0 最左、2 最靠攤位）
-let GSPQ=null, GSPC=null;
+const GSPW={W:150,H:156,SC:4}, GSPL={TS:0,LOOP:156.2,SP:34,ED:[3.4,2.8,3.6],MEM:[2,3,1],SLOT:[2,1,0],FOOD:["man","straw","orange"],      // 順序：先泡著 → 一隻一隻上岸抖水 → 三隻一起去攤位、一隻一隻吃 → 吃完一起繞過松樹去橘子木桶 → 一隻一隻走回溫泉泡 → 鏡頭右移：打雪仗那兩隻先去滑雪橇一圈、再堆雪堆打雪仗 → 快速回來看被打到的三隻
+  BRL:[318,-206],S0:[[318,-176],[350,-194],[290,-192]],F0:[1,1,1],      /* BAR＝橘子桶（畫廊專用位置：溫泉左上）；S0＝三隻在桶子旁拿橘子的位置（依 plan：n2 前面、n3 右、n1 左） */
+  WAY:[[[476,-100]],[],[[476,-100]]],EXO:[1,0,2], EV:[[],[],[[490,-50]]],      // WAY＝上岸時繞過老虎／雪豹的路點；EV＝走回溫泉時繞開池裡其他人的路點
+  FX:[655,725],FY:-62,PX:[612,774],SLP:[[682,-150],[652,-188],[580,-192],[500,-190],[420,-186],[360,-165],[336,-110],[350,-52],[410,-14],[480,8],[560,10],[630,-6],[672,-55],[676,-108]],SLLAPS:2,PARK:[748,-172],SHX:[[520,-178],null,null],      // FX/FY＝打雪仗兩隻的起點（0＝左邊紅色、1＝右邊藍色）；PX＝兩邊雪堆；SLC/SLRX/SLRY＝雪橇繞一圈的橢圓
+  POOL:[476,-100,1],STALL:[535,-232,.75],BAR:[560,-60,1],FIGHT:[688,-80,.75]};      // MEM＝GSPQ 的哪一隻；SLOT＝排在攤位前的第幾格；ED＝每隻吃的時間
+let GSPQ=null, GSPC=null, GSPPL=null, GSPT=null;
 function gspInit(){
   if(GSPQ) return GSPQ; const s1=snSheet(/ちびちみご/), s2=snSheet(/ちびちみゆ/), s3=mkSheet(ART.sp03spring,null); if(s3) s3.k=1; if(!s1||!s2) return null;
   const mk=(kind,px,fy,sh,ring)=>({kind,sh,ring,px,fy,x:(px-16)/32,y:(fy-28)/32,size:32,ph:kind.length*1.7+px*.01,orange:true,face:1,gx:0,gy:0});
-  GSPQ=[mk("tiger",422.8,-97.6,null,"#e0524a"),mk("n1",447,-72,s1,"#f08aa8"),mk("n2",505.2,-72,s2,"#7aa0ff"),mk("n3",476,-96,s3,"#ff6a2e"),mk("leo",524,-96,null,"#ffd34d")]; return GSPQ;
+  const bkOf=re=>{ const d=DATA.find(d=>d.type==="spirit"&&re.test(d.name)&&d.size===32)||DATA.find(d=>d.type==="spirit"&&re.test(d.name)); const b=d?mkBack(d):null; if(b) b.k=Math.min(1,(d.size||48)/48); return b; };      /* 圖鑑的背面圖（ちびちみご／ちびちみゆ／ちびめかくし 32） */
+  GSPQ=[mk("tiger",422.8,-97.6,null,"#e0524a"),mk("n1",447,-72,s1,"#f08aa8"),mk("n2",505.2,-72,s2,"#7aa0ff"),mk("n3",476,-96,s3,"#ff6a2e"),mk("leo",524,-96,null,"#ffd34d")]; GSPQ[1].shB=bkOf(/ちびちみご/); GSPQ[2].shB=bkOf(/ちびちみゆ/); GSPQ[3].shB=bkOf(/ちびめかくし/); return GSPQ;
 }
-function gspPlan(i){      // 第 i 位（0,1,2）出門買東西的行程：各階段的時間點與走的路
-  const L=GSPL, o=GSPQ[L.MEM[i]], T0=L.OUT[i], sl=L.SLOT[i], bx=o.px, by=o.fy, sx=GZ.x*32+16-28, sy=(GZ.yf+.6)*32+28, ik=i, s0=L.S0[i], f0=L.F0[i];
-  let ex=sx, ey=sy; { const n=60; for(let k=1;k<=n;k++){ const x=bx+(sx-bx)*k/n, y=by+(sy-by)*k/n, u=(x-SPG.cx)/(SPG.A+20), v=(y-SPG.cy)/(SPG.B+20); if(u*u+v*v>=1){ ex=x; ey=y; break; } } }
-  const L1=Math.hypot(ex-bx,ey-by), L2=Math.hypot(sx-ex,sy-ey), sp=L.SP, a1=T0+L1/sp, a2=a1+1.1, a3=a2+L2/sp, a4=a3+.5, a5=a4, a6=a5+.3, a7=a6+2.4, a8=a7+1.3;      // 到攤位：停一下就直接拿起來吃（不再有食物飛過來／放在檯面）
-  const pts=[[sx,sy],...GSPL.BYP,s0]; let Lb=0; for(let k=1;k<pts.length;k++) Lb+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);      // 去木桶的路：從溫泉東邊繞過去，不穿過池水
-  const ab=a8+Lb/sp, pk=ab+.3, en=pk+.55+.6;      // 吃完 → 走去橘子木桶（ab 到）→ pk 起把橘子放到頭上 → en 起走回溫泉
-  let dI=Math.hypot(bx-s0[0],by-s0[1]); { const n=60; for(let k=1;k<=n;k++){ const x=s0[0]+(bx-s0[0])*k/n, y=s0[1]+(by-s0[1])*k/n, u=(x-SPG.cx)/(SPG.A+20), v=(y-SPG.cy)/(SPG.B+20); if(u*u+v*v<1){ dI=Math.hypot(x-s0[0],y-s0[1]); break; } } }
-  const ew=en+Math.hypot(bx-s0[0],by-s0[1])/sp, edT=en+dI/sp, a9=ew;      // ew＝走到池裡定位、edT＝踏進池水那一刻
-  return {o,i,T0,bx,by,ex,ey,sx,sy,L1,L2,a1,a2,a3,a4,a5,a6,a7,a8,a9,ab,pts,Lb,food:L.FOOD[i],ik,s0,f0,pk,en,ew,edT};
+function gspPoly(q,d){ for(let k=1;k<q.length;k++){ const l=Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]); if(d<=l||k===q.length-1){ const u=l?Math.min(1,d/l):1; return {x:q[k-1][0]+(q[k][0]-q[k-1][0])*u,y:q[k-1][1]+(q[k][1]-q[k-1][1])*u,dx:q[k][0]-q[k-1][0]}; } d-=l; } }
+function gspPolyL(q){ let s=0; for(let k=1;k<q.length;k++) s+=Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]); return s; }
+const GSPR=["d","d","h","f","d","h","d","f","h","h","d","f"];      // 每一顆的結果：d＝被躲開、h＝打中對方、f＝力道太大飛出畫面左邊（k=7、9、11 一路飛到溫泉打中人）
+function gspFl(k){ return GSPR[k]==="f"?.95:GSPR[k]==="h"?.45:.75; }
+function gspBuild(){      // 三隻的行程 + 整段的時間表（只算一次）
+  if(GSPPL) return GSPPL; if(!gspInit()) return null;
+  const L=GSPL, sp=L.SP, sx0=GZ.x*32+16-28, sy=(GZ.yf+.6)*32+28, ps=[], H=Math.hypot;
+  let tOut=6.8;      // 泡 6.8 秒後第一隻上岸；之後一隻一隻：上一隻抖完才輪到下一隻
+  for(const i of L.EXO){      // 出水池順序：中間那隻先出去，右邊那隻就能從中間的空位走出去，最後是左邊
+    const o=GSPQ[L.MEM[i]], T0=tOut, bx=o.px, by=o.fy, sx=sx0-(2-L.SLOT[i])*34, s0=L.S0[i], f0=L.F0[i], tx=sx+[10,0,-10][i], gp=[[bx,by],...L.WAY[i]];      // 上岸位置左右拉開、路線繞開老虎雪豹
+    let ex=tx, ey=sy; { const last=gp[gp.length-1], n=60; for(let k=1;k<=n;k++){ const x=last[0]+(tx-last[0])*k/n, y=last[1]+(sy-last[1])*k/n, u=(x-SPG.cx)/(SPG.A+20), v=(y-SPG.cy)/(SPG.B+20); if(u*u+v*v>=1){ ex=x; ey=y; break; } } }
+    gp.push([ex,ey]); if(L.SHX[i]){ gp.push(L.SHX[i]); ex=L.SHX[i][0]; ey=L.SHX[i][1]; }      // 最右邊那隻：再往左走一點才抖水（不被松樹擋）
+    const L1=gspPolyL(gp), a1=T0+L1/sp; ps[i]={o,i,T0,bx,by,ex,ey,sx,sy,gpts:gp,L1,a1,food:L.FOOD[i],ik:i,s0,f0,ed:L.ED[i]}; tOut=T0+1.7;      /* 下一隻不用等上一隻抖完：1.7 秒後就接著離開溫泉（交錯一點，不要太整齊） */
+  }
+  const a2=Math.max(...ps.map(p=>p.a1))+1.0+1.3;      // 三隻都上岸、抖完水、停一下才一起出發
+  ps.forEach(p=>{ p.a2=a2; p.L2=H(p.sx-p.ex,p.sy-p.ey); p.a3=a2+p.L2/sp; p.a4=p.a3+.6; });
+  const R=Math.max(...ps.map(p=>p.a3))+1.2; ps.forEach((p,i)=>{ p.a6=i?ps[i-1].a6+ps[i-1].ed*.55:R; p.a5=p.a6-.4; p.a7=p.a6+p.ed; });      // 一隻一隻拿、吃；前一隻吃到一半，下一隻才拿
+  const a8=Math.max(...ps.map(p=>p.a7))+1.8;      // 三隻都吃完、停一拍才一起出發去橘子木桶
+  ps.forEach(p=>{ p.askT=p.a4+.05; p.askD=Math.max(.6,Math.min(1.0,p.a5-p.a4-.05)); p.a8=a8; p.pts=[[p.sx,p.sy],[p.sx-20,-178],[400,-176],p.s0]; p.Lb=gspPolyL(p.pts); p.spB=sp*1.6; p.ab=a8+p.Lb/p.spB; p.pk=p.ab+.5; });
+  /* 拿完橘子：一起往右走幾步 → 藍泳圈粉髮（n2）跌倒、頭上橘子和毛巾飛到地上 → 另外兩隻先扶起來安慰 → 各撿一樣放回頭上 → 一起走回溫泉 */
+  const pkM=Math.max(...ps.map(p=>p.pk)), FL={w0:pkM+.55+.9}; FL.w1=FL.w0+2.0; FL.tf=FL.w1; FL.tpa=FL.tf+2.5; FL.tu=FL.tpa+2.9; FL.tp0=FL.tu+4.4; FL.te=FL.tp0+3.4;
+  ps.forEach(p=>{ p.role=p.o.kind==="n2"?"fz":p.o.kind==="n1"?"hL":"hR"; p.F=FL; p.G=[p.s0[0]+70,p.s0[1]-4]; });
+  { const fz=ps.find(p=>p.role==="fz"), G=fz.G; FL.G=G; ps.forEach(p=>{ if(p.role==="hL") p.G=[G[0]-52,G[1]-14]; if(p.role==="hR") p.G=[G[0]+52,G[1]-14]; }); FL.H={hL:[G[0]-28,G[1]+2],hR:[G[0]+28,G[1]+2]}; FL.tow=[G[0]-54,G[1]+20]; FL.ora=[G[0]+66,G[1]+22]; FL.pat={hL:[0,.6,1.2],hR:[.3,.9,1.5]}; FL.IT={hL:FL.tow,hR:FL.ora}; FL.off={hL:0,hR:.3}; FL.hop={fz:[FL.tf-.25,FL.tu+.55,FL.tu+2.5,FL.tu+2.9,FL.tp0+2.3,FL.tp0+2.6],hL:[FL.tf+.35,FL.tf+1.15,FL.tf+1.4,...FL.pat.hL.map(x=>FL.tpa+x),FL.tu+.3,FL.tu+1.0,FL.tu+1.7,FL.tp0+.7],hR:[FL.tf+.35,...FL.pat.hR.map(x=>FL.tpa+x),FL.tu+.3,FL.tu+1.0,FL.tu+1.7,FL.tp0+1.0]};
+    FL.say=[["n2",FL.tf-.8,"わわっ！",.8],["n2",FL.tf+.05,"あっ！",.9],["n1",FL.tf+.35,"！",.7],["n3",FL.tf+.35,"！",.7],["n1",FL.tpa,"ぽん！",.7],["n3",FL.tpa+.25,"ぽん！",.7],["n1",FL.tpa+1.0,"ぽんぽん♡",.9],["n3",FL.tpa+1.25,"よしよし♡",.9],["n1",FL.tu+.9,"だいじょうぶ？",1.2],["n3",FL.tu+1.7,"よしよし♡",1.1],["n2",FL.tp0+2.7,"み♡",1.0]];
+    FL.pl={tow:FL.tp0+1.8,ora:FL.tp0+2.1}; }
+  const EO={fz:0,hR:.25,hL:.5};      // 回溫泉：一起出發（微錯開）；n2 的位置在右邊，要繞過北側再到右邊進池（走快一點）
+  ps.forEach(p=>{ p.en=FL.te+EO[p.role]; p.spE=sp*(p.role==="fz"?1.45:p.role==="hL"?1.05:1); const bx=p.bx, by=p.by;
+    p.epts=p.role==="fz"?[FL.G,[420,-174],[520,-168],[566,-128],[566,-76],[bx,by]]:p.role==="hL"?[FL.H.hL,[338,-130],[346,-72],[392,-58],[bx,by]]:[FL.H.hR,[424,-168],[476,-154],[bx,by]];
+    const Le=gspPolyL(p.epts); let dI=Le; { const n=80; for(let k=1;k<=n;k++){ const q=gspPoly(p.epts,Le*k/n), u=(q.x-SPG.cx)/(SPG.A-14), v=(q.y-SPG.cy)/(SPG.B-12); if(u*u+v*v<1){ dI=Le*k/n; break; } } }
+    p.ew=p.en+Le/p.spE; p.edT=p.en+dI/p.spE; p.a9=p.ew; });
+  const T={a2,R,a8}; T.abMin=Math.min(...ps.map(p=>p.ab)); T.enMax=Math.max(...ps.map(p=>p.en)); T.ewMax=Math.max(...ps.map(p=>p.ew));
+  T.S1=T.ewMax+6.5; T.F0=T.S1+2.2;
+  { const cp=L.SLP, n=cp.length, pts=[]; for(let i=0;i<n;i++){ const p0=cp[(i+n-1)%n], p1=cp[i], p2=cp[(i+1)%n], p3=cp[(i+2)%n]; for(let k=0;k<24;k++){ const u=k/24, u2=u*u, u3=u2*u, f=j=>.5*((2*p1[j])+(-p0[j]+p2[j])*u+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*u2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*u3); pts.push([f(0),f(1)]); } }
+    pts.push(pts[0]); const cum=[0]; for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); const PL=cum[cum.length-1]; T.PL=PL; T.Dtot=(L.SLLAPS-1)*PL+cum[13*24];      /* 最後一圈不繞回起點：滑到東側（控制點 13）就直接往右滑回停靠點 */
+    const at0=sd=>{ sd=((sd%PL)+PL)%PL; let lo=0, hi=cum.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(cum[m]<=sd) lo=m; else hi=m; } const u=(sd-cum[lo])/((cum[hi]-cum[lo])||1), a=pts[lo], b=pts[hi]; return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]; };
+    T.pathAt=sd=>{ const q=at0(sd), a=at0(sd-14), b=at0(sd+14); return {x:q[0],y:q[1],ph:Math.atan2(b[1]-a[1],b[0]-a[0])}; }; }      // 雪橇路線：一條平滑的封閉曲線（逆時針：東→北→西→南）；方向取前後 14px 的平均，轉彎時拉的人不會突然甩位置
+  T.pull=q=>[q.x+54*Math.cos(q.ph),q.y+34*Math.sin(q.ph)];      /* 拉的人離雪橇更遠（原 38／24） */
+  T.dA=2.8; T.dB2=2.8; T.PK0=T.pathAt(0); T.PK1=T.pathAt(T.Dtot); T.hA=Math.atan2(T.PK0.y-L.PARK[1],T.PK0.x-L.PARK[0]); T.hB=Math.atan2(L.PARK[1]-T.PK1.y,L.PARK[0]-T.PK1.x);
+  T.SB=T.F0+.6; { const q={x:L.PARK[0],y:L.PARK[1],ph:T.hA}, pu=T.pull(q); T.dR=Math.max(1.2,Math.hypot(L.FX[0]-pu[0],L.FY-pu[1])/45); T.dB=Math.max(1.2,Math.hypot(L.FX[1]-q.x,L.FY-(q.y+6))/45); }      // 雪橇原本停在右上角：走去雪橇用一般走路的速度（不衝）
+    T.SL0=T.SB+Math.max(T.dR,T.dB)+1.0; T.LAP=27; T.SL1=T.SL0+T.dA+T.LAP+T.dB2; { const qE={x:L.PARK[0],y:L.PARK[1],ph:T.hB}, pe=T.pull(qE); T.dD=Math.max(1.9-.6,Math.max(Math.hypot(L.FX[0]-pe[0],L.FY-pe[1]),Math.hypot(L.FX[1]-L.PARK[0],L.FY-(L.PARK[1]+6)))/L.SP); } T.SLE=T.SL1+.6+T.dD; T.Fb=T.SLE+.2;      /* 下雪橇走去打雪仗定點：用一般走路速度（SP），不再快走 */      // 先去滑雪橇一圈（紅色拉藍色），回來才堆雪堆、打雪仗
+  T.R0=T.Fb+3.2; T.T0=T.R0+3.8;
+  T.TKa=[]; { let tt=T.T0; for(let k=0;k<12;k++){ T.TKa[k]=tt; tt+=k===5?5.0:2.3-.06*k; } } T.TK=k=>T.TKa[k]; T.RL=T.TKa[5]+1.3;
+  T.Th=[T.TK(7)+gspFl(7),T.TK(11)+gspFl(11),T.TK(11)+gspFl(11)];      // 被丟到的時間：第 0 位＝n1、第 1 位＝n3、第 2 位＝n2（最後一顆，橘子被打飛）
+  T.Tpan=T.Th[2]+.25; T.Tarr=T.Tpan+.9; T.OL=T.Th[2]+1.1;
+  /* 結尾追逐：溫泉那三隻（生氣）追著雪橇那兩隻在雪地上跑三排（左→右、右→左、左→右）；每排整隊完整進入、完整離開，下一排才開始 */
+  T.E0=T.Tarr+3.4; T.ESP=110; T.EOFF=[0,58,106,142,178]; T.ERW=[{y:-120,d:1,x0:770,x1:1170},{y:-76,d:-1,x0:990,x1:590},{y:-32,d:1,x0:770,x1:1170}];
+  T.ED=400/T.ESP; { let te=T.E0+.3; T.ERW.forEach(r=>{ r.ts=te; te+=T.ED+.3; }); T.EEND=te-.3; }
+  T.LOOP=Math.round((T.EEND+1.2)*10)/10;
+  T.eX=(k,t)=>{ const r=T.ERW[k]; return r.x0+r.d*T.ESP*gcl(t-r.ts,0,T.ED); };
+  T.eRow=t=>{ for(let k=0;k<3;k++) if(t<T.ERW[k].ts+T.ED+.15) return k; return 2; };
+  T.eSay=[]; { const W=[["ひえ〜！","わーっ！"],["にげろ〜！","きゃ〜！"],["ごめんね〜！","ひゃ〜♡"]]; T.ERW.forEach((r,k)=>{ T.eSay.push([0,r.ts+.45,W[k][1],1.2],[1,r.ts+.95,W[k][0],1.2]);      /* 藍色拉／紅色坐：台詞對調 */ }); }
+  T.VT=(i,n)=>n?T.ewMax+1.0+i*1.8:1.2+i*1.8;      // 泡湯開心叫聲的時間
+  // 雪橇：繞橢圓一圈（慢起步、慢收尾）。heading ph＝前進方向，拉的人在前進方向前面
+  { const N=800, tb=[0], vf=u=>{ const r=Math.min(1,Math.min(u,1-u)/.1), sm=r*r*(3-2*r); return sm*(1+.3*Math.sin(2*Math.PI*3*u)); }; for(let i=1;i<=N;i++) tb.push(tb[i-1]+vf((i-.5)/N)); const tt=tb[N]; T.eU=u=>{ u=gcl(u,0,1); const x=u*N, i=Math.min(N-1,Math.floor(x)); return (tb[i]+(tb[i+1]-tb[i])*(x-i))/tt; }; }      // 三圈的速度曲線：起步／收尾各 10% 慢慢加減速，中間快慢緩緩交替（每圈一快一慢）
+  const lerpA=(a,b,u)=>{ let d=b-a; while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI; return a+d*u; };
+  T.sled=t=>{ const a=T.SL0, b=a+T.dA, c=b+T.LAP, d=c+T.dB2, K=L.PARK, P=T.PK0, sm=u=>u*u*(3-2*u);
+    if(t<=a) return {x:K[0],y:K[1],ph:T.hA,on:false};
+    if(t<b){ const u=(t-a)/T.dA, e=sm(u); return {x:K[0]+(P.x-K[0])*e,y:K[1]+(P.y-K[1])*e,ph:lerpA(T.hA,P.ph,e),on:true}; }      // 從右上角慢慢拉出來（方向慢慢轉進路線）
+    if(t<c){ const q=T.pathAt(T.Dtot*T.eU((t-b)/T.LAP)); q.on=true; return q; }
+    if(t<d){ const u=(t-c)/T.dB2, e=sm(u), P1=T.PK1; return {x:P1.x+(K[0]-P1.x)*e,y:P1.y+(K[1]-P1.y)*e,ph:lerpA(P1.ph,T.hB,e),on:true}; }      // 滑完慢慢拉回右上角停好
+    return {x:K[0],y:K[1],ph:T.hB,on:false}; };
+  T.say=[]; { const R3=["ち！","ち♡","ち♪"], B3=["み♡","きゃっ♪","み♪"], b0=T.SL0+T.dA, lb=[]; for(let k=1;k<L.SLLAPS;k++){ let lo=0, hi=1; for(let i=0;i<30;i++){ const m=(lo+hi)/2; if(T.eU(m)<k*T.PL/T.Dtot) lo=m; else hi=m; } lb.push(b0+lo*T.LAP); }
+    T.say.push([0,T.SL0-.6,"いくよ〜！",1.4],[1,T.SL0-.1,"わーい♡",1.3],[0,T.SL1+.5,"ふぅ…",1.2],[1,T.SL1+.5,"ふぅ〜♡",1.2]); lb.forEach(x=>T.say.push([0,x-.5,"もう一周！",1.5]));
+    for(let j=0,tt=b0+1.6;tt<T.SL1-T.dB2-1.8;j++,tt+=2.3){ if(lb.some(x=>Math.abs(tt-x)<2.0||Math.abs(tt+1.1-x)<2.0)) continue; T.say.push([0,tt,R3[j%3],1.2],[1,tt+1.1,B3[j%3],1.2]); } }
+  // 打雪仗兩隻的跑位：丟的人先跑到新位置再丟；被丟的人（躲開的那些）也跑去新位置；補彈時走去雪堆旁（不踩在雪堆上）
+  { const FX=L.FX, FY=L.FY, evs=[]; for(let k=0;k<12;k++){ const s=k%2, tk=T.TKa[k]; evs.push({a:tk-.9,b:tk-.35,s}); if(GSPR[k]!=="h") evs.push({a:tk+.1,b:tk+.6,s:1-s}); }
+    evs.push({a:T.R0,b:T.R0+.8,s:0,to:[L.PX[0]+32,FY+1]},{a:T.R0,b:T.R0+.8,s:1,to:[L.PX[1]-32,FY+1]},{a:T.RL,b:T.RL+.8,s:0,to:[L.PX[0]+32,FY+1]},{a:T.RL,b:T.RL+.8,s:1,to:[L.PX[1]-32,FY+1]}); evs.sort((p,q)=>p.a-q.a);
+    const cur=[[FX[0],FY],[FX[1],FY]]; T.mv=[[],[]];
+    evs.forEach((e,j)=>{ const c=cur[e.s]; let to=e.to; if(!to){ const lo=e.s?700:640, hi=e.s?748:688, h1=Math.abs(Math.sin((j*7+e.s*3)*12.9898)*43758.5453)%1, h2=Math.abs(Math.sin((j*5+e.s*11)*78.233)*43758.5453)%1; let x=lo+Math.round(h1*(hi-lo)); if(Math.abs(x-c[0])<12) x=x<(lo+hi)/2?x+14:x-14; x=Math.max(lo,Math.min(hi,x)); to=[x,c[1]<-64?-54+Math.round(h2*10):-84+Math.round(h2*10)]; }
+      T.mv[e.s].push({a:e.a,b:e.b,fr:[c[0],c[1]],to}); cur[e.s]=to; });
+    const lp=(a,b,u)=>[a[0]+(b[0]-a[0])*gcl(u,0,1),a[1]+(b[1]-a[1])*gcl(u,0,1)];
+    T.posOf=(s,t)=>{
+      if(t<T.SLE){ const s0=T.sled(T.SL0), sl=T.sled(t);
+        if(s===0){ const P0=T.pull(s0), P1=T.pull(T.sled(T.SL1)), b=[FX[0],FY];
+          if(t<T.SB) return {x:b[0],y:b[1],mv:false}; if(t<T.SB+T.dR){ const p=lp(b,P0,(t-T.SB)/T.dR); return {x:p[0],y:p[1],mv:true}; }
+          if(t<T.SL0) return {x:P0[0],y:P0[1],mv:false}; if(t<T.SL1){ const p=T.pull(sl); return {x:p[0],y:p[1],mv:true}; }
+          if(t<T.SL1+.6) return {x:P1[0],y:P1[1],mv:false}; const p=lp(P1,[FX[0],FY],(t-T.SL1-.6)/(T.SLE-T.SL1-.6)); return {x:p[0],y:p[1],mv:true}; }
+        const b=[FX[1],FY], R0=[s0.x,s0.y+6], sl1=T.sled(T.SL1);
+        if(t<T.SB) return {x:b[0],y:b[1],mv:false}; if(t<T.SB+T.dB){ const p=lp(b,R0,(t-T.SB)/T.dB); return {x:p[0],y:p[1],mv:true}; }
+        if(t<T.SL1+.2) return {x:sl.x,y:sl.y+6,mv:false,ride:true}; if(t<T.SL1+.6) return {x:sl1.x,y:sl1.y+6,mv:false};
+        const p=lp([sl1.x,sl1.y+6],[FX[1],FY],(t-T.SL1-.6)/(T.SLE-T.SL1-.6)); return {x:p[0],y:p[1],mv:true}; }
+      let p=[FX[s],FY], mv=false; for(const m of T.mv[s]){ if(t<m.a) break; if(t>=m.b){ p=m.to; continue; } const u=(t-m.a)/(m.b-m.a); p=[m.fr[0]+(m.to[0]-m.fr[0])*u,m.fr[1]+(m.to[1]-m.fr[1])*u]; mv=true; break; } return {x:p[0],y:p[1],mv}; }; }
+  const P=L.POOL, S=L.STALL, B=L.BAR, F=L.FIGHT, SH=[490,-142,1], c0=Math.min(...ps.map(p=>p.T0))-.3;      // 第一隻要上岸時鏡頭就開始往上移
+  T.keys=[[0,P,"s"],[c0,P,"s"],[c0+1.4,SH,"s"],[ps[0].T0+.2,SH,"s"],[ps[0].T0+2.2,[495,-166,1],"s"],[a2,[495,-166,1],"s"],[a2+1.6,S,"s"],[a8,S,"s"],[a8+2.5,[S[0],S[1],1],"s"],[T.ewMax+.8,P,"s"],[T.S1,P,"s"],[T.F0,[680,-100,.85],"s"],[T.SL1+.4,[680,-100,.85],"s"],[T.SLE+1.0,F,"s"],[T.Tpan,F,"s"],[T.Tarr,P,"s"],[T.LOOP+1,P,"s"]];
+  T.fol=[a8-.2,T.ewMax+.8];      // 去木桶、回溫泉這段：鏡頭跟著三隻的中心走
+  GSPT=T; return GSPPL=ps;
 }
-function gspPos(P,t){      // 回傳 {x,y,face,moving,ph}；ph＝pool／go／shake／arrive／ask／take／eat／done／back
+function gspPlan(i){ const p=gspBuild(); return p?p[i]:null; }
+function gspCamF(t){      // 鏡頭中心（連續值；畫的時候再取整數）
+  if(t>=GSPT.E0) return [880,-100,.85];      // 結尾追逐：固定鏡頭（白幕後切過去）
+  const K=GSPT.keys; let c; if(t<=K[0][0]) c=K[0][1]; else { c=K[K.length-1][1]; for(let k=1;k<K.length;k++){ if(t<=K[k][0]){ const a=K[k-1], b=K[k], u=gcl((t-a[0])/(b[0]-a[0]||1),0,1), e=u*u*(3-2*u); c=[a[1][0]+(b[1][0]-a[1][0])*e,a[1][1]+(b[1][1]-a[1][1])*e,a[1][2]+(b[1][2]-a[1][2])*e]; break; } } }
+  const [f0,f1]=GSPT.fol; if(t>f0&&t<f1){ const sm=u=>u*u*(3-2*u), w=sm(gcl((t-f0)/1.0,0,1))*(1-sm(gcl((t-(f1-1.4))/1.4,0,1)));
+    let sx=0, sy=0; GSPPL.forEach(p=>{ const s=gspPos(p,t); sx+=s.ph==="pool"?p.bx:s.x; sy+=s.ph==="pool"?p.by:s.y; }); const fx=sx/3, fy=sy/3-16; return [c[0]+(fx-c[0])*w,c[1]+(fy-c[1])*w,c[2]]; }
+  { const T=GSPT, s0=T.SL0-.6, s1=T.SLE+1.0; if(t>s0&&t<s1){ const sm=u=>u*u*(3-2*u), w=sm(gcl((t-s0)/1.0,0,1))*(1-sm(gcl((t-(s1-1.0))/1.0,0,1))), sl=T.sled(gcl(t,T.SL0,T.SL1)), pp=T.pull(sl); let fx=(sl.x+pp[0])/2, fy=(sl.y+pp[1])/2-8; if(t>=T.SL1){ const q0=T.posOf(0,t), q1=T.posOf(1,t); fx=(q0.x+q1.x)/2; fy=(q0.y+q1.y)/2-11; }      /* 下雪橇後鏡頭跟著兩隻一起走到打雪仗定點 */ return [c[0]+(fx-c[0])*w,c[1]+(fy-c[1])*w,c[2]]; } }      // 滑雪橇繞溫泉：鏡頭只跟著拉的人和坐的人
+  return c;
+}
+function gspPos(P,t){      // 回傳 {x,y,face,moving,ph}；ph＝pool／go／shake／arrive／ask／take／eat／done／back／wait／enter
   const sp=GSPL.SP, lerp=(ax,ay,bx,by,u)=>[ax+(bx-ax)*u,ay+(by-ay)*u];
   if(t<P.T0||t>=P.a9) return {ph:"pool"};
-  if(t<P.a1){ const u=(t-P.T0)/(P.a1-P.T0||1), [x,y]=lerp(P.bx,P.by,P.ex,P.ey,u); return {x,y,face:P.ex>P.bx?-1:1,moving:true,ph:"go"}; }
+  if(t<P.a1){ const q=gspPoly(P.gpts,(t-P.T0)*sp); return {x:q.x,y:q.y,face:q.dx>1?-1:q.dx<-1?1:(P.ex>P.bx?-1:1),moving:true,ph:"go"}; }
   if(t<P.a2) return {x:P.ex,y:P.ey,face:P.sx>P.ex?-1:1,moving:false,ph:"shake"};
   if(t<P.a3){ const u=(t-P.a2)/(P.a3-P.a2||1), [x,y]=lerp(P.ex,P.ey,P.sx,P.sy,u); return {x,y,face:P.sx>P.ex+.5?-1:P.sx<P.ex-.5?1:-1,moving:true,ph:"go"}; }
   if(t<P.a8) return {x:P.sx,y:P.sy,face:-1,moving:false,ph:t<P.a4?"arrive":t<P.a5?"ask":t<P.a6?"take":t<P.a7?"eat":"done"};
-  if(t<P.ab){ let d=(t-P.a8)*sp; const q=P.pts; for(let k=1;k<q.length;k++){ const l=Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]); if(d<=l||k===q.length-1){ const u=l?Math.min(1,d/l):1, x=q[k-1][0]+(q[k][0]-q[k-1][0])*u, y=q[k-1][1]+(q[k][1]-q[k-1][1])*u, dx=q[k][0]-q[k-1][0]; return {x,y,face:dx>1?-1:dx<-1?1:-1,moving:true,ph:"back"}; } d-=l; } }      // 走去橘子木桶（沿 BYP 的路點繞過溫泉東邊）
-  if(t<P.en) return {x:P.s0[0],y:P.s0[1],face:P.f0,moving:false,ph:"wait"};      // 在木桶邊把橘子放到頭上
-  { const u=(t-P.en)/(P.ew-P.en||1), [x,y]=lerp(P.s0[0],P.s0[1],P.bx,P.by,u); return {x,y,face:P.bx>P.s0[0]?-1:1,moving:true,ph:"enter"}; }      // 走回溫泉
+  if(t<P.ab){ const q=gspPoly(P.pts,(t-P.a8)*P.spB); return {x:q.x,y:q.y,face:q.dx>1?-1:q.dx<-1?1:-1,moving:true,ph:"back"}; }
+  if(t<P.en) return gspFall(P,t);
+  { const q=gspPoly(P.epts,(t-P.en)*P.spE); return {x:q.x,y:q.y,face:q.dx>1?-1:q.dx<-1?1:P.bx>q.x?-1:1,moving:true,ph:"enter"}; }
 }
-function gspHopT(P){ const L=[P.pk+.55,P.a3,P.a3+.4]; for(let k=0;k<4;k++) L.push(P.a7+k/3.2); return L; }
-function galSpringDraw(g){
-  const G=GSPL, an=GALT>0, t=an?(GALT+G.TS)%G.LOOP:G.TS, Q=gspInit(); if(!Q) return;
+function gspFall(P,t){      /* 拿完橘子到回溫泉之間：等 → 一起往右走 → n2 絆到、跌倒（泳圈跟著轉）→ 另兩隻（一隻追滾走的橘子、一隻衝過去）→ 拍背安慰 → 扶起 → 撿回放上頭 */
+  const F=P.F, s0=P.s0, G=P.G, lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u], cl=(u)=>Math.max(0,Math.min(1,u)), R=(q,face,mv,ph,lie,tilt)=>({x:q[0],y:q[1],face,moving:mv,ph,lie:lie||0,tilt:tilt||0});
+  if(t<F.w0) return R(s0,P.f0,false,"wait");
+  if(t<F.w1){ let tilt=0; if(P.role==="fz"){ const u=cl((t-(F.w1-.8))/.8); if(u>0) tilt=.16*Math.sin(u*Math.PI*4)+.5*u*u; } return R(lerp(s0,G,(t-F.w0)/(F.w1-F.w0)),-1,true,"gw",0,tilt); }
+  if(P.role==="fz"){ const d=t-F.tf, e=t-F.tu; let lie=1; if(t<F.tu){ lie=d<.28?1.12*(d/.28):d<.5?1.12-.12*((d-.28)/.22):1; } else if(e<.4) lie=1-.55*(e/.4); else if(e<.6) lie=.45; else if(e<1.0) lie=.45*(1-(e-.6)/.4); else lie=0; return R(G,-1,false,"fall",lie); }
+  const H=F.H[P.role], IT=F.IT[P.role], of=F.off[P.role], fc=P.role==="hL"?-1:1;
+  if(P.role==="hR"&&t<F.tpa){ const O=[F.ora[0]-8,F.ora[1]-8], fo=O[0]>G[0]?-1:1;      /* 右邊那隻先去追滾走的橘子，再跑回來 */
+    if(t<F.tf+.35) return R(G,fc,false,"gw2");
+    if(t<F.tf+.9) return R(lerp(G,O,cl((t-F.tf-.35)/.55)),fo,true,"gw2");
+    if(t<F.tf+1.2) return R(O,fo,false,"gw2");
+    return R(lerp(O,H,cl((t-F.tf-1.2)/.7)),H[0]<O[0]?1:-1,true,"gw2"); }
+  if(t<F.tf+.5) return R(G,fc,false,"gw2");
+  if(t<F.tf+1.9) return R(lerp(G,H,cl((t-F.tf-.5)/1.4)),fc,true,"gw2");
+  if(t<F.tp0+of) return R(H,fc,false,"help");
+  if(t<F.tp0+of+.7){ const u=(t-F.tp0-of)/.7; return R(lerp(H,IT,u),IT[0]<H[0]?1:-1,true,"fetch"); }
+  if(t<F.tp0+of+1.0) return R(IT,IT[0]<H[0]?1:-1,false,"fetch");
+  if(t<F.tp0+of+1.7){ const u=(t-F.tp0-of-1.0)/.7; return R(lerp(IT,H,u),IT[0]<H[0]?-1:1,true,"fetch"); }
+  return R(H,fc,false,"help");
+}
+function gspItems(t){      /* 跌倒掉下來的橘子（高高彈起、落地彈跳滾兩下）和毛巾（飄一飄才落地）；之後被撿著／放回頭上 */
+  const T=GSPT, F=GSPPL[0].F, out=[], fz=F.G, hp=(role,tt)=>gspPos(GSPPL.find(p=>p.role===role),tt);
+  const one=(k,hold,role,pt)=>{ const g0=k==="ora"?F.ora:F.tow, head=k==="ora"?[fz[0]-1,fz[1]-34]:[fz[0],fz[1]-28], gy=k==="ora"?[g0[0],g0[1]-2]:[g0[0],g0[1]-8], gz=g0[1]+2;
+    if(t<F.tf) return; const arc=(a,b,u,h)=>({x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u-Math.sin(u*Math.PI)*h}), d=t-F.tf;
+    if(k==="ora"){ const L1=[fz[0]+34,g0[1]-2], L2=[fz[0]+52,g0[1]-2];
+      if(d<.6){ out.push(Object.assign({k,air:1,gz:L1[1]+2},arc(head,L1,d/.6,48))); return; }
+      if(d<.9){ out.push(Object.assign({k,air:0,gz:L1[1]+2},arc(L1,L2,(d-.6)/.3,13))); return; }
+      if(d<1.15){ out.push(Object.assign({k,air:0,gz:L1[1]+2},arc(L2,gy,(d-.9)/.25,5))); return; } }
+    else if(d<.85){ const u=d/.85, q=arc(head,gy,u,32); q.x+=Math.sin(u*Math.PI*3)*7*(1-u); out.push(Object.assign({k,air:1},q)); return; }
+    if(t<hold){ out.push({k,x:gy[0],y:gy[1],air:0,gz:gz}); return; }
+    if(t<pt){ const h=hp(role,t); out.push({k,x:h.x+(role==="hL"?-8:8),y:h.y-14,air:1}); return; }
+    if(t<pt+.5){ const h=hp(role,pt); out.push(Object.assign({k,air:1},arc([h.x+(role==="hL"?-8:8),h.y-14],head,(t-pt)/.5,22))); } };
+  one("tow",F.tp0+F.off.hL+1.0,"hL",F.pl.tow); one("ora",F.tp0+F.off.hR+1.0,"hR",F.pl.ora); return out; }
+function gspHopT(P){ const L=[P.pk+.55,P.a3,P.a3+.4,P.a1+1.05,P.a1+1.45,P.askT]; L.amp={}; { const pt=[[.7,.4],[.7,.4],[1.7,.75]]; let h=P.a8+.35+P.i*.19, k=P.i; while(h<P.ab-.3){ L.push(h); L.amp[h]=pt[k%3][0]; h+=pt[k%3][1]; k++; } }      /* 小跳、小跳、大跳，每隻節奏錯開 */
+      /* 抖完水開心跳、點餐時跳一下、去橘子桶的路上一路開心跳 */
+  if(P.F&&P.F.hop[P.role]) L.push(...P.F.hop[P.role]); for(let k=0;k<4;k++) L.push(P.a6+.3+k*.7); return L; }
+function gspAmmo(t,s){ const T=GSPT, k1=[0,1,2].map(r=>s+2*r), k2=[0,1,2].map(r=>s+6+2*r); let n, wd=0, nk=-1;
+  if(t<T.R0+.9) n=0; else if(t<T.R0+1.5) n=Math.min(3,Math.floor((t-T.R0-.9)/.2)+1); else if(t<T.RL) n=3-k1.filter(k=>T.TK(k)<=t).length; else if(t<T.RL+.9) n=0; else if(t<T.RL+1.5) n=Math.min(3,Math.floor((t-T.RL-.9)/.2)+1); else n=3-k2.filter(k=>T.TK(k)<=t).length;
+  for(const k of [...k1,...k2]){ const tk=T.TK(k); if(t>=tk-.5&&t<tk&&n>0){ wd=(t-(tk-.5))/.5; nk=k; } } return {n,wd,nk}; }
+/* 打雪仗：k＝0..11，偶數＝左邊（藍）丟、奇數＝右邊（紅）丟；每隻 6 顆、每輪 3 顆。RES：h＝打中對方、m＝丟過頭落地、f＝力道太大飛出畫面左邊（k=7、9、11 一路飛到溫泉打中人） */
+const GSPSAY=[["ち！","えいっ！","くらえ！"],["み！","えいっ！","くらえ！"]];
+function gspBurst(g,x,y,age,n,seed){ if(age<0||age>.5) return; for(let i=0;i<n;i++){ const a=((i*2.399+seed)%6.283), sp=14+((i*37+seed*5)%11)*2.2, px=x+Math.cos(a)*sp*age, py=y-Math.abs(Math.sin(a))*sp*age*1.1+age*age*60; g.save(); g.globalAlpha=Math.max(0,1-age/.5); R(g,"#fff",ri(px),ri(py),2,2); R(g,"#c7d7ec",ri(px),ri(py)+1,2,1); g.restore(); } }
+function gspEmo(g,k,x,y,age,sc0,flip){ const im=emoSheet(k,!!flip); if(!(im&&(im.getContext||(im.complete&&im.naturalWidth)))) return; const sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fr=Math.floor(age*8)%4; g.save(); g.translate(ri(x),ri(y)); g.scale(sc*(sc0||2/3),sc*(sc0||2/3)); g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); g.restore(); }
+function gspOcc0(g,o){
+  const cx=o.px+ri((o.gx||0)*32)+ckJit(o)+((time>=(o.shs||0)&&time<(o.shv||0))?((Math.floor(time*30)%2)?1:-1):0), bob=reduceMotion()?0:Math.round(Math.sin(time*1.4+o.ph)), fy=o.fy+ri((o.gy||0)*32)-ri(jumpH(o)*(o.jpa||1))+bob-3, tk=o.kind==="tiger"?"tigerPool":o.kind==="leo"?"leoPool":null, tg=!!tk&&!o.sh&&art(tk).complete&&art(tk).naturalWidth>0, wl=tg?fy-25:fy-6, rx=o.sh?13:15;      // 身體抬高一點：水只淹到腰
+  const rot=((o.face||1)===-1?1:-1)*((o.lie||0)*1.45+(o.tilt||0)), ringT=(f)=>{ if(rot&&o.sh){ g.save(); g.translate(cx,fy-5); g.rotate(rot); g.translate(-cx,-(fy-5)); } try{ f(); } finally { if(rot&&o.sh) g.restore(); } };      /* 跌倒時泳圈跟著身體一起轉 */
+  if(!tg&&o.ring!=="rgba(0,0,0,0)") ringT(()=>ringArc(g,cx,wl,rx,o.ring,false));
+  if(o.sh){ if(o.gx||o.gy){ g.save(); g.globalAlpha=o.shA==null?1:o.shA; g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,cx,fy+2,10,3); E(g,SHD_SNOW,cx+2,fy+1,13,4); g.restore(); FORCE_FRAME=(o.moving||o.gmv||o.kind==="n3")?null:0; if(rot){ g.save(); g.translate(cx,fy-5); g.rotate(rot); g.translate(0,5); if(o.eyeC) FORCE_FRAME=2; drawSheet(g,(o.bkv&&o.shB)?o.shB:o.sh,"down",(o.moving||o.gmv)?Math.floor(time*6)%2:0,0,1,1,null,time,o.face||1); g.restore(); } else drawSheet(g,(o.bkv&&o.shB)?o.shB:o.sh,"down",(o.moving||o.gmv)?Math.floor(time*6)%2:0,cx,fy+1,1,null,time,o.face||1); FORCE_FRAME=null; } else { FORCE_FRAME=o.awk?0:2; drawSheet(g,o.sh,"down",0,cx,fy+1,1,null,time); FORCE_FRAME=null; }
+    { const hd=()=>{ if(!o.noTowel) towelR(g,cx-7,fy-28,14); if(o.orange) drawOrangeOnHead(g,cx-2,fy,-3); };      // 頭上的毛巾、橘子
+      if(rot&&!(o.lie>0)){ g.save(); g.translate(cx,fy-5); g.rotate(rot); g.translate(-cx,-(fy-5)); g.translate(cx,fy-28); g.rotate(-1.7*rot); g.translate(-cx,-(fy-28)); hd(); g.restore(); } else hd(); } }      /* 絆倒搖晃時：毛巾和橘子順著慣性往反方向甩 */
+  else if(tg){ g.save(); g.imageSmoothingEnabled=false; g.translate(ri(cx),0); if(o.kind==="tiger") g.scale(-1,1); g.drawImage(art(tk),-30,ri(fy-55),60,64); g.restore(); { const tx=o.kind==="leo"?cx-3:cx+2; drawTowel(g,tx,fy-49,14); if(o.orange) drawOrangeOnHead(g,tx,fy-20,-2); } }      // 老虎：妳畫的圖放大到 54×58，左右翻面（面朝右）
+  else { drawBeast(g,o,cx,fy); drawTowel(g,cx-2,fy-29,14); if(o.orange) drawOrangeOnHead(g,cx-3,fy,-2); }
+  if(!tg&&o.ring!=="rgba(0,0,0,0)") ringT(()=>ringArc(g,cx,wl,rx,o.ring,true));
+  waterBandIn(g,cx,wl+1,tg?fy+10:fy+6,o.sh?16:(tg?34:18));
+}
+function gspInPool(x,y,m){ const u=(x-SPG.cx)/(SPG.A+(m||0)), v=(y-SPG.cy)/(SPG.B+(m||0)); return u*u+v*v<1; }
+function gspPrints(g,t,plans){      // 雪地上的貓腳印（跟畫廊一一樣：每 .2 秒一步、左右交錯、約 2.8 秒淡掉）；溫泉小精靈走在雪地上、打雪仗那兩隻走路／拉雪橇時都會留下；也畫雪橇的兩條軌跡
+  const T=GSPT, DT=.2, k1=Math.floor(t/DT), k0=Math.max(0,Math.ceil((t-2.8)/DT));
+  g.save(); for(let tt=Math.max(T.SL0,t-3.4);tt<=Math.min(t,T.SL1);tt+=.1){ const q=T.sled(tt), a=Math.max(0,1-(t-tt)/3.4); if(a<=0) continue; g.globalAlpha=a*.8; g.fillStyle="#98acd4"; g.fillRect(ri(q.x)-2,ri(q.y)+4,5,1); g.fillRect(ri(q.x)-2,ri(q.y)+9,5,1); } g.restore();
+  const one=(q,q1,q0,k,i,al)=>{ const dx=q1.x-q0.x, dy=q1.y-q0.y; if(Math.hypot(dx,dy)<.2) return; const a=Math.atan2(dy,dx), side=((k+i)%2?1:-1)*2.3; drawPaw(g,q.x-Math.sin(a)*side,q.y+Math.cos(a)*side,a,al,.66); };
+  for(let k=k0;k<=k1;k++){ const tk=k*DT, age=t-tk; if(age<0||age>2.8) continue; const al=Math.max(0,1-age/2.8);
+    plans.forEach((pl,i)=>{ const s=gspPos(pl,tk); if(s.ph==="pool"||!s.moving||gspInPool(s.x,s.y,10)) return; const s1=gspPos(pl,tk+.06), s0=gspPos(pl,tk-.06); if(s1.ph==="pool"||s0.ph==="pool") return; one(s,s1,s0,k,i,al); });
+    if(tk>=T.SB&&tk<T.Tpan) [0,1].forEach(s=>{ const p=T.posOf(s,tk); if(!p.mv) return; one(p,T.posOf(s,tk+.06),T.posOf(s,tk-.06),k,s+3,al); }); }
+}
+function gspEndPrints(g,t){      // 結尾追逐：跑的四隻在雪地留貓腳印、雪橇留兩條軌跡
+  const T=GSPT; if(t<T.E0) return; g.save();
+  T.ERW.forEach((r,k)=>{ for(let tt=Math.max(r.ts,t-3.4);tt<=Math.min(t,r.ts+T.ED);tt+=.1){ const a=Math.max(0,1-(t-tt)/3.4), x=T.eX(k,tt)-r.d*T.EOFF[1]; g.globalAlpha=a*.8; g.fillStyle="#98acd4"; g.fillRect(ri(x)-2,r.y+4,5,1); g.fillRect(ri(x)-2,r.y+9,5,1); } });
+  g.restore();
+  for(let n=Math.max(0,Math.ceil((t-2.8)/.2));n<=Math.floor(t/.2);n++){ const tk=n*.2, al=Math.max(0,1-(t-tk)/2.8); if(n%2) continue;
+    T.ERW.forEach((r,k)=>{ if(tk<r.ts||tk>r.ts+T.ED) return; const xf=T.eX(k,tk); [0,2,3,4].forEach(m=>{ drawPaw(g,xf-r.d*T.EOFF[m],r.y-1+(((n>>1)+m)%2?2.3:-2.3),r.d>0?0:Math.PI,al,.66); }); }); }
+}
+function gspDebris(g,x,y,a,k,fade){      // 雪球落地的殘骸：一小堆碎雪＋幾顆小雪塊，不會消失（到鏡頭轉走才淡掉）
+  const r=n=>{ const v=Math.sin((k*13+n)*12.9898)*43758.5453; return v-Math.floor(v); }; x=ri(x); y=ri(y); g.save(); g.globalAlpha=fade;
+  g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,x+1,y+1,7,2.5); g.globalCompositeOperation="source-over";
+  E(g,"#c7d7ec",x,y,6,2.5); E(g,"#f4f8fe",x-1,y-1,5,2);
+  for(let n=0;n<5;n++){ const sp=Math.min(1,a/.25), dx=Math.round((r(n)-.5)*16*sp), dy=Math.round((r(n+9)-.5)*5*sp-Math.sin(Math.min(1,a/.25)*Math.PI)*5*(1-n/6)); R(g,n%2?"#f4f8fe":"#dbe6f4",x+dx,y+dy-1,2,n%3?1:2); }
+  g.restore();
+}
+function gspWade(){ const c=audioCtx(); if(c){ const n=c.currentTime; SFXV=1; snNoise(c,n,1.0,400,.4,.15); snNoise(c,n+.12,.9,240,.45,.13); tone(160,n,.7,"sine",.045,120); SFXV=1; } }      // 在溫泉裡走：低沉、柔和、緩慢的流水聲（不刺耳）
+function gspSplashLow(v){ const c=audioCtx(); if(c){ const n=c.currentTime; SFXV=v||1; snNoise(c,n,.35,480,.6,.24); snNoise(c,n+.04,.3,260,.7,.2); tone(150,n,.3,"sine",.26,60); tone(95,n+.05,.3,"sine",.16,55); SFXV=1; } }      // 落水：低沉的「噗通」
+function gspMunch(){ const c=audioCtx(); if(c){ const n=c.currentTime; SFXV=.7; snNoise(c,n,.07,1500,1.2,.1); snNoise(c,n+.09,.06,1900,1.3,.07); tone(260,n,.08,"sine",.05,200); SFXV=1; } }      // 吃東西：輕輕的「喀滋」
+function gspDrip(){ const c=audioCtx(); if(c){ const n=c.currentTime, f=900+Math.random()*700; tone(f,n,.07,"sine",.035,f*.45); snNoise(c,n,.05,3500,1,.025); } }      // 抖水：一滴一滴水珠
+function gspBgmK(tb){ const T=GSPT; if(!T) return 1; return gcl(1-(tb-T.Tpan)/.5,0,1); }      // 鏡頭切到生氣的溫泉小精靈那刻，打雪仗音樂 0.5 秒內快速淡出
+function gspAngry(f,v){ const c=audioCtx(); if(c){ const n=c.currentTime; SFXV=v||1; tone(f*.55,n,.09,"triangle",.13,f*.85); tone(f*.7,n+.1,.16,"triangle",.14,f*.4); snNoise(c,n+.1,.1,1400,1.1,.05); SFXV=1; } }      // 生氣氣泡冒出來的「ぷんっ」：兩個短音（先上揚、再下壓）
+function gspBgmSeg(e){ const T=GSPT; if(!T) return null; if(e<T.S1) return {m:"snow",i:1,t0:0}; if(e<T.Tpan+.6) return {m:"sled",i:0,t0:T.S1}; return null; }      // 泡湯＝Mana Two - Part 2（snow2）；滑雪橇＋打雪仗＝Blippy Trance（sled）；鏡頭轉回溫泉時瞬間停止
+function galBgmSegApply(S,e,force){ try{ const sg=S.bgmSeg(e), key=sg?sg.m+sg.i:""; if(!force&&key===GALBG.seg) return; GALBG.seg=key; galBgmHalt(); if(!sg) return;
+  GALBG.on=true; GALBG.m=sg.m; GALBG.k=1; miniMusic(sg.m); const c=fch(sg.m); if(c.bad) return; c.v=c.t; fSetVol(c,c.v);
+  if(c.i!==sg.i){ c.i=sg.i; c.el.src=audioSrc(FM[sg.m][sg.i]); } try{ c.el.currentTime=Math.max(0,e-sg.t0); }catch(_){ } if(c.want) c.el.play().catch(()=>{}); }catch(_){ } }
+function galSpringDraw0(g){
+  const G=GSPL, an=GALT>0, Q=gspInit(), plans=gspBuild(); if(!Q||!plans) return; const T=GSPT, t=an?(GALT+G.TS)%T.LOOP:G.TS;
+  let fOk=true; try{ gsnInit(); }catch(_){ fOk=false; }
   const _tm=time; time=t;
   try{
-    g.save(); g.translate(-GSPW.VX,-GSPW.VY);
-    g.fillStyle="#eef4fb"; g.fillRect(GSPW.VX-4,GSPW.VY-4,GSPW.W+8,GSPW.H+8);
-    for(let i=0;i<26;i++){ const x=GSPW.VX+8+((i*53)%GSPW.W-16), y=GSPW.VY+10+((i*97)%GSPW.H-20), k=(Math.sin(t*1.6+i*2.1)+1)/2; if(k>.78) galSpark(g,x,y,"#fff",.9); }
+    const cf=gspCamF(t), cx=ri(cf[0]), cy=ri(cf[1]), cz=cf[2], W=GSPW.W, H=GSPW.H, VW=W/cz, VH=H/cz, VX=cx-VW/2, VY=cy-VH/2;
+    g.save(); g.translate(W/2,H/2); g.scale(cz,cz); g.translate(-cx,-cy);
+    g.fillStyle="#eef4fb"; g.fillRect(VX-4,VY-4,VW+8,VH+8);
+    gspSnowTex(g,VX,VY,VW,VH,t);      /* 雪地紋理：跟畫廊一同一套（像素雪紋＋反光顆粒） */
     if(!GSPC){ GSPC=document.createElement("canvas"); GSPC.width=330; GSPC.height=190; const q=GSPC.getContext("2d"); q.imageSmoothingEnabled=false; q.translate(-(SPG.cx-165),-(SPG.cy-95)); bakeSpring(q); }
     g.drawImage(GSPC,SPG.cx-165,SPG.cy-95);
     g.save(); g.fillStyle="rgba(95,88,150,.16)"; for(const e of lpShd(19,-5)){ g.beginPath(); g.ellipse(e[0],e[1],e[2],e[3],0,0,7); g.fill(); } g.restore();
-    const P=(x,y)=>[ri(x*32+16),ri(y*32+28)], IT=[], plans=[0,1,2].map(gspPlan), eq={};
+    const P=(x,y)=>[ri(x*32+16),ri(y*32+28)], IT=[], eq={}, HI={n1:T.Th[0],n3:T.Th[1]};
     // 小精靈走到哪、這一刻在做什麼
-    plans.forEach(pl=>{ const o=pl.o, s=gspPos(pl,t); o.gx=0; o.gy=0; o.moving=false; o.shs=0; o.shv=0; o.jp=-9; o.stc=false; o.orange=t>=pl.pk+.55;
-      if(s.ph!=="pool"){ o.gx=(s.x-o.px)/32; o.gy=(s.y-o.fy)/32; o.moving=!!s.moving; o.face=s.face; if(s.ph==="shake"){ o.shs=pl.a1; o.shv=pl.a1+.7; } if(s.ph==="eat"||s.ph==="done"||s.ph==="take"||s.ph==="ask"||s.ph==="arrive"||s.ph==="shake") o.face=(s.ph==="shake"?s.face:-1);
-        for(const h of gspHopT(pl)) if(h<=t&&h>o.jp) o.jp=h; }
+    plans.forEach(pl=>{ const o=pl.o, s=gspPos(pl,t), hit=HI[o.kind]; o.gx=0; o.gy=0; o.bkv=false; o.moving=false; o.shs=0; o.shv=0; o.jp=-9; o.jpa=1; o.stc=false; o.orange=t>=pl.pk+.55&&!(o.kind==="n3"&&t>=T.Th[1]); o.noTowel=false; o.lie=0; o.tilt=0; o.eyeC=false; if(pl.role==="fz"){ const FL=pl.F; o.eyeC=t>=FL.tf&&t<FL.tf+1.5; if(t>=FL.tf+.4&&t<FL.tf+1.5){ o.shs=FL.tf+.4; o.shv=FL.tf+1.5; } if(t>=FL.tf&&t<FL.pl.ora+.5) o.orange=false; o.noTowel=t>=FL.tf&&t<FL.pl.tow+.5; }
+      if(t>=T.Tarr){ o.shs=T.Tarr; o.shv=T.Tarr+.8; }
+      if(s.ph!=="pool"){ { const r2=((s.x-SPG.cx)/SPG.A)**2+((s.y-SPG.cy)/SPG.B)**2; o.shA=gcl((r2-.95)/.55,0,1); } o.gx=(s.x-o.px)/32; o.gy=(s.y-o.fy)/32; o.moving=!!s.moving; o.face=s.face; o.lie=s.lie||0; o.tilt=s.tilt||0; if(s.moving){ const pa0=gspPos(pl,t-.04), pb0=gspPos(pl,t+.04), pa=pa0.ph==="pool"?s:pa0, pb=pb0.ph==="pool"?s:pb0, vx=pb.x-pa.x, vy=pb.y-pa.y, vl=Math.hypot(vx,vy)||1; o.bkv=!!o.shB&&vy<0&&-vy/vl>.55; }      /* 往上走：用背面圖 */ if(s.ph==="shake"){ o.shs=pl.a1; o.shv=pl.a1+1.0; } if(s.ph==="eat"||s.ph==="done"||s.ph==="take"||s.ph==="ask"||s.ph==="arrive"||s.ph==="shake") o.face=(s.ph==="shake"?s.face:-1);
+        const HL=gspHopT(pl); for(const h of HL) if(h<=t&&h>o.jp){ o.jp=h; o.jpa=(HL.amp&&HL.amp[h])||1; } }
+      if(o.ring0!==undefined&&t<T.E0) o.ring=o.ring0;
+      if(t>=T.E0){ const k=T.eRow(t), r=T.ERW[k], Xc=T.eX(k,t)-r.d*T.EOFF[4-pl.i], mvE=t>r.ts&&t<r.ts+T.ED, bn=mvE?Math.round(Math.abs(Math.sin(t*14+pl.i))*2.5):0; if(o.ring0===undefined) o.ring0=o.ring; o.ring="rgba(0,0,0,0)"; o.shA=1; o.gx=(Xc-o.px)/32; o.gy=(r.y+2-bn-o.fy)/32; o.moving=true; o.face=r.d>0?-1:1; o.jp=-9; o.shs=0; o.shv=0; }      // 結尾：生氣的三隻在雪地上追雪橇
       eq[pl.i]=s; });
     // 排圖層（跟遊戲一樣照 y 排：y 小的先畫）
-    const [gx,gy]=P(GZ.x,GZ.yf); IT.push({y:GZ.yf-1.7,f:()=>drawGazeboBack(g,gx,gy)},{y:GZ.yf-1.5,f:()=>drawGazeboRoof(g,gx,gy)},{y:GZ.yf+.05,f:()=>drawGazeboFront(g,gx,gy)});
-    for(const w of [{x:11,y:-7,v:0},{x:14.15,y:-7.4,v:0}]){ const [x,y]=P(w.x,w.y); IT.push({y:w.y,f:()=>drawWhiteTree(g,x,y,w.v)}); }
-    { const [x,y]=P(SPD.barrel.x,SPD.barrel.y); IT.push({y:SPD.barrel.y,f:()=>drawBarrel(g,x,y)}); const [lx,ly]=P(18.0,-2.1); IT.push({y:-2.1,f:()=>drawSnowLamp(g,lx,ly)}); }
+    const [gx,gy]=P(GZ.x,GZ.yf); IT.push({y:GZ.yf-1.7,f:()=>drawGazeboBack(g,gx,gy)},{y:GZ.yf-1.5,f:()=>drawGazeboRoof(g,gx,gy)},{y:GZ.yf+.05,f:()=>{ const so=ST.on, sp=ST.ph; ST.on=true; ST.ph="idle"; try{ drawGazeboFront(g,gx,gy); } finally { ST.on=so; ST.ph=sp; } }});      // 畫廊專用：燈籠換成「営業中」
+    for(const w of [{x:11,y:-8,v:0},{x:14.15,y:-7.4,v:0}]){ const [x,y]=P(w.x,w.y); IT.push({y:w.y,f:()=>drawWhiteTree(g,x,y,w.v)}); }
+    { const [x,y]=GSPL.BRL; IT.push({y:(y-28)/32,f:()=>drawBarrel(g,x,y)}); }      /* 橘子桶：溫泉左上（畫廊專用位置） */
     IT.push({y:-5,f:()=>drawLeanPine(g,19,-5,t)});
     Q.forEach(o=>IT.push({y:o.y+.05+(o.gy||0),f:()=>drawSpOcc(g,o)}));
-    plans.forEach(pl=>{ const u=(t-pl.pk)/.55; if(u<=0||u>=1) return; const bx0=ri(SPD.barrel.x*32+16)+[-4,1,5][pl.i]-0, by0=ri(SPD.barrel.y*32+28)-22, x=bx0+(pl.s0[0]-bx0)*u, y=by0+(pl.s0[1]-37-by0)*u-Math.sin(u*Math.PI)*16;      // 橘子從木桶飛到頭上
-      IT.push({y:99,f:()=>{ D(g,"#e8861c",ri(x),ri(y),3); D(g,"#f9a63a",ri(x)-1,ri(y)-1,2); R(g,"#ffd48a",ri(x)-2,ri(y)-2,1,1); }}); });
+    plans.forEach(pl=>{ const u=(t-pl.pk)/.55; if(u<=0||u>=1) return; const bx0=GSPL.BRL[0]+[-4,1,5][pl.i], by0=GSPL.BRL[1]-22, x=bx0+(pl.s0[0]-1-bx0)*u, y=by0+(pl.s0[1]-34-by0)*u-Math.sin(u*Math.PI)*16;      // 橘子從木桶飛到頭上：大小跟頭上的橘子一樣（同一個畫法）
+      IT.push({y:99,f:()=>drawOrangeOnHead(g,ri(x)-1,ri(y)+37,0)}); });
+    gspItems(t).forEach(it=>{ const k=it.k, x=ri(it.x), y=ri(it.y); IT.push({y:it.air?99:(it.gz!=null?(it.gz-28)/32+.3:(it.y-28)/32-.25),f:()=>{ if(k==="ora"){ if(it.gz!=null||!it.air){ g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,x,ri(it.gz!=null?it.gz:it.y)+1,5,2); g.restore(); } drawOrangeOnHead(g,x-1,y+37,0); } else towelR(g,x-7,y,14); }}); });      /* 跌倒掉下來／被撿著／放回頭上的橘子和毛巾 */
     IT.push({y:-4.9,f:()=>drawSteam(g)},{y:Y0+.1,f:()=>drawPoolFx(g)});
+    // 被雪球打到：頭上黏雪、生氣表情；n2 的橘子被打飛進溫泉
+    plans.forEach(pl=>{ const o=pl.o, ht=HI[o.kind]; if(ht==null||t<ht||eq[pl.i].ph!=="pool") return; const age=t-ht, jx=(o.shs<=t&&t<o.shv)?((Math.floor(t*30)%2)?1:-1):0;
+      IT.push({y:o.y+.1,f:()=>{ const bx=ri(o.px)+jx, by=ri(o.fy)-3; E(g,"#c7d7ec",bx,by-10,6.5,4.5); E(g,"#f4f8fe",bx,by-11,5.8,3.8); R(g,"#fff",bx-3,by-14,3,1); R(g,"#f4f8fe",bx+6,by-7,2,2); R(g,"#f4f8fe",bx-8,by-9,2,2); R(g,"#c7d7ec",bx-2,by-6,3,1); { const ao=o.kind==="n1"?[-17,-42]:o.kind==="n2"?[18,-42]:[-17,-56]; gspEmo(g,"angry",bx+ao[0],by+ao[1],age,null,o.kind!=="n2"); } }}); });
+    { const o=GSPQ[3], ht=T.Th[1], u=(t-ht)/1.1, ex=o.px-15, ey=o.fy+2, oy=o.y+.1;      /* 橘子落在中間那隻的左下方（在它前面、左邊那隻後面） */
+      if(u>0&&u<1) IT.push({y:oy,f:()=>{ const x=o.px-1+(ex-(o.px-1))*u, y=(o.fy-36)+(ey-(o.fy-36))*u-Math.sin(u*Math.PI)*34; drawOrangeOnHead(g,ri(x)-1,ri(y)+37,0); }});
+      if(u>=1){ const a=t-(ht+1.1), bob=Math.round(Math.sin(t*2.2)*.6);
+        IT.push({y:oy,f:()=>{ g.save(); g.strokeStyle="rgba(255,255,255,.8)"; g.lineWidth=1; for(const d of [0,.25]){ const r=a-d; if(r<=0||r>.9) continue; g.globalAlpha=Math.max(0,1-r/.9); g.beginPath(); g.ellipse(ex,ey+3,3+r*13,1.5+r*5.5,0,0,7); g.stroke(); } g.restore();
+          for(let n=0;n<12;n++){ const tt=a-n*.01; if(tt<=0||tt>.6) continue; const d=n%2?1:-1, vx=d*(8+(n*7)%13), x=ex+vx*tt, y=ey-(26+(n*5)%16)*tt+.5*150*tt*tt; if(y>ey+4) continue; g.save(); g.globalAlpha=Math.min(1,(.6-tt)/.2); R(g,"#8fcdf0",ri(x),ri(y),2,3); R(g,"#fff",ri(x),ri(y),1,1); g.restore(); }
+          drawOrangeOnHead(g,ex-1,ey+bob+37,0); }}); } }
+    { const o=GSPQ[2], a=t-(T.Th[1]-.15); if(a>=0&&eq[plans.findIndex(p=>p.o===o)]&&eq[plans.findIndex(p=>p.o===o)].ph==="pool") IT.push({y:o.y+.1,f:()=>{ const bx=ri(o.px), by=ri(o.fy)-3; gspEmo(g,"sweat",bx+18,by-42,a,null,false); }}); }      // 沒被打到的右邊那隻：流汗氣泡
     // 吃東西的食物（跟著小精靈排圖層）
-    plans.forEach(pl=>{ const s=eq[pl.i]; if(s.ph==="eat"){ const u=Math.min(1,(t-pl.a6)/2.4), wx=s.x, wy=s.y; IT.push({y:pl.o.y+(pl.o.gy||0)+.08,f:()=>stIcon(g,pl.food,ri(wx+9),ri(wy-10),1.33*(1-.6*u))}); } });
-    IT.sort((a,b)=>a.y-b.y).forEach(it=>it.f());
+    plans.forEach(pl=>{ const s=eq[pl.i]; if(s.ph==="eat"){ const u=Math.min(1,(t-pl.a6)/pl.ed), wx=s.x, wy=s.y; IT.push({y:pl.o.y+(pl.o.gy||0)+.08,f:()=>stIcon(g,pl.food,ri(wx+9),ri(wy-10),1.33*(1-.6*u))}); } });
+    // 腳印、雪橇軌跡（最底層）
+    IT.push({y:-999,f:()=>{ gspPrints(g,t,plans); gspEndPrints(g,t); }});
+    // 打雪仗的兩隻（東邊空地）：先去滑一圈雪橇（紅色拉、藍色坐），回來才堆雪堆、口令、跑位、蓄力、跳起來丟、躲、補彈
+    { const sl=T.sled(t), cs=Math.cos(sl.ph), sg=cs>0?1:-1, al=1, p0=T.posOf(0,t), rope=t>=T.SB+T.dR&&t<T.SL1+.6, riding=t>=T.SL0&&t<T.SL1;
+      IT.push({y:(sl.y-28)/32,f:()=>{ g.save(); g.globalAlpha=al; g.save(); g.translate(ri(sl.x),ri(sl.y)); if(sg<0) g.scale(-1,1); drawSled(g,0,0); g.restore();
+        if(rope){ g.strokeStyle="#d09a2e"; g.lineWidth=1; g.beginPath(); { const kk=gcl(cs/.35,-1,1); g.moveTo(ri(sl.x+kk*21)+.5,ri(sl.y)+3.5); g.lineTo(ri(p0.x-kk*9)+.5,ri(p0.y-9)+.5); }      /* 繩子兩端依前進方向連續過渡（轉彎時不再左右手跳來跳去） */ g.stroke(); } g.restore(); }});
+      if(riding){ const a1=T.sled(t-.05), a2=T.sled(t+.05), v=Math.hypot(a2.x-a1.x,a2.y-a1.y)/.1, nn=gcl((v-40)/45,0,1), dir=-sg;
+        if(nn>0) IT.push({y:(sl.y-28)/32+.3,f:()=>{ const px=ri(sl.x), gy=ri(sl.y); g.save(); g.globalAlpha=.8+.2*nn; for(let i=0;i<4;i++){ const ln=8+((time*40+i*13)%12)*nn+4, yy=gy-26+i*7+((i*5)%3), x0=px+dir*(26+((time*70+i*21)%18)); R(g,i%2?"#4f86d6":"#6f9fe0",dir>0?x0:x0-ln,yy,ln,1); } g.restore(); }});      // 速度線（跟遊戲一樣）
+        const hh=n=>{ const v2=Math.sin(n*12.9898)*43758.5453; return v2-Math.floor(v2); };
+        for(let i=Math.floor((t-1.4-T.SL0)/.28);i<=Math.floor((t-T.SL0)/.28);i++){ if(i<0) continue; const ts=T.SL0+i*.28, age=t-ts; if(age<0||age>1.4||ts>=T.SL1) continue; const who=i%2, sp=T.posOf(who,ts), sq=T.sled(ts), sgq=Math.cos(sq.ph)>0?1:-1;
+          const nx=sp.x+(hh(i)-.5)*13+((hh(i+3)-.5)*.7-sgq*.5)*32*age, ny=sp.y-35+(-1.1-hh(i+7)*.6)*32*age+Math.round(Math.sin(age*6)*2), k=hh(i+11)<.5?0:1, col=["#ee9fb6","#7fb2dc","#f4c24a","#f8c4d4"][Math.floor(hh(i+17)*4)], a=age>1.0?Math.max(0,1-(age-1.0)/.4):1;
+          IT.push({y:999,f:()=>{ const x=ri(nx), y=ri(ny); g.save(); g.globalAlpha=a; D(g,"#fff",x,y+7,4); R(g,"#fff",x+2,y-1,3,9); if(k) R(g,"#fff",x+3,y-1,4,3); D(g,col,x,y+7,3); R(g,col,x+3,y,1,8); R(g,col,x+2,y+6,2,2); if(k){ R(g,col,x+4,y,3,1); R(g,col,x+6,y+1,1,2); } g.restore(); }}); } } }      // 音符♪♫（跟遊戲一樣的畫法）
+    if(fOk&&t>=T.E0){ const k=T.eRow(t), r=T.ERW[k], d=r.d, Xf=T.eX(k,t), Y=r.y, mv=t>r.ts&&t<r.ts+T.ED, hop=mv?Math.round(Math.abs(Math.sin(t*14))*2.5):0, face=d>0?-1:1, X=m=>Xf-d*T.EOFF[m], SHE=[GSN.D,GSN.C];      /* 藍色拉、紅色坐 */
+      IT.push({y:(Y-28)/32,f:()=>{ g.save(); g.translate(ri(X(1)),ri(Y)); if(d<0) g.scale(-1,1); drawSled(g,0,0); g.restore();
+        g.strokeStyle="#d09a2e"; g.lineWidth=1; g.beginPath(); g.moveTo(ri(X(1)+d*21)+.5,ri(Y)+3.5); g.lineTo(ri(X(0)-d*9)+.5,ri(Y-9)+.5); g.stroke();
+        if(mv){ g.save(); g.globalAlpha=.9; for(let i=0;i<4;i++){ const ln=10+((t*40+i*13)%12)+4, yy=Y-26+i*7+((i*5)%3), x0=X(1)-d*(26+((t*70+i*21)%18)); R(g,i%2?"#4f86d6":"#6f9fe0",d>0?x0-ln:x0,yy,ln,1); } g.restore(); } }});      // 雪橇＋拉繩（黃色連到紅色手套）＋速度線
+      IT.push({y:(Y-28)/32+.05,f:()=>{ gsnSp(g,SHE[0],X(0),Y,face,t,2.2,{hop,walk:mv?1:0}); }});
+      IT.push({y:(Y+6-28)/32+.05,f:()=>{ gsnSp(g,SHE[1],X(1),Y+6,face,t,3.3,{hop:0,walk:mv?1:0,lift:8}); }});
+      plans.forEach(pl=>{ const o=pl.o, bn=mv?Math.round(Math.abs(Math.sin(t*14+pl.i))*2.5):0, bx=ri(X(4-pl.i)), by=ri(Y-bn)-1;
+        IT.push({y:o.y+.1+(o.gy||0),f:()=>{ if(pl.i===0){ gspEmo(g,"awk",bx,by-52,Math.max(0,t-r.ts+.2),null,false); return; } E(g,"#c7d7ec",bx-7,by-8,2.6,1.9); E(g,"#f4f8fe",bx-7,by-8.6,2.1,1.4); E(g,"#c7d7ec",bx+7,by-15,2.4,1.8); E(g,"#f4f8fe",bx+7,by-15.6,1.9,1.3); R(g,"#fff",bx-8,by-10,1,1); R(g,"#fff",bx+6,by-17,1,1); gspEmo(g,"angry",bx,by-52,Math.max(0,t-r.ts+pl.i*.17),null,false); }}); });      // 臉上黏著雪、頭上生氣氣泡
+      IT.push({y:999,f:()=>{ T.eSay.forEach(q=>{ if(T.ERW[k].ts>q[1]||q[1]>T.ERW[k].ts+1.2) return; const ag=t-q[1]; if(ag<0||ag>=q[3]) return; galSay(g,q[2],ri(X(q[0]?1:0)),ri(Y)+(q[0]?6:0)-48,8.6,ag,q[3]); }); }});
+    }
+    if(fOk&&t>T.S1+.5&&t<T.Tpan+.6){ const SH=[GSN.C,GSN.D], FY=G.FY, pos=[T.posOf(0,t),T.posOf(1,t)], pk=gcl((t-(T.Fb+.2))/2.6,0,1)*1.2;
+      const BUB=[[[T.Fb+.4,1.0,"ち！"],[T.R0+.2,1.3,"よーい…"],[T.R0+2.8,1.2,"スタート！"]],[[T.Fb+1.3,1.0,"み！"],[T.R0+1.5,1.0,"せーの…"],[T.R0+2.8,1.2,"どん！"]]]; T.say.forEach(q=>BUB[q[0]].push([q[1],q[3],q[2]]));
+      [0,1].forEach(s=>{ const ps=pos[s], po=pos[1-s], fightF=po.x>ps.x?-1:1, dir=fightF===-1?1:-1, id=s?3.3:2.2, am=gspAmmo(t,s); let hop=0, hitJ=false, face=fightF;
+        if(t<T.SL1+.6){ const sl=T.sled(gcl(t,T.SL0,T.SL1)); face=Math.cos(sl.ph)>0?-1:1; if(t<T.SB+T.dR&&!s&&t>=T.SB) face=ps.x>T.pull(T.sled(T.SL0))[0]?1:-1; }
+        if(ps.mv) hop=Math.round(Math.abs(Math.sin(t*16))*2.5);
+        let back=false; if(t<T.SLE&&(ps.mv||ps.ride)){ const pa=T.posOf(s,t-.04), pb=T.posOf(s,t+.04), vx=pb.x-pa.x, vy=pb.y-pa.y, vl=Math.hypot(vx,vy)||1; back=vy<0&&-vy/vl>.55; }      // 往上走／往北滑：用背面圖
+        if(s===1&&t>=T.SL0&&t<T.SL1){ let bi=0; T.say.forEach(q=>{ if(q[0]!==1) return; const kb=bi++; if(kb%2===0&&t>=q[1]+.05&&t<q[1]+.4) hop=Math.max(hop,Math.round(5*Math.sin((t-q[1]-.05)/.35*Math.PI))); }); }      // 坐在雪橇上的藍色：偶爾叫的時候小跳一下
+        for(let r=0;r<6;r++){ const u=(t-(T.TK(s+2*r)-.05))/.4; if(u>0&&u<1) hop=Math.max(hop,Math.round(8*Math.sin(u*Math.PI))); }
+        { const u=(t-(T.R0+2.8))/.4; if(u>0&&u<1) hop=Math.max(hop,Math.round(8*Math.sin(u*Math.PI))); }
+        if(t>T.Fb+.3&&t<T.Fb+2.8){ const ph=((t-T.Fb-.3+s*.3)%.6)/.6; hop=Math.max(hop,Math.round(3*Math.sin(ph*Math.PI))); }
+        for(let k=0;k<12;k++){ if((k%2)===s||GSPR[k]!=="h") continue; const ti=T.TK(k)+gspFl(k); if(t>=ti&&t<ti+.35) hitJ=true; }
+        IT.push({y:(ps.y-28)/32+.05,f:()=>{ const fy=gsnSp(g,SH[s],ps.x,ps.y,face,t,id,{hop,shake:hitJ,walk:ps.mv?1:0,lift:ps.ride?8:0,back}), hb=fy-32, nn=t<T.R0?0:am.n, n=am.wd>0?nn-1:nn, fx=ri(ps.x), top=hb-n*9-4;
+          for(let i=0;i<n;i++) drawSnowBall(g,fx,hb-i*9,5);
+          if(am.wd>0){ const y0=hb-n*9, e=am.wd*am.wd; drawSnowBall(g,Math.round(fx+dir*9*e),Math.round(y0+(fy-13-y0)*e),5); }
+          let said=false; for(const b of BUB[s]){ const ag=t-b[0]; if(ag>=0&&ag<b[1]){ galSay(g,b[2],fx,top,8.6,ag,b[1]); said=true; break; } }
+          if(!said){ for(let r=0;r<6;r++){ const ag=t-(T.TK(s+2*r)-.55); if(ag>=0&&ag<1.0){ galSay(g,GSPSAY[s][r%3],fx,top,8.6,ag,1.0); said=true; break; } } }
+          if(!said){ for(let k=0;k<12;k++){ if((k%2)===s||GSPR[k]!=="h") continue; const ag=t-(T.TK(k)+gspFl(k)); if(ag>=0&&ag<.9){ galSay(g,s?"ぷっ！":"やったな！",fx,top,8.6,ag,.9); said=true; break; } } }
+          if(!said){ const rl=t-(T.RL+.9); if(rl>=0&&rl<1.2) galSay(g,"ち♡",fx,top,8.6,rl,1.2); } }});
+        if(t>=T.Fb) IT.push({y:(FY+1-28)/32,f:()=>drawSnowPile(g,G.PX[s],FY+1,pk)}); });
+      for(let k=0;k<12;k++){ const s=k%2, o=1-s, tk=T.TK(k), fl=gspFl(k), u=(t-tk)/fl; if(u<0||u>1) continue; const r=GSPR[k], A=T.posOf(s,tk), B0=T.posOf(o,tk), dir=B0.x>A.x?1:-1, x0=A.x+dir*9, y0=A.y-19, Bt=T.posOf(o,r==="h"?tk+fl:tk);
+        const x1=r==="f"?x0-170:Bt.x, y1=r==="f"?A.y-4:r==="h"?Bt.y-17:Bt.y-2, gy1=r==="f"?A.y:Bt.y, x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-4*(r==="f"?9:16)*u*(1-u), sgy=A.y+(gy1-A.y)*u+2;
+        IT.push({y:50,f:()=>{ g.save(); g.globalCompositeOperation="multiply"; E(g,SHD_SNOW,ri(x),ri(sgy),5-Math.min(2,Math.max(0,(sgy-y)/20)),2); g.restore(); drawSnowBall(g,ri(x),ri(y),5); }}); }
+      for(let k=0;k<12;k++){ const s=k%2, o=1-s, tk=T.TK(k), r=GSPR[k], ti=tk+gspFl(k); if(r==="f"||t<ti||t>ti+.6) continue; const Bt=T.posOf(o,r==="h"?ti:tk), x=Bt.x, y=r==="h"?Bt.y-17:Bt.y-2; IT.push({y:51,f:()=>gspBurst(g,x,y,t-ti,r==="h"?9:5,k)}); }
+      for(let k=0;k<12;k++){ const s=k%2, o=1-s, tk=T.TK(k), r=GSPR[k], ti=tk+gspFl(k); if(r==="f"||t<ti) continue; const Bt=T.posOf(o,r==="h"?ti:tk), a=t-ti, fade=1-gcl((t-(T.Tpan-.2))/.8,0,1); IT.push({y:(Bt.y-28)/32-.3,f:()=>gspDebris(g,Bt.x,Bt.y,a,k,fade)}); }      // 落地的雪球殘骸
+    }
+    { const _o=drawSpOcc0; drawSpOcc0=gspOcc0; try{ IT.sort((a,b)=>a.y-b.y).forEach(it=>it.f()); } finally { drawSpOcc0=_o; } }      // 小精靈的影子改成跟畫廊一一樣的「色彩增值」橢圓
     // 樹上掉雪
-    { const per=7.5, k=Math.floor((t+1.2)/per), d0=(t+1.2)-k*per-2.0; if(d0>0&&d0<4.5){ const cx=594, gyy=-126, rr=(n)=>{ const v=Math.sin((k*31+n)*12.9898)*43758.5453; return v-Math.floor(v); };
-      for(let n=0;n<14;n++){ const px=cx+(rr(n)-.5)*34, py=-202+(rr(n+40)-.3)*14, dl=rr(n+80)*.35, sz=2+Math.floor(rr(n+120)*3), land=gyy+rr(n+160)*8, tt=d0-dl; if(tt<=0) continue; const y=py+.5*260*tt*tt; if(y>=land) continue; R(g,"#fff",px,y,sz,sz); R(g,"#c7d7ec",px,y+sz-1,sz,1); }
-      if(d0>.7){ const a=Math.max(0,1-(d0-.7)/3.6); g.save(); g.globalAlpha=a; E(g,"#c7d7ec",cx,gyy,12,4); E(g,"#f4f8fe",cx-1,gyy-1,11,3); g.restore(); } } }
-    // 小精靈的氣泡（要吃什麼）、食物飛過去、愛心、吃完的叫聲
-    plans.forEach(pl=>{ const dr=t-pl.a1; if(dr<0||dr>1.2) return; const rr=(n)=>{ const v=Math.sin((pl.i*17+n)*12.9898)*43758.5453; return v-Math.floor(v); };      // 上岸抖水的水珠
-      for(let n=0;n<16;n++){ const ts=n/16*.7, tt=dr-ts; if(tt<=0||tt>.5) continue; const d=n%2?1:-1, vx=d*(16+rr(n)*20), vy=-(10+rr(n+30)*14), x=pl.ex+d*(9+rr(n+60)*5)+vx*tt, y=pl.ey-14+rr(n+90)*8+vy*tt+.5*90*tt*tt; g.save(); g.globalAlpha=Math.min(1,(.5-tt)/.2); R(g,"#8fcdf0",ri(x),ri(y),3,4); R(g,"#fff",ri(x),ri(y),1,2); g.restore(); } });
-    plans.forEach(pl=>{ const s=eq[pl.i], o=pl.o; if(s.ph==="pool"||t<G.TS+1.0) return; const wx=s.x, wy=s.y;
-      if((s.ph==="eat"&&t-pl.a6<2.0)){ const im=emoSheet("heart",false); if(im&&(im.getContext||(im.complete&&im.naturalWidth))){ const age=t-pl.a6, sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fade=age>1.6?Math.max(0,(2.0-age)/.4):1, fr=Math.floor(age*5)%4; g.save(); g.globalAlpha=fade; g.translate(ri(wx)+31,ri(wy)-50); g.scale(sc*2/3,sc*2/3); g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); g.restore(); } }
-      if(s.ph==="done"&&t-pl.a7<1.3) galSay(g,o.kind==="n2"?"みー♡":"ちー♡",ri(wx),ri(wy)-58,8.6,t-pl.a7,1.3); });
+    { const per=7.5, k=Math.floor((t+1.2)/per), d0=(t+1.2)-k*per-2.0; if(d0>0&&d0<4.5){ const cx2=594, gyy=-126, rr=(n)=>{ const v=Math.sin((k*31+n)*12.9898)*43758.5453; return v-Math.floor(v); };
+      for(let n=0;n<14;n++){ const px=cx2+(rr(n)-.5)*34, py=-202+(rr(n+40)-.3)*14, dl=rr(n+80)*.35, sz=2+Math.floor(rr(n+120)*3), land=gyy+rr(n+160)*8, tt=d0-dl; if(tt<=0) continue; const y=py+.5*260*tt*tt; if(y>=land) continue; R(g,"#fff",px,y,sz,sz); R(g,"#c7d7ec",px,y+sz-1,sz,1); }
+      if(d0>.7){ const a=Math.max(0,1-(d0-.7)/3.6); g.save(); g.globalAlpha=a; E(g,"#c7d7ec",cx2,gyy,12,4); E(g,"#f4f8fe",cx2-1,gyy-1,11,3); g.restore(); } } }
+    // 氣泡（泡湯開心叫聲、上岸抖水、愛心、吃完的叫聲）
+    plans.forEach(pl=>{ const o=pl.o; for(const n of [0,1]){ const ag=t-T.VT(pl.i,n); if(ag>=0&&ag<1.2) galSay(g,o.kind==="n2"?"み♡":(pl.i===1?"ちー♡":"ち♡"),ri(o.px),ri(o.fy)+(o.orange?-58:-49),8.6,ag,1.2); } });
+    plans.forEach(pl=>{ const dr=t-pl.a1; if(dr<0||dr>1.6) return; const rr=(n)=>{ const v=Math.sin((pl.i*17+n)*12.9898)*43758.5453; return v-Math.floor(v); };      // 上岸抖水的水珠
+      for(let n=0;n<16;n++){ const ts=n/16*1.0, tt=dr-ts; if(tt<=0||tt>.5) continue; const d=n%2?1:-1, vx=d*(16+rr(n)*20), vy=-(10+rr(n+30)*14), x=pl.ex+d*(9+rr(n+60)*5)+vx*tt, y=pl.ey-14+rr(n+90)*8+vy*tt+.5*90*tt*tt; g.save(); g.globalAlpha=Math.min(1,(.5-tt)/.2); R(g,"#8fcdf0",ri(x),ri(y),3,4); R(g,"#fff",ri(x),ri(y),1,2); g.restore(); } });
+    { const FL=plans[0].F; FL.say.forEach(q=>{ const pl=plans.find(p=>p.o.kind===q[0]), s=eq[pl.i], ag=t-q[1]; if(ag<0||ag>=q[3]||s.ph==="pool") return; galSay(g,q[2],ri(s.x),ri(s.y)-(s.lie>.5?32:(pl.o.orange?56:46)),8.6,ag,q[3]); });
+      { const pl=plans.find(p=>p.role==="fz"), s=eq[pl.i], a=t-(FL.tf+.15), ly=s.lie>.5; if(s.ph!=="pool"&&a>=0&&t<FL.tu+.6) gspEmo(g,"cry",ri(s.x)+13,ri(s.y)-(s.lie>.3?42:52),a,.55,false);      /* 哭哭氣泡：一跌倒就冒出來，站起來才收 */
+        { const pl3=plans.find(p=>p.role==="fz"), s3=eq[pl3.i], ah=t-(FL.tu+2.3); if(s3.ph!=="pool"&&ah>=0&&ah<1.8) gspEmo(g,"heart",ri(s3.x)+13,ri(s3.y)-52,ah,.55,false); }      /* 站起來後：中間那隻冒愛心氣泡 */
+        { const pl2=plans.find(p=>p.role==="fz"), s2=eq[pl2.i], ag=t-FL.tf; if(ag>=0&&ag<1.1&&s2.ph!=="pool"){ gspBurst(g,ri(s2.x),ri(s2.y)-2,ag-.1,9,5); } }      /* 跌倒：雪塵 */
+        FL.pat.hL.map(d=>FL.tpa+d).concat(FL.pat.hR.map(d=>FL.tpa+d),[FL.tu+1.0,FL.tu+1.7]).forEach((d,k)=>{ const ag=t-d; if(ag<0||ag>.8) return; g.save(); g.globalAlpha=1-ag/.8; for(let n=0;n<3;n++){ const xx=ri(s.x)+(n-1)*7, yy=ri(s.y)-(s.lie>.3?30:50)-ri(ag*14)-(n%2)*4; R(g,"#f08aa8",xx,yy,2,2); R(g,"#f08aa8",xx+2,yy,2,2); R(g,"#f08aa8",xx+1,yy+2,2,1); } g.restore(); }); } }
+    plans.forEach(pl=>{ const s=eq[pl.i], o=pl.o; if(s.ph==="pool") return; const by=o.orange?-56:-46, vt=o.kind==="n2"?"み♡":"ち♡", ag1=t-(pl.a1+1.05), ag2=t-pl.askT;
+      if(ag1>=0&&ag1<1.0) galSay(g,vt,ri(s.x),ri(s.y)+by,8.6,ag1,1.0);      /* 抖完水：開心跳＋叫聲 */
+      if(ag2>=0&&ag2<pl.askD) galSay(g,o.kind==="n2"?"みー！":"ちー！",ri(s.x),ri(s.y)+by,8.6,ag2,pl.askD); });      /* 點餐：叫一聲 */
+    plans.forEach(pl=>{ const s=eq[pl.i], o=pl.o; if(s.ph==="pool") return; const wx=s.x, wy=s.y;
+      if((s.ph==="eat"&&t-pl.a6<1.8)){ const im=emoSheet("heart",false); if(im&&(im.getContext||(im.complete&&im.naturalWidth))){ const age=t-pl.a6, sc=age<.2?.2+1.0*(age/.2):age<.32?1.2-.2*((age-.2)/.12):1, fade=age>1.4?Math.max(0,(1.8-age)/.4):1, fr=Math.floor(age*5)%4; g.save(); g.globalAlpha=fade; g.translate(ri(wx)+31,ri(wy)-50); g.scale(sc*2/3,sc*2/3); g.imageSmoothingEnabled=false; g.drawImage(im,fr*56,0,56,36,-28,-16,56,36); g.restore(); } }
+      if(s.ph==="done"&&t-pl.a7<1.3) galSay(g,o.kind==="n2"?"みー♡":"ちー♡",ri(wx),ri(wy)-(o.orange?56:46),8.6,t-pl.a7,1.3); });
     g.restore();
+    // 左邊畫面外的小精靈被打到：畫面最左邊冒出生氣氣泡
+    if(t>=T.Th[0]&&t<T.Tpan+.35){ const a=t-T.Th[0]; g.save(); g.globalAlpha=t>T.Tpan?Math.max(0,1-(t-T.Tpan)/.35):1; gspEmo(g,"angry",22,H/2+(-148-cy)*cz,a,.8); g.restore(); }
+    // 快速轉場：鏡頭很快時畫速度線
+    { const v=(gspCamF(t+.03)[0]-gspCamF(t-.03)[0])/.06, av=Math.abs(v); if(av>140){ g.save(); for(let i=0;i<9;i++){ const y=((i*61+Math.floor(t*30)*17)%H), ln=Math.min(60,av*.12)*(.5+(i*7%5)/5), x=((i*43+Math.floor(t*30)*29)%W); g.globalAlpha=Math.min(.7,(av-140)/200); g.fillStyle="#fff"; g.fillRect(ri(x),ri(y),ri(ln),1); } g.restore(); } }
     // 空中飄的小雪花（下面接著做循環轉場）
-    for(let i=0;i<34;i++){ const sp=7+(i*13)%9, x=((i*61)%GSPW.W+Math.sin(t*.9+i)*5+GSPW.W*10)%GSPW.W, y=((t*sp+i*47)%(GSPW.H+10))-5; g.fillStyle="rgba(255,255,255,"+(.55+(i%3)*.15)+")"; g.fillRect(Math.round(x),Math.round(y),i%4===0?2:1,i%4===0?2:1); }
-    const fa=an?Math.max(gcl((t-(G.LOOP-.7))/.6,0,1),gcl(1-t/.6,0,1)):0; if(fa>0){ g.fillStyle="rgba(238,244,251,"+fa+")"; g.fillRect(0,0,GSPW.W,GSPW.H); }      // 轉場：先淡成雪白、再顯出開頭
+    for(let i=0;i<20;i++){ const sp=7+(i*13)%9, x=((i*61)%W+Math.sin(t*.9+i)*5+W*10)%W, y=((t*sp+i*47)%(H+10))-5; g.fillStyle="rgba(255,255,255,"+(.55+(i%3)*.15)+")"; g.fillRect(Math.round(x),Math.round(y),i%4===0?2:1,i%4===0?2:1); }
+    const fe=t<T.E0?gcl((t-(T.E0-.6))/.6,0,1):gcl(1-(t-T.E0)/.6,0,1), fa=an?Math.max(gcl((t-(T.LOOP-.7))/.6,0,1),gcl(1-t/.6,0,1),fe):0; if(fa>0){ g.fillStyle="rgba(238,244,251,"+fa+")"; g.fillRect(0,0,W,H); }      // 轉場：先淡成雪白、再顯出開頭（結尾追逐前後也各淡一次）
   } finally { time=_tm; try{ g.restore(); }catch(_){ } }
 }
+
+function galSpringDraw(g){      /* 畫面底部多一條放浮水印的白邊（跟畫廊一一樣） */
+  g.save(); g.beginPath(); g.rect(0,0,GSPW.W,GSPW.H); g.clip(); try{ galSpringDraw0(g); } finally { g.restore(); }
+  g.save(); g.fillStyle="#eef4fb"; g.fillRect(0,GSPW.H,GSPW.W,GSNWM); g.fillStyle="#9aa6bf"; g.font="7px 'Noto Sans TC',system-ui,sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("@nonbiriiii0204",GSPW.W/2,GSPW.H+GSNWM/2+.5); g.restore();
+}
 const GALS=[
- {title:"雪地小精靈",sub:"烤棉花糖、躺出雪天使、堆好大的雪人……\n咦？雪橇來了！？",draw:galSnowDraw,h:GH+GSNWM,end:Math.round((GSNL.END-GSNL.TS+PKD.END+.7+2)*10)/10,bgm:"gallery",bgmK:gsnBgmK,snd:gsnSnd},
- {title:"泡溫泉",sub:"ふぅ〜♡ ぽかぽか……\n泡完湯去攤位買點心，吃飽再泡～",draw:galSpringDraw,w:GSPW.W,h:GSPW.H,sc:GSPW.SC,ts:GSPL.TS,loop:GSPL.LOOP,bgm:"snow",snd:gspSnd}
+ {title:"雪地小精靈",sub:"烤棉花糖、躺出雪天使、堆好大的雪人……\n咦？雪橇來了！？",draw:galSnowDraw,h:GH+GSNWM,end:Math.round((GSNL.END-GSNL.TS+PKD.END+.7+4)*10)/10,bgm:"gallery",bgmK:gsnBgmK,snd:gsnSnd},
+ {title:"泡溫泉",sub:"ふぅ〜♡ ぽかぽか……\n泡完湯去攤位買點心，吃飽再泡～",draw:galSpringDraw,w:GSPW.W,h:GSPW.H+GSNWM,sc:GSPW.SC,ts:GSPL.TS,loop:GSPL.LOOP,bgmSeg:gspBgmSeg,bgmK:gspBgmK,snd:gspSnd}
 ];
 /* 第 1 幅 BGM 切換：A＝gallery1（音量 ×1.6）、B＝gallery2（×1.0）；選擇記在 localStorage wg_galtrk */
 const GALTRK=[["audio/gallery1.mp3",1.6,"A"],["audio/gallery2.mp3",1.0,"B"]]; let galTrk=0;      // 她選定 A（gallery1）：不再有切換按鈕
@@ -8771,28 +9155,29 @@ function galTrkSet(k,card){ galTrk=k; try{ localStorage.setItem("wg_galtrk",Stri
 galTrkApply();
 /* ───── 畫廊的音樂與音效：每一幅各自的 BGM；音效照遊戲裡現成的（叫聲 voiceSyl、腳步 playStep、雪球／落地／水聲 sfx）；要先開遊戲音樂才會有聲 ───── */
 const GSND={t:null,acc:{},l:0};
-function galBgmOn(S,e,card){ try{ if(S&&S.bgm){ GALBG.on=true; GALBG.m=S.bgm; const L=card?card.loop:GSNL.LOOP, ts=card?card.ts:(S.ts||0); GALBG.k=S.bgmK?S.bgmK(((e||0)+ts)%L):1; miniMusic(S.bgm); const f=FCH[S.bgm]; if(f&&!f.bad){ f.v=f.t; fSetVol(f,f.v); } } }catch(_){ } }      // 音樂一開始就是完整音量（不慢慢淡入）
-function galBgmSeek(S,e){ try{ if(!S||!S.bgm) return; const m=S.bgm, c=fch(m); if(c.i!==0){ c.i=0; c.el.src=audioSrc(FM[m][0]); } c.el.currentTime=Math.max(0,e); if(GALBG.on&&c.want) c.el.play().catch(()=>{}); }catch(_){ } }      // 音樂跳到跟動畫同一秒（像影片）
+function galBgmOn(S,e,card){ try{ if(S&&S.bgmSeg){ GALBG.seg=""; return; } if(S&&S.bgm){ GALBG.on=true; GALBG.m=S.bgm; const L=card?card.loop:GSNL.LOOP, ts=card?card.ts:(S.ts||0); GALBG.k=S.bgmK?S.bgmK(((e||0)+ts)%L):1; miniMusic(S.bgm); const f=FCH[S.bgm]; if(f&&!f.bad){ f.v=f.t; fSetVol(f,f.v); } } }catch(_){ } }      // 音樂一開始就是完整音量（不慢慢淡入）
+function galBgmSeek(S,e){ try{ if(S&&S.bgmSeg){ GALBG.seg=""; galBgmSegApply(S,e,true); return; } if(!S||!S.bgm) return; const m=S.bgm, c=fch(m); if(c.i!==0){ c.i=0; c.el.src=audioSrc(FM[m][0]); } c.el.currentTime=Math.max(0,e); if(GALBG.on&&c.want) c.el.play().catch(()=>{}); }catch(_){ } }      // 音樂跳到跟動畫同一秒（像影片）
 function galBgmHalt(){ try{ const f=FCH[GALBG.m]; if(f){ f.t=0; f.v=0; f.want=false; fSetVol(f,0); f.el.pause(); } }catch(_){ } }      // 立刻停（不淡出），位置留著
 function galBgmRestart_old(S){ try{ if(!S||!S.bgm) return; const m=S.bgm, c=fch(m); if(c.i!==0){ c.i=0; c.el.src=FM[m][0]; } c.el.currentTime=0; if(GALBG.on&&c.want) c.el.play().catch(()=>{}); }catch(_){ } }      // 音樂從頭播（拖回 0 秒或從頭按播放）
 function galBgmOff(){ try{ if(GALBG.on){ const m=GALBG.m; GALBG.on=false; GALBG.k=1; if(MINI.want===m){ miniMusic(null); if(GAL_ON&&MUSIC.el) MUSIC.el.pause(); } } }catch(_){ } }
 function gEv(ta,tb,te,L){ if(ta==null) return false; if(tb>=ta) return te>ta&&te<=tb; return te>ta||te<=tb; }      // te 這個時間點有沒有剛好在這一幀跨過（含循環接回開頭）
 function galAudioTick(i,dt){ const S=GALS[i], c=GCARDS[i]; if(!S||!c) return; const L=c.loop, tb=(GALT+c.ts)%L; let ta=GSND.t;
   if(ta!=null&&(((tb-ta)+L)%L)>.6) ta=null;      // 跳太遠（拖進度條、切到背景）就不補播
+  if(S.bgmSeg){ const e=GALT%L; galBgmSegApply(S,e,false); const sg=S.bgmSeg(e), f=sg&&FCH[sg.m]; if(f&&f.i===sg.i&&!f.bad&&!f.el.paused&&f.el.readyState>=3){ const w=e-sg.t0; if(w<(f.el.duration||1e9)-.8&&Math.abs(f.el.currentTime-w)>.5) try{ f.el.currentTime=w; }catch(_){ } } }
   if(S.bgm){ const f=FCH[S.bgm]; if(f&&f.i===0&&!f.bad&&!f.el.paused&&f.el.readyState>=3){ const e=GALT%L; if(Math.abs(f.el.currentTime-e)>.4) try{ f.el.currentTime=e; }catch(_){ } } }      // 音樂時間＝動畫時間（循環接回開頭時音樂也回到 0）
   if(S.bgmK){ GALBG.k=S.bgmK(tb); const f=FCH[GALBG.m]; if(f) fSetVol(f,f.v); }
   if(S.snd){ const o=GALSFX; GALSFX=true; try{ S.snd(ta,tb,dt,L); }catch(_){ } GALSFX=o; } GSND.t=tb; }
 function gSfx(name,v){ const o=GALSFX; GALSFX=true; SFXV=v==null?1:v; try{ sfx(name); }catch(_){ } SFXV=1; GALSFX=o; }
 function galStepSnd(key,on,dt,per,off,fn){ const a=GSND.acc; if(!on){ a[key]=null; return; } a[key]=(a[key]==null?(off||0):a[key])-dt; if(a[key]<=0){ a[key]=per; const o=GALSFX; GALSFX=true; try{ fn?fn():playStep("snow"); }catch(_){ } GALSFX=o; } }
-function galCry(txt,f0,vol){ const o=GALSFX; GALSFX=true; try{ if(!$("musicChk").checked||!audioCtx()) return; let vt=txt; if(!/[ちみ]/.test(txt)){ const n=Math.max(1,Math.min(3,Math.ceil([...txt.replace(/[\s…・〜～♪♡♥！？!?]/g,"")].length/3))); vt=["み","ち","み"].slice(0,n).join("")+(/[！!]/.test(txt)?"！":""); }
-  const ch=[...vt]; let k=0; const t=actx.currentTime+.01; ch.forEach((c,i)=>{ if(c==="ち"||c==="み"){ const nx=ch[i+1], acc=nx==="！"||nx==="!", fall=nx==="〜"||nx==="ー"?false:(Math.random()<.28&&!acc); voiceSyl("mi",t+k*.17,f0*(1+k*.06),acc,vol||1,0,fall); k++; } }); }catch(_){ } GALSFX=o; }      // 跟遊戲裡小精靈冒氣泡時的叫聲同一套
+function galCry(txt,f0,vol,pan){ const o=GALSFX; GALSFX=true; try{ if(!$("musicChk").checked||!audioCtx()) return; let vt=txt; if(!/[ちみ]/.test(txt)){ const n=Math.max(1,Math.min(3,Math.ceil([...txt.replace(/[\s…・〜～♪♡♥！？!?]/g,"")].length/3))); vt=["み","ち","み"].slice(0,n).join("")+(/[！!]/.test(txt)?"！":""); }
+  const ch=[...vt]; let k=0; const t=actx.currentTime+.01; ch.forEach((c,i)=>{ if(c==="ち"||c==="み"){ const nx=ch[i+1], acc=nx==="！"||nx==="!", fall=nx==="〜"||nx==="ー"?false:(Math.random()<.28&&!acc); voiceSyl("mi",t+k*.17,f0*(1+k*.06),acc,vol||1,pan||0,fall); k++; } }); }catch(_){ } GALSFX=o; }      // 跟遊戲裡小精靈冒氣泡時的叫聲同一套
 function galSweep(f0,f1,dur,v,q){ const o=GALSFX; GALSFX=true; try{ if(!MUSIC.on) return; const c=audioCtx(); if(!c) return; const n=c.currentTime, src=stepNoiseSrc(c); src.loop=true; const bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.setValueAtTime(f0,n); bp.frequency.linearRampToValueAtTime(f1,n+dur); bp.Q.value=q||.7;
   const h=c.createGain(); h.gain.setValueAtTime(.0001,n); h.gain.exponentialRampToValueAtTime(Math.max(.0002,v),n+dur*.8); h.gain.exponentialRampToValueAtTime(.0001,n+dur); src.connect(bp); bp.connect(h); h.connect(sfxOut(c)); src.start(n); src.stop(n+dur+.05); }catch(_){ } GALSFX=o; }      // 一陣風／雪橇滑過：帶通雜訊慢慢變大再收掉
 function galWind(dur,f0,f1,v,seed){ const o=GALSFX; GALSFX=true; try{ if(!MUSIC.on) return; const c=audioCtx(); if(!c) return; const n=c.currentTime, src=stepNoiseSrc(c); src.loop=true; const lp=c.createBiquadFilter(); lp.type="lowpass"; lp.Q.value=.4; lp.frequency.setValueAtTime(f0,n); lp.frequency.linearRampToValueAtTime(f1,n+dur*.6); lp.frequency.linearRampToValueAtTime(f0*1.1,n+dur);
   const hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=120; hp.Q.value=.3;
   const h=c.createGain(); h.gain.setValueAtTime(.0001,n); h.gain.linearRampToValueAtTime(v,n+.28); h.gain.linearRampToValueAtTime(v*.8,n+.5); h.gain.linearRampToValueAtTime(v*.25,n+dur*.65); h.gain.linearRampToValueAtTime(.0001,n+dur);      // 一下子變大聲，然後慢慢變小
   src.connect(hp); hp.connect(lp); lp.connect(h); h.connect(sfxOut(c)); src.start(n); src.stop(n+dur+.05); }catch(_){ } GALSFX=o; }      // 風聲：低沉柔和的「呼——呼——」（低通雜訊、慢慢起伏），沒有高頻刺耳的嘶聲
-function gsnBgmK(t){ const L=GSNL; if(t>=L.HINT&&t<L.END) return 0; if(t>=L.END){ const u=gcl((t-L.END)/6,0,1); return u*u*(3-2*u); } return 1; }      // 雪花飄來那刻 BGM 馬上降到 0，撞壞雪人後仍是 0，結尾才用 6 秒慢慢回來
+function gsnBgmK(t){ const L=GSNL; if(t>=L.HINT&&t<L.END) return 0; if(t>=L.END){ const u=gcl((t-L.END)/6,0,1), EI=L.END+PKD.END+.7+4, v=gcl((EI-t)/3.5,0,1); return u*u*(3-2*u)*v*v*(3-2*v); } return 1; }      // 結尾最後 3.5 秒音樂淡出到 0（EI＝畫廊一播放結束點，內部時間）      // 雪花飄來那刻 BGM 馬上降到 0，撞壞雪人後仍是 0，結尾才用 6 秒慢慢回來
 function gsnSnd(ta,tb,dt,LP){
   const L=GSNL, TH=L.TH, ev=te=>gEv(ta,tb,te,LP), P=gsnPose(tb), F0={A:840,B:900,pc:780};
   if(!GSAYS.length) GSAYS.push(...gsnSayDefs());
@@ -8816,15 +9201,41 @@ function gsnSnd(ta,tb,dt,LP){
     for(const [i,tx,t0] of PKD.BUB) if(ev(E0+PKD.P0+i*PKD.GAP+t0)) galCry(tx,F4[i],1);
     for(const [i,tx] of PKD.HB) if(ev(E0+PKD.HT+i*.07)) galCry(tx,F4[i],1); }      // 探頭的叫聲
 }
+function gspStep(){ const c=audioCtx(); if(c){ SFXV=.55; snNoise(c,c.currentTime,.1,2300,.8,.07); SFXV=1; } }      // 畫廊二專用的輕輕雪地腳步（沙、沙；不用遊戲那個低沉的咚）
 function gspSnd(ta,tb,dt,LP){
-  const ev=te=>gEv(ta,tb,te,LP), plans=[0,1,2].map(gspPlan), sp=GSPL.SP, F0=[840,900,780];
-  plans.forEach(pl=>{ const k=pl.i, nm=pl.o.kind;
-    if(ev(pl.pk)) gSfx("pick",.8); if(ev(pl.pk+.55)) gSfx("pop",1);      // 從木桶拿橘子放頭上
-    galStepSnd("e"+k,tb>=pl.en&&tb<pl.edT,dt,.46,0); if(ev(pl.edT)) gSfx("pIn",.9);      // 走回溫泉：雪地腳步、踏進池水
-    if(ev(pl.a1)) gSfx("pOut",.9); if(ev(pl.a1+.15)||ev(pl.a1+.4)) gSfx("pHit",.35);      // 上岸、抖水
-    galStepSnd("s"+k,tb>=pl.a2&&tb<pl.a3,dt,.46,0); galStepSnd("r"+k,tb>=pl.a8&&tb<pl.ab,dt,.46,0);      // 去攤位、去木桶（雪地腳步）
-    if(ev(pl.a6)) gSfx("good",.9); if(ev(pl.a7)) galCry(nm==="n2"?"みー♡":"ちー♡",nm==="n1"?F0[0]:nm==="n2"?F0[1]:F0[2],1);      // 吃到、吃完「ちー♡」
+  const plans=gspBuild(); if(!plans) return; const T=GSPT, ev=te=>gEv(ta,tb,te,LP), F0=[960,1040,740], PN={n1:-.5,n2:.5,n3:0};
+  plans.forEach(pl=>{ const k=pl.i, nm=pl.o.kind, fi=nm==="n1"?F0[0]:nm==="n2"?F0[1]:F0[2], s=gspPos(pl,tb), mvg=s.ph!=="pool"&&s.moving, inP=mvg&&gspInPool(s.x,s.y,-14);
+    for(const n of [0,1]) if(ev(T.VT(k,n))) galCry(nm==="n2"?"み♡":"ち♡",fi,1,PN[nm]);      // 泡湯開心的叫聲
+    if(ev(pl.pk+.55)) gSfx("pick",.8);      // 橘子落到頭上：用「叮」的拿取音
+    galStepSnd("w"+k,inP,dt,.8,k*.2,gspWade); galStepSnd("e"+k,mvg&&!inP,dt,.46,k*.15);      // 溫泉裡移動＝水聲；雪地上走＝輕輕的沙沙聲
+    { const FL=pl.F; if(pl.role==="fz"){ if(ev(FL.tf+.1)){ galCry("あっ！",fi,.9,PN[nm]); gSfx("snowLand",.8); } if(ev(FL.tf+.35)) gSfx("pop",.6); if(ev(FL.tu+1.0)||ev(FL.tu+1.7)) gSfx("pop",.4); if(ev(FL.tu+2.8)) galCry("み♡",fi,.8,PN[nm]); if(ev(FL.tp0+2.7)) galCry("み♡",fi,.8,PN[nm]); if(ev(FL.pl.ora+.5)) gSfx("pick",.7); }
+      else { if(ev(FL.tf+.4)) galCry("！",fi,.7,PN[nm]); FL.pat[pl.role].forEach(d=>{ if(ev(FL.tpa+d)){ galCry("ち！",fi*1.1,.6,PN[nm]); gSfx("pop",.45); } }); if(pl.role==="hL"&&ev(FL.tu+.9)) galCry("だいじょうぶ？",fi,.7,PN[nm]); if(pl.role==="hR"&&ev(FL.tu+1.7)) galCry("よしよし♡",fi,.7,PN[nm]); if(ev(FL.tp0+FL.off[pl.role]+1.0)) gSfx("pop",.7); if(ev(FL.pl[pl.role==="hL"?"tow":"ora"]+.5)) gSfx("pick",.7); } }
+    if(ev(pl.a1+1.05)) galCry(nm==="n2"?"み♡":"ち♡",fi,.8,PN[nm]); if(ev(pl.askT)) galCry(nm==="n2"?"みー！":"ちー！",fi,.8,PN[nm]);
+    if(pl.role==="fz"&&ev(pl.F.tf-.8)) galCry("わわっ！",fi,.8,PN[nm]);
+    if(ev(pl.edT)) gspSplashLow(1); if(ev(pl.a1)){ gSfx("pSplash",.4); galCry("ふぅ〜",fi,.5); }
+    galStepSnd("d"+k,tb>=pl.a1&&tb<pl.a1+1.0,dt,.11,0,gspDrip);      // 抖水
+    if(ev(pl.a6)) gSfx("pop",.9);      // 拿到食物（輕輕一聲）
+    galStepSnd("m"+k,tb>=pl.a6+.3&&tb<pl.a7-.2,dt,.42,0,gspMunch);      // 吃東西
+    if(ev(pl.a7)) galCry(nm==="n2"?"みー♡":"ちー♡",fi,.7);
+    const ht=nm==="n1"?T.Th[0]:nm==="n3"?T.Th[1]:null; if(ht!=null){ if(ev(ht)) gSfx("snowHitS",.7); if(ev(ht+.15)) gspAngry(fi,.7); if(ev(ht+.12)) galCry("ちっ！",fi,.8); } else if(ev(T.Th[1]-.1)) galCry("ち…！",fi,.7); if(ev(T.Tarr+k*.2)) galCry("ち！！",fi,.9);
   });
+  [0,1].forEach(s=>{ const p=T.posOf(s,tb); galStepSnd("f"+s,tb>T.SB&&tb<T.Tpan&&p.mv,dt,.34,s*.1); });
+  T.say.forEach(q=>{ if(ev(q[1])) galCry(q[2],q[0]?940:860,.8); });      // 滑雪橇的叫聲（跟氣泡同時）
+  for(let t0=T.SL0;t0<T.SL1;t0+=2.2) if(ev(t0)) galSweep(1800,1100,1.6,.09,1);      // 雪橇滑過雪地
+  if(ev(T.SL0)) galSweep(1500,900,1.2,.1,1);
+  for(let t0=T.Fb+.3;t0<T.Fb+2.8;t0+=.6) if(ev(t0)) gSfx("snowLand",.3);      // 堆雪堆
+  if(ev(T.Fb+.4)) galCry("ち！",860,.8); if(ev(T.Fb+1.3)) galCry("み！",940,.8);
+  if(ev(T.R0+.2)) galCry("よーい",860,.8); if(ev(T.R0+1.5)) galCry("せーの",940,.8); if(ev(T.R0+2.8)){ galCry("スタート",860,1); galCry("どん",940,1); }
+  for(let k=0;k<12;k++){ const s=k%2, tk=T.TK(k), r=GSPR[k], fl=gspFl(k);
+    if(ev(tk-.55)) galCry(GSPSAY[s][Math.floor(k/2)%3],s?940:860,.8); if(ev(tk)) gSfx("snowThrow",.6);
+    if(r!=="f"&&ev(tk+fl)){ gSfx(r==="h"?"snowHitS":"snowLand",.7); if(r==="h") galCry(s?"やったな！":"ぷっ！",s?860:940,.8); } }      // 被打中的那隻叫一聲
+  if(ev(T.RL+.9)){ galCry("ち♡",860,.7); galCry("ち♡",940,.7); }
+  T.ERW.forEach((r,k)=>{ const FF=[860,940,1040,740,960];      // 結尾追逐：紅藍的叫聲（跟氣泡同時）、生氣的三隻的怒吼＋生氣音效、雪地腳步、雪橇滑過
+    T.eSay.forEach(q=>{ if(q[1]>=r.ts&&q[1]<r.ts+1.3&&ev(q[1])) galCry(q[2],q[0]?860:940,.8); });
+    for(let m=0;m<3;m++){ const tc=r.ts+.2+m*.17; if(ev(tc)){ galCry(m===2?"み…":"ち！！",FF[2+m],.8,[-.5,0,.5][m]); if(m!==2) gspAngry(FF[2+m],.5); } }
+    if(ev(r.ts)) galSweep(1800,1100,1.6,.08,1); if(ev(r.ts+1.8)) galSweep(1700,1000,1.6,.07,1); });
+  { const on=T.ERW.some(r=>tb>r.ts&&tb<r.ts+T.ED); galStepSnd("Ea",on,dt,.22,0); galStepSnd("Eb",on,dt,.22,.09); }
+  if(ev(T.Th[0]+.15)) gspAngry(820,.6); if(ev(T.Tpan)) gSfx("snowThrow",.9); if(ev(T.OL)) gspSplashLow(1);
 }
 function galBarSet(c,t){ if(!c||!c.bar) return; c.bar.value=t; c.tm.textContent=galFmt(t)+" / "+galFmt(c.end||c.loop); }
 function galFmt(t){ t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
@@ -8842,7 +9253,7 @@ function galBuild(){
     let tries=0; const redraw=()=>{ const g=cv.getContext("2d"); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.imageSmoothingEnabled=false; g.scale(S.sc||GSC,S.sc||GSC); try{ S.draw(g); }catch(e){ if(GPLAY<0&&++tries<20) setTimeout(redraw,300); } };
     if(false&&S.bgm==="gallery"){ const tw=document.createElement("div"); tw.className="galTrk"; tw.append("BGM："); const trk=[]; GALTRK.forEach((T,k)=>{ const b=document.createElement("button"); b.type="button"; b.textContent="♪ "+T[2]; b.classList.toggle("on",k===galTrk); b.onclick=()=>galTrkSet(k,GCARDS[idx]); trk.push(b); tw.append(b); }); d.insertBefore(tw,bt.nextSibling); S.__trk=trk; }
     const bw=document.createElement("div"); bw.className="galBarW"; const bar=document.createElement("input"); bar.type="range"; bar.className="galBar"; bar.min=0; bar.max=S.end||S.loop||GSNL.LOOP; bar.step=.05; bar.value=0; bar.setAttribute("aria-label","播放進度"); const tm=document.createElement("span"); tm.className="galTm"; bw.append(bar,tm); d.insertBefore(bw,bt);
-    const card={cv,bt,redraw,bar,tm,trk:S.__trk,scr:0,loop:S.loop||GSNL.LOOP,end:S.end||0,ts:S.ts||GSNL.TS}; GCARDS.push(card); galBarSet(card,0);
+    const card={cv,bt,redraw,bar,tm,trk:S.__trk,scr:0,loop:S.loop||GSNL.LOOP,end:S.end||0,ts:(S.ts!=null?S.ts:GSNL.TS)}; GCARDS.push(card); galBarSet(card,0);
     bar.addEventListener("input",()=>{ const v=parseFloat(bar.value), a=Math.max(.001,v); if(GPLAY===idx) galBgmSeek(GALS[idx],a);      // 拖進度條：播放中就從那裡接著播；沒在播就先停在那一格，按播放從那裡開始
       if(GPLAY!==idx&&GPLAY>=0) galStop(); tm.textContent=galFmt(v)+" / "+galFmt(card.end||card.loop);
       if(GPLAY===idx){ GALT=a; GL0=performance.now()-a*1000; GSND.t=null; redraw(); } else { card.scr=a; GALT=a; redraw(); GALT=0; } });
@@ -8856,7 +9267,7 @@ function galBuild(){
    存：角色與配飾（用名字記）、捧花儀式是否結束、池塘任務進度（石雕／面鏡）、花瓣堆與藍蝴蝶結是否完成、看過的互動
    不存：站的位置、小精靈在哪、倒數、小遊戲進行到一半（繼續時回到庭院入口）；成就是另一份（wg_ach_v3），不受「重新開始」影響
    之後存檔格式改變時：把 SAVE_V 加 1，並在 saveMigrate 補上舊版轉新版的寫法 */
-const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v548";
+const SAVE_KEY="wg_save", SAVE_V=1, GAME_VER="v637";
 let SAVE_ON=false, SAVE_PEND=null, SAVE_T=0;
 function saveRaw(){ try{ const j=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); return j&&typeof j==="object"?j:null; }catch(_){ return null; } }
 function saveMigrate(j){ if(!j||typeof j.v!=="number") return null; if(j.v===SAVE_V) return j; return null; }      // 舊版→新版轉換寫在這裡；看不懂的版本回傳 null
@@ -8902,7 +9313,7 @@ function qpRestore(){      // 池塘（小精靈要等池塘初始化後才有�
 }
 $("sCont").addEventListener("click",saveContinue);
 let CER_NOW=false;
-$("sCer").addEventListener("click",()=>{ askYN({eye:"從捧花劇情開始",title:"要直接前往接捧花劇情嗎？",eq:1,text:"目前的遊戲進度會被清掉\n進遊戲後，悠仁會馬上叫大家過來\n走到他們旁邊就會開始捧花劇情\n（已獲得的遊戲成就不會消失）",yes:"先不要",no:"開始"},()=>{ paused=true; },()=>{
+$("sCer").addEventListener("click",()=>{ askYN({eye:"從捧花劇情開始",title:"要直接前往接捧花劇情嗎？",eq:1,text:"目前的遊戲進度會被清掉\n進遊戲後，悠仁會馬上叫大家過來\n走到他們旁邊就會開始捧花劇情\n（已獲得的遊戲成就不會消失）",yes:"先不要",no:"前往捧花劇情"},()=>{ paused=true; },()=>{
   const sv=saveRead(); if(sv){ const ci=players.findIndex(p=>p.name===sv.char); chosen=ci>=0?ci:0; for(const k of ["eye","neck","cloth"]){ const i=accs[k].findIndex(a=>a.name===(sv.acc||{})[k]); chosenAcc[k]=(sv.acc&&sv.acc[k]&&i>=0)?i:-1; } }
   saveClear(); SAVE_PEND=null; CER_NOW=true; enterGame(); }); });
 $("sNew").addEventListener("click",()=>{ askYN({eye:"重新開始",title:"要重新開始嗎？",text:"目前的遊戲進度會被清掉\n（已獲得的成就不會消失）",yes:"先不要",no:"重新開始"},()=>{ paused=true; },()=>{ saveClear(); paused=true; sGoto("story"); }); });
